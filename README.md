@@ -59,8 +59,8 @@ The dictionary is public. The software that models the herd stays private.
 - [spec/](spec/) lays out the files a farm can export from its herd software.
 - [examples/](examples/) shows a morning brief, a snapshot and the
   [complete herd record](examples/simulated-farm/).
-- [tools/](tools/) has a checker, a cleaner and cow status functions.
-  All run on your computer.
+- [tools/](tools/) has a DairyComp 305 importer, a checker, a cleaner,
+  cow status functions and a morning worklist. All run on your computer.
 - [docs/](docs/) explains how we check our numbers.
 - [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
 

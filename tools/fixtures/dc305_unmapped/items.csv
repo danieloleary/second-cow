@@ -1,0 +1,5 @@
+"Name","Index","Loc/Op1","Len/Op2","Type","Description"
+"FRESH","1","0","1","E","Calving"
+"KETONE","2","0","1","E","Ketone reading"
+"CHECK","3","0","1","E","Check"
+"HEAT","4","0","1","E","Heat"

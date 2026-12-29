@@ -1,4 +1,4 @@
-# How we check our numbers
+# How We Work
 
 We check each number against the record before we publish it.
 For one herd, our first estimate overstated the monthly

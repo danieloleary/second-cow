@@ -105,3 +105,33 @@ python3 cow_status.py cows.csv events.csv items.csv 2026-12-28
 For one cow, add `--cow BARN_NUMBER BIRTH_DATE`. Your own agent can
 import `cow_status` and `herd_summary` from `cow_status.py`.
 See the [herd record example](../examples/cow-status-example.md).
+
+## Import DairyComp 305 reports
+
+Save the SHOW cow report, events list and item list as CSV.
+Give the three files in that order and choose a new folder.
+
+```
+python3 import_dc305.py DC_COWS DC_EVENTS DC_ITEMS export/
+```
+
+Run the checker on the three files in `export/`. Look in
+`unmapped.csv` for events with a blank ID or an unknown word.
+
+## Print the morning worklist
+
+```
+python3 worklist.py cows.csv events.csv items.csv 2026-12-28
+```
+
+The [crew sheet](../examples/worklist-example.md) lists pregnancy
+checks, hoof rechecks and dry-offs due by that morning.
+
+## Check all the examples
+
+```
+python3 certify.py
+```
+
+This checks the export cases, both DairyComp imports and the saved
+crew sheet. Each case gets one line.

@@ -9,8 +9,7 @@
 - **Our internal ledger.** For each claim, we track what we've
   verified, what we're still checking and what we got wrong.
   While the company is young, we keep the ledger private because
-  it names confidential sources. We publish [how we check our
-  numbers](how-we-grade.md).
+  it names confidential sources. See [How We Work](how-we-grade.md).
 - **A methane product.** We account for methane limits. Our goals
   are to make the farm money and keep cows healthy and comfortable.
   We'll update this page if those goals change.

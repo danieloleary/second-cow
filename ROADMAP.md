@@ -3,6 +3,12 @@
 Open an issue or claim a piece by pull request. Include evidence
 with corrections.
 
+## From DairyComp 305 to the morning list
+
+In [tools/](tools/), the importer reads three DairyComp 305 reports.
+Your agent can use the worklist to print pregnancy checks, hoof
+rechecks and dry-offs due by the day you choose.
+
 ## Check the reports against the herd
 
 The [herd record](examples/simulated-farm/) includes all three

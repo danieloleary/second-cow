@@ -1,0 +1,6 @@
+ID,BDAT,LACT,Event,DIM,Date,Remark,R,T,B,Protocols,Technician
+1,02/01/22,2,FRESH,,01/01/26,,,,,,
+1,02/01/22,2,KETONE,,01/02/26," Repeat, morning ",A,,,,
+2,02/02/22,2,CHECK,,01/03/26,,B,,,,
+1,02/01/22,2,KETONE,,01/04/26,,C,,,,
+,02/01/22,2,HEAT,,01/05/26,,,,,,

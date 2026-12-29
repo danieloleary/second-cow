@@ -22,8 +22,7 @@ same terms again.
 - What the term means on a farm.
 - What each major system calls it, where we know the name.
 - How the definition varies by country or system.
-- How confident we are in the definition. See [how we check our
-  work](../docs/how-we-grade.md).
+- How confident we are in the definition. See [How We Work](../docs/how-we-grade.md).
 
 We'll add separate files for lactation, milk, components, feed,
 health and hoof care as we write and grade the definitions.
