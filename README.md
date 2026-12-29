@@ -38,8 +38,35 @@ where it can be graded.
   farm, no credentials ever asked.
 - `examples/` A sample morning brief and a sample snapshot, run on a
   demonstration herd. Simulated data, real machinery.
+- `tools/` The export checker: a small tool a farmer can run on his
+  own export tonight, on his own computer, that finds where the
+  three files disagree with each other.
 - `docs/` How we grade our own claims, and what is deliberately not
   in this repository.
+
+## Try the checker in two minutes
+
+You need Python 3 and nothing else. From the `tools/` folder, run
+the checker on the tiny invented herd that reconciles:
+
+```
+python3 export_check.py fixtures/herd_ok/cows.csv fixtures/herd_ok/events.csv fixtures/herd_ok/items.csv
+```
+
+Then run it on the herd with one planted error of each kind, and
+read what it finds:
+
+```
+python3 export_check.py fixtures/herd_bad/cows.csv fixtures/herd_bad/events.csv fixtures/herd_bad/items.csv
+```
+
+Then yours: swap in your own three export files. The columns it
+expects are listed in [`tools/README.md`](tools/README.md). It
+changes nothing and sends nothing anywhere.
+
+Working here as an agent? Start with [`AGENTS.md`](AGENTS.md). It
+states the rules of this repository, the fences, and the grading
+language.
 
 ## What this is not
 

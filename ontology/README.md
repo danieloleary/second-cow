@@ -22,13 +22,21 @@ Plain definitions, in farm words, each one carrying:
 - A confidence grade, the same way we grade everything (see
   `docs/how-we-grade.md` in the parent repo).
 
-## Starter terms
+## What has landed
 
-The first set covers the animal and her life: animal identity (barn
-number plus birth date is the working key on most farms), calving,
-lactation, service, pregnancy check, dry-off, exit. Then the daily
-record: milk, components, feed, health events, hoof events. Each term
-lands here as its own file as it is written and graded.
+- [`event-types.md`](event-types.md) and
+  [`event-types.json`](event-types.json): the 30 canonical event
+  types (service, pregnancy check, calving, dry-off, exit, and the
+  rest of her life) with the 74 spellings real systems write for
+  them. The JSON is the source of truth.
+- [`identity-schemes.md`](identity-schemes.md): the 14 ways the
+  world names one cow, and the rules each name lives under.
+- [`animal-key.md`](animal-key.md): the working key inside one
+  herd's record, barn number plus birth date, and why neither half
+  is enough alone.
+
+More terms land here as their own files as they are written and
+graded: lactation, milk, components, feed, health, hoof.
 
 ## How to help
 
