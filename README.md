@@ -4,45 +4,78 @@ Your cow in the herd. Her twin in the cloud.
 
 The first cow makes the milk. The second one makes the decisions.
 
-## What this is
-
-Second Cow is a one-person-plus-AI company building agents that work
-the record a dairy farmer already keeps. The farmer keeps the system
-he trusts. Our agents read the same exports his system already makes,
-join them up, and hand him a short morning list: which cows are
-actually open, what each decision is worth in his dollars, and what
-got missed.
-
-We sell the joins, not lectures. Farmers already know their cows.
-What no farmer has is time to reconcile six systems by hand every
-morning.
-
-## Why it exists
-
 A cow can be code. A sales rep has forty accounts. A farmer has four
-hundred cows, each one a deal moving or quietly dying. Everything
-learned building software for enterprise sales teams maps onto a
-herd, only bigger. The founder has been jogging laps around the
-Cal Poly dairy since he was a student. His wife asked him what AI
-could do for a place like that. This is the answer, built in the open
-where it can be graded.
+hundred cows, each one a deal moving or quietly dying.
+
+I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy
+since I was a student there. I used to take Maria there on dates to
+pet the cows. She's my wife now. Recently she asked me what AI could
+do for a place like that. Second Cow is my answer.
+
+I've spent my career building software for enterprise sales teams. I
+love helping people work a whole book of accounts without dropping a
+single follow-up. Now I get to bring that work to the oldest
+industry there is. On a dairy, the follow-up might be a pregnancy
+check.
+
+That's why I care about open data and open standards. Dairy runs on
+records kept in systems that don't speak the same language. One says
+“bred.” Another says “insemination.” We're building a shared
+dictionary and the rest of the open core in public so anyone can use
+it, test it and make it better.
+
+Then there's Paul, a farmer in Michigan. The tool he needed didn't
+exist, so he built his own AI agent on his own herd's data.
+
+Guys like Paul fire me up. Farmers aren't waiting for somebody to
+sell them the future. They're building it in their barns at night.
+
+![The herd dashboard](assets/dashboard.png)
+
+![The morning brief](assets/morning-brief.png)
+
+*The demonstration herd.*
+
+## One record per cow
+
+Her milk weights are in the parlor software. Her breedings are in
+the herd software. The vet has the pregnancy check in a notebook.
+You saw her this morning. How much of that can you see in one place?
+
+Keep the software you trust. Second Cow's agents read the files it
+already exports, join the records by cow and hand you a short
+morning list. Which cows are actually open? Who's due for a check?
+What would it cost to wait another month to breed her?
+
+We sell the joins, not lectures. You know your cows. You've got
+better things to do before breakfast than match up records by hand.
+
+The US has 9.4 million dairy cows in 23,609 herds. Dairy is decades
+behind on software.
+
+A farmer's record is the farmer's. It never appears here, in any form.
 
 ## What lives here
 
-- `ontology/` The open dairy ontology. There is no shared dictionary
-  for dairy data. Ask what a lactation is in the US, Europe, and New
-  Zealand and you get three or four answers. We are building the open
-  one, in public, with farmers and researchers.
-- `spec/` The farm export spec. The three files a herd system already
-  makes, and the item list that travels with them. Any vendor, any
-  farm, no credentials ever asked.
-- `examples/` A sample morning brief and a sample snapshot, run on a
-  demonstration herd. Simulated data, real machinery.
-- `tools/` The export checker: a small tool a farmer can run on his
-  own export tonight, on his own computer, that finds where the
-  three files disagree with each other.
-- `docs/` How we grade our own claims, and what is deliberately not
-  in this repository.
+Dairy data has no shared dictionary. We're building one in public.
+The standard is the strategy. The brain that runs on it stays private.
+
+- [ontology/](ontology/) defines cow events and the ways to name a cow.
+- [spec/](spec/) lays out the files a farm can export from its herd software.
+- [examples/](examples/) shows a morning brief and snapshot for a simulated herd.
+- [tools/](tools/) checks where your files disagree, right on your computer.
+- [docs/](docs/) explains how we check our numbers.
+- [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
+
+## How we caught a 23x overstatement
+
+Our headline put 117 cows on the open list at $15,702 a month.
+We checked every cow in the simulated herd. Just 6 cows had a negative
+pregnancy check after their last breeding. We added up the cost of open
+days for those cows alone. We printed the corrected estimate of
+$683 a month and rebuilt the [morning brief](examples/morning-brief-sample.md).
+Cows waiting on a check now get their own list. They can't quietly
+slip into the checked open total.
 
 ## Try the checker in two minutes
 
@@ -64,25 +97,15 @@ Then yours: swap in your own three export files. The columns it
 expects are listed in [`tools/README.md`](tools/README.md). It
 changes nothing and sends nothing anywhere.
 
-Working here as an agent? Start with [`AGENTS.md`](AGENTS.md). It
-states the rules of this repository, the fences, and the grading
-language.
+## Come build it
 
-## What this is not
-
-This is the front porch, not the house. The production brain, real
-farm records, and our internal claim ledger live in a private
-repository. A farmer's record is the farmer's. It never appears here,
-in any form, ever. See `docs/what-is-not-here.md`.
-
-## Honest status
-
-As of December 2026: never yet run on a real herd. Graded outcomes:
-zero. The first real herd is not the experiment. It is the proof.
-Everything we claim in public is graded the way `docs/how-we-grade.md`
-describes.
+Farmers, read the [vocabulary](ontology/event-types.md) and send us
+a difficult cow. Make her up and tell us where our definitions break.
+Builders, run the checker and claim a piece of the [roadmap](ROADMAP.md)
+by pull request. Agents, start with [AGENTS.md](AGENTS.md).
 
 ## License
 
-MIT for code. The ontology is offered for anyone to use, copy, and
-build on. That is the point of it.
+MIT for code. The ontology is offered for anyone to use, copy, and build on.
+
+Demonstration data: the herd and its figures are simulated.

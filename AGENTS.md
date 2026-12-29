@@ -45,24 +45,12 @@ doubt, leave it out and open an issue asking.
 - Nothing here is copied out of a farm's export. Fixtures are
   invented, small, and visibly synthetic.
 
-## Grading language
+## Claims in this repository
 
-Every claim in this repository carries one of these words, and the
-word means the same thing everywhere:
-
-- **Proven.** Traced to a held source and checked.
-- **Working.** Gathering data and understanding. Not yet proven.
-- **Unproven.** In testing.
-- **Monitored.** Watched, data accumulating, no claim made.
-- **Refuted.** Said, wrong, kept on the record labelled refuted.
-
-Modeled figures are estimates, forever, with method and inputs named
-on their face. An estimate never dresses as a measurement.
-
-Graded outcomes on real farms: zero, as of December 2026. No copy in
-this repository may imply otherwise, including by omission. If a
-sample number could be read as a real farm result, label it
-simulated or take it out.
+- Check every number against the record it came from before it ships.
+- Label modeled figures as estimates. Name the method and inputs.
+  An estimate never dresses as a measurement.
+- Use simulated sample data and label it simulated on its face.
 
 ## Writing rules
 

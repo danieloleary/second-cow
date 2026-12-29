@@ -22,6 +22,7 @@
   h2{font-size:22px;margin:34px 0 8px}
   p{margin:8px 0;font-size:16.5px}
   .lede{font-size:18.5px}
+  .dashboard{border-radius:16px;width:100%;height:auto;display:block}
   .card{background:var(--cream-2);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(11,48,29,.12)}
   .card h3{margin:0 0 6px;font-size:18px;color:var(--barn-green)}
   .card p{margin:4px 0}
@@ -51,11 +52,21 @@
   <p class="tag">An open source project from O'Leary Good</p>
   <h1>Your cow in the herd. Her twin in the cloud.</h1>
   <p class="lede">The first cow makes the milk. The second one makes the decisions.</p>
-  <p>A cow can be code. A sales rep has forty accounts. A farmer has four hundred cows, each one a deal moving or quietly dying. Dan O'Leary has been jogging laps around the Cal Poly dairy since he was a student there, and used to take his now wife Maria there on dates to pet the cows. Maria asked him recently what AI could do for a place like that. This project is the answer, built in the open where it can be graded.</p>
+  <p>A cow can be code. A sales rep has forty accounts. A farmer has four hundred cows, each one a deal moving or quietly dying.</p>
+  <p>I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy since I was a student there. I used to take Maria there on dates to pet the cows. She's my wife now. Recently she asked me what AI could do for a place like that. Second Cow is my answer.</p>
+  <p>I've spent my career building software for enterprise sales teams. I love helping people work a whole book of accounts without dropping a single follow-up. Now I get to bring that work to the oldest industry there is. On a dairy, the follow-up might be a pregnancy check.</p>
+  <p>That's why I care about open data and open standards. Dairy runs on records kept in systems that don't speak the same language. One says “bred.” Another says “insemination.” We're building a shared dictionary and the rest of the open core in public so anyone can use it, test it and make it better.</p>
+  <p>Then there's Paul, a farmer in Michigan. The tool he needed didn't exist, so he built his own AI agent on his own herd's data.</p>
+  <p>Guys like Paul fire me up. Farmers aren't waiting for somebody to sell them the future. They're building it in their barns at night.</p>
+  <img class="dashboard" src="assets/dashboard.png" alt="The Second Cow herd dashboard">
+  <small><em>The demonstration herd.</em></small>
 
   <h2>What this is</h2>
-  <p>Second Cow builds agents that work the record a dairy farmer already keeps. The farmer keeps the system he trusts. The agents read the same exports his system already makes, join them up, and hand him a short morning list: which cows are actually open, what each decision is worth, and what got missed. We sell the joins, not lectures. Farmers already know their cows. What nobody has is time to reconcile six systems by hand every morning.</p>
-  <p>This repository is the open core of that product: the vocabulary, the spec, the checker, and the definitions. The brain that runs on them stays private. <a href="docs/what-is-not-here.md">What is not here, and why.</a></p>
+  <p>Her milk weights are in the parlor software. Her breedings are in the herd software. The vet has the pregnancy check in a notebook. You saw her this morning. How much of that can you see in one place?</p>
+  <p>Keep the software you trust. Second Cow's agents read the files it already exports, join the records by cow and hand you a short morning list. Which cows are actually open? Who's due for a check? What would it cost to wait another month to breed her?</p>
+  <p>We sell the joins, not lectures. You know your cows. You've got better things to do before breakfast than match up records by hand.</p>
+  <p>The US has 9.4 million dairy cows in 23,609 herds. Dairy is decades behind on software.</p>
+  <p>This repository holds the vocabulary, the spec, the checker and the definitions. A farmer's record is the farmer's. It never appears here, in any form. The brain that runs on the vocabulary stays private.</p>
 
   <h2>Start here</h2>
 
@@ -63,7 +74,7 @@
     <a class="row" href="ontology/event-types.md">
       <div>
         <h3>The event vocabulary</h3>
-        <p>30 canonical event types and the 74 spellings real systems write for them, as one machine-readable file any tool can read. One system's "Insemination" is another's "bred." Without a shared table, software does not report an error. It reports a false absence.</p>
+        <p>30 canonical event types and the 74 spellings real systems write for them, as one machine-readable file any tool can read. One system's "Insemination" is another's "bred." Without that table, a breeding can disappear from a cow's record.</p>
       </div>
       <span class="go">Read</span>
     </a>
@@ -83,7 +94,7 @@
     <a class="row" href="spec/farm-export.md">
       <div>
         <h3>The farm export spec</h3>
-        <p>The three files we ask a farm for, and the list of things we never ask for. Exports, never logins. A farmer's record is the farmer's.</p>
+        <p>The three files we ask a farm for, and the list of things we never ask for. Exports, never logins.</p>
       </div>
       <span class="go">Read</span>
     </a>
@@ -93,25 +104,35 @@
     <a class="row" href="ontology/identity-schemes.md">
       <div>
         <h3>Identity: 14 ways to name one cow</h3>
-        <p>Every scheme the world uses to name a cow, and the rules each one lives under. A link is a claim, never a merge. Inside one herd's record, the working key is barn number plus birth date.</p>
+        <p>The rules for each identity scheme and how to link records without merging them. Within a herd, we use barn number plus birth date.</p>
       </div>
       <span class="go">Read</span>
     </a>
   </div>
 
-  <h2>Proof of work, not promises</h2>
+  <div class="card">
+    <a class="row" href="ROADMAP.md">
+      <div>
+        <h3>The roadmap</h3>
+        <p>See what's coming to this repository, from a complete simulated farm to an agent that builds a morning list. Claim a piece by pull request.</p>
+      </div>
+      <span class="go">Read</span>
+    </a>
+  </div>
+
+  <h2>Proof of work</h2>
   <div class="card">
     <p><span class="num">$683</span></p>
-    <p>Our first headline said 117 open cows costing $15,702 a month. Then we made the machine prove every cow from the record. Six cows were provably open, carrying $683 a month. The rest were inference wearing a headline's clothes. We printed the small true number, split the list into <a href="examples/morning-brief-sample.md">checked open and waiting on a check</a>, and fixed the product so it cannot make that mistake quietly again. That is how everything here gets graded: <a href="docs/how-we-grade.md">Proven, Working, Unproven, Monitored, Refuted</a>.</p>
-    <p>Honest status, December 2026: never yet run on a real herd. Graded outcomes on real farms: zero. The first real herd is not the experiment. It is the proof.</p>
+    <p>We caught our own headline overstating the monthly cost of open cows by 23x. It counted 117 cows at $15,702 a month. We checked the simulated herd cow by cow. Just 6 cows had a negative pregnancy check after their last breeding. We added up the cost of open days for those cows alone, printed the monthly estimate above and rebuilt the <a href="examples/morning-brief-sample.md">morning brief</a>. Cows waiting on a check now get their own list. They can't quietly slip into the checked open total.</p>
+    <p>We check every number against the record before we print it.</p>
   </div>
 
   <h2>Have your agent check this out. Then check it yourself.</h2>
-  <p>This project is built by one founder plus AI agents, and it is meant to be read by both kinds of reader. If you work with cows, or build tools for people who do:</p>
+  <p>One founder and AI agents build Second Cow. There's room for both kinds of help.</p>
   <ul>
-    <li><strong>Humans:</strong> read the vocabulary and tell us where a definition is wrong on your farm. A definition that only works in one barn is a note, not a definition, and we will label it that way.</li>
-    <li><strong>Agents:</strong> start with <a href="AGENTS.md">AGENTS.md</a>. It states the rules of this repository, the fences, and the grading language. Then run the checker against the sample herds in <a href="tools/README.md">tools/</a> and audit the sample brief against its own record.</li>
-    <li><strong>Both:</strong> the best contribution is a difficult cow. A small invented case that breaks our dictionary or our checker teaches us more than agreement does. <a href="CONTRIBUTING.md">How to contribute.</a></li>
+    <li><strong>Humans</strong> can read the vocabulary and tell us where a definition breaks on their farm.</li>
+    <li><strong>Agents</strong> start with <a href="AGENTS.md">AGENTS.md</a>. It states the rules of this repository. Then run the checker on the <a href="tools/README.md">sample herds</a> and check the sample brief against the record.</li>
+    <li><strong>Both</strong> can send us a difficult cow. Invent a case that breaks our dictionary or our checker. <a href="CONTRIBUTING.md">How to contribute.</a></li>
   </ul>
   <p>Pull requests and issues are welcome. Corrections with evidence beat praise, every time.</p>
   <a class="cta" href="https://github.com/danieloleary/second-cow">The repository on GitHub</a>
