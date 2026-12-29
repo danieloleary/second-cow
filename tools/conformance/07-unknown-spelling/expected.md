@@ -8,8 +8,10 @@ The item list defines “Preg Check” with a space. The shared vocabulary
 doesn't know that spelling. The checker promises to report it as
 unmapped. June 31 was checked pregnant 40 days after service.
 
-## Known gap
+## Fixed (Dec 29, 2026)
 
-The checker never reports unmapped spellings. It misses the check and
-exits 1 with one false finding instead, “Served and never checked” for
-June 31.
+OPENCORE-FIX-001: the checker now reports spellings the shared
+vocabulary does not know instead of dropping them, and it no
+longer claims June was never checked. The spelling itself stays
+unmapped until evidence earns it a place in the vocabulary. The
+gap note that stood here is closed.

@@ -8,7 +8,8 @@ June 31 was born in 2021. The two events carry the birth date of
 Belle 31, who wore that number before her. Belle is missing from the
 cow file.
 
-## Known gap
+## Fixed (Dec 29, 2026)
 
-The checker never matches event keys against the cow file. It takes
-both events together without a warning, reports Clean and exits 0.
+OPENCORE-FIX-001: the checker now matches event keys against the
+cow file and warns about rows with no matching cow. The gap note
+that stood here is closed.

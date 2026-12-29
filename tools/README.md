@@ -29,10 +29,22 @@ python3 export_check.py cows.csv events.csv items.csv
    belongs to the next cow wearing that number.
 3. **Served and never checked.** A cow whose last service has no
    pregnancy check after it. Her record can't tell you yet whether
-   she's open or pregnant. A missed check can mean extra open days.
+   she's open or pregnant. A check on the day she was served gets
+   its own note. She still needs a later check.
 4. **Codes the item list never defines.** An event code your system
    uses that its own dictionary does not explain. Readers may
    interpret it differently.
+5. **Missing birth dates.** Fill in each cow's birth date. A barn
+   number alone cannot tie an event to a cow.
+6. **Unreadable dates.** Check birth dates, exit dates and event
+   dates. Use YYYY-MM-DD or put the month first in slash dates
+   like 04/10/2026 or 4/10/26.
+7. **Unmapped spellings.** Your item list defines the word, but
+   the shared vocabulary does not. Review those events by hand.
+8. **Event rows with no matching cow.** Check the barn number and
+   birth date against the cow file.
+9. **Duplicate services.** Two or more service rows for one cow on
+   the same day may count one breeding twice.
 
 Event words are read through the shared vocabulary in
 [`../ontology/event-types.json`](../ontology/event-types.json), so
@@ -42,7 +54,7 @@ A word the vocabulary does not know is never forced into a meaning.
 ## Try the test herds first
 
 Two small herds are in `fixtures/`. One reconciles. The other
-has a planted error of each kind above.
+has four planted errors.
 
 ```
 python3 export_check.py fixtures/herd_ok/cows.csv fixtures/herd_ok/events.csv fixtures/herd_ok/items.csv
@@ -56,10 +68,12 @@ reconcile and 1 when the checker finds something to review.
 ## Known gap
 
 The vocabulary reads "preg_check" and "PD (+)" as pregnancy checks.
-It does not yet read "Preg Check" with a space, a spelling real
-systems write. Our fixtures exposed the gap. We need evidence to add a
-spelling. If your system uses it, propose the one-line addition
-in a pull request.
+It still does not know "Preg Check" with a space. If your item
+list defines it, the checker reports it as unmapped. If it could be
+a check after her last service, the checker holds back the
+"Served and never checked" warning.
+If your system uses "Preg Check", propose the spelling in a pull
+request.
 
 ## Clean a copy before you share it
 

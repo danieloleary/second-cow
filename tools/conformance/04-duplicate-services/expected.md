@@ -7,7 +7,8 @@ Exit 1. One finding.
 June 31 has two identical service rows and a later positive check.
 Counting both rows would count one breeding twice.
 
-## Known gap
+## Fixed (Dec 29, 2026)
 
-The checker looks only at the last service date. It has no check for
-duplicate services. It reports Clean and exits 0.
+OPENCORE-FIX-001: the checker now reports a duplicate service,
+so June's doubled row is flagged and her later check still
+counts. The gap note that stood here is closed.

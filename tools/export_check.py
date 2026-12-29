@@ -18,14 +18,16 @@ Expected columns (a header row is required; extra columns are fine):
     Event file: barn_number, birth_date, date, event_type, detail
     Item list:  code, name
 
-Dates are YYYY-MM-DD. A full ISO timestamp is accepted and read as
-its date part. Blank exit_date means the animal has not left.
+Dates can be YYYY-MM-DD, MM/DD/YYYY or MM/DD/YY. Slash dates put
+the month first. Single digits are fine. An ISO timestamp counts
+as its date. The checker reports unreadable dates. A blank exit_date
+means the cow file has no date for when she left.
 
 Event words are translated through the shared vocabulary in
 ontology/event-types.json, beside this tool's folder, so "service",
-"Insemination", and "bred" all read as the same event. A spelling
-the vocabulary does not know is reported as unmapped, never forced
-into a type it might not be.
+"Insemination", and "bred" all read as the same event. If only the farm's
+item list knows a spelling, the checker reports it as unmapped.
+If neither knows it, the checker reports the missing item code.
 """
 
 from __future__ import annotations
@@ -33,7 +35,8 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from datetime import date
+from collections import Counter
+from datetime import date, datetime
 from pathlib import Path
 
 VOCAB_PATH = Path(__file__).resolve().parent.parent / "ontology" / "event-types.json"
@@ -50,14 +53,10 @@ def load_vocabulary(path: Path = VOCAB_PATH) -> dict[str, str]:
 
 
 def parse_date(raw: str | None) -> date | None:
-    """Read a YYYY-MM-DD date, or return None.
+    """Read an ISO date or timestamp, MM/DD/YYYY or MM/DD/YY.
 
-    A full ISO timestamp is read as its date part, because herd
-    systems disagree about whether an event date carries a time.
-    Blank and unreadable values return None rather than raising:
-    a date the checker cannot read is a gap in the record, and the
-    checks below are written to leave gaps alone instead of
-    inventing findings on top of them.
+    Blank and unreadable values return None. check() collects and
+    reports the unreadable values.
     """
     if raw is None:
         return None
@@ -67,6 +66,11 @@ def parse_date(raw: str | None) -> date | None:
     try:
         return date.fromisoformat(text[:10])
     except ValueError:
+        for fmt in ("%m/%d/%Y", "%m/%d/%y"):
+            try:
+                return datetime.strptime(text, fmt).date()
+            except ValueError:
+                continue
         return None
 
 
@@ -93,7 +97,7 @@ def animal_key(row: dict[str, str]) -> tuple[str, str]:
     birth date. Neither half is enough alone. Barn numbers are
     reused when a cow leaves, and birth dates repeat across
     hundreds of calves. See ontology/animal-key.md."""
-    return (row.get("barn_number", ""), row.get("birth_date", ""))
+    return (row.get("barn_number", ""), row.get("birth_date", "").strip())
 
 
 def cow_label(key: tuple[str, str], names: dict[tuple[str, str], str]) -> str:
@@ -101,32 +105,56 @@ def cow_label(key: tuple[str, str], names: dict[tuple[str, str], str]) -> str:
     record carries one, and her birth date, so the farmer can tell
     her from the next cow who wore the same number."""
     name = names.get(key, "")
-    if name:
-        return f"Cow {key[0]} ({name}, born {key[1]})"
-    return f"Cow {key[0]} (born {key[1]})"
+    birth = f"born {key[1]}" if key[1] else "no birth date in the record"
+    return f"Cow {key[0]} ({name + ', ' if name else ''}{birth})"
 
 
 def check(cows: list[dict[str, str]], events: list[dict[str, str]],
           items: list[dict[str, str]],
           vocab: dict[str, str]) -> list[str]:
-    """Run the four reconciliation checks and return the findings
-    as plain sentences a farmer can act on. An empty list means the
-    three files agree with each other. The checks only ever report
-    disagreements inside the record itself; they never judge the
-    farming."""
+    """Return the findings as plain sentences a farmer can act on."""
     findings: list[str] = []
+    known = {row.get("code", "").strip().lower() for row in items}
+    unmapped = known.difference(vocab)
 
+    unreadable = []
+    for source, records, fields in (
+        ("cow", cows, ("birth_date", "exit_date")),
+        ("event", events, ("birth_date", "date")),
+    ):
+        for row in records:
+            for field in fields:
+                value = row.get(field, "").strip()
+                if value and parse_date(value) is None:
+                    unreadable.append((value, source))
+    if unreadable:
+        value, source = unreadable[0]
+        findings.append(
+            f'Unreadable dates: The checker could not read {len(unreadable)} '
+            f'date value(s), including "{value}" in the {source} file. '
+            'Check the dates on those rows. The checker leaves them out '
+            'of the date checks.'
+        )
+
+    # 1. A barn number alone cannot identify a cow.
     names: dict[tuple[str, str], str] = {}
+    seen = Counter()
+    missing = Counter()
     for row in cows:
         key = animal_key(row)
+        if not key[1]:
+            missing[key[0]] += 1
+            continue
+        seen[key] += 1
         if row.get("name"):
             names.setdefault(key, row["name"])
-
-    # 1. Duplicate animal keys in the cow file.
-    seen: dict[tuple[str, str], int] = {}
-    for row in cows:
-        key = animal_key(row)
-        seen[key] = seen.get(key, 0) + 1
+    for number, count in sorted(missing.items()):
+        findings.append(
+            f"Missing birth date: barn number {number} appears on {count} "
+            f"cow row(s) with no birth date. Fill in the birth dates. "
+            f"The checker cannot tell cows apart or match events by "
+            f"barn number alone."
+        )
     for key, count in sorted(seen.items()):
         if count > 1:
             findings.append(
@@ -142,12 +170,26 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
     exit_dates: dict[tuple[str, str], date] = {}
     for row in cows:
         parsed = parse_date(row.get("exit_date"))
-        if parsed:
-            exit_dates[animal_key(row)] = parsed
+        key = animal_key(row)
+        if parsed and parse_date(key[1]):
+            exit_dates[key] = parsed
 
+    orphans = Counter()
     by_animal: dict[tuple[str, str], list[dict]] = {}
     for row in events:
-        by_animal.setdefault(animal_key(row), []).append(row)
+        key = animal_key(row)
+        if key not in seen:
+            orphans[key] += 1
+        if parse_date(key[1]):
+            by_animal.setdefault(key, []).append(row)
+    for (number, birth), count in sorted(orphans.items()):
+        description = f"birth date {birth}" if birth else "no birth date"
+        findings.append(
+            f"Event rows with no matching cow: barn number {number} with "
+            f"{description} appears on {count} event row(s). Check the "
+            f"number and birth date. These rows match no cow in the cow file."
+        )
+
     for key, rows in by_animal.items():
         if key in exit_dates:
             continue
@@ -177,21 +219,51 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
                 )
 
     # 3. Served, with no pregnancy check after the last service.
-    # An animal who has left is skipped: she needs no check, and any
-    # service after her exit is already reported by check 2.
+    # Count duplicate services even for cows that have left.
+    # Only cows still here need a pregnancy check.
     for key, rows in sorted(by_animal.items()):
-        if key in exit_dates:
-            continue
-        services = [parse_date(r.get("date")) for r in rows
-                    if vocab.get(r.get("event_type", "").strip().lower()) == "service"]
-        services = [d for d in services if d]
-        if not services:
+        services = Counter()
+        checks = set()
+        possible_checks = set()
+        possible_check_without_date = False
+        for row in rows:
+            code = row.get("event_type", "").strip().lower()
+            canonical = vocab.get(code)
+            raw = row.get("date", "").strip()
+            when = parse_date(raw)
+            if when is None:
+                if raw and (canonical == "pregnancy_check" or code in unmapped):
+                    possible_check_without_date = True
+            elif canonical == "service":
+                services[when] += 1
+            elif canonical == "pregnancy_check":
+                checks.add(when)
+            elif code in unmapped:
+                possible_checks.add(when)
+
+        for when, count in sorted(services.items()):
+            if count > 1:
+                findings.append(
+                    f"Duplicate service: {cow_label(key, names)} has {count} "
+                    f"service rows dated {when.isoformat()}. Check whether "
+                    f"one breeding was entered twice. Remove the extra row "
+                    f"or explain why both belong."
+                )
+
+        if not services or key in exit_dates:
             continue
         last_service = max(services)
-        checks = [parse_date(r.get("date")) for r in rows
-                  if vocab.get(r.get("event_type", "").strip().lower()) == "pregnancy_check"]
-        checks = [d for d in checks if d]
-        if not any(c > last_service for c in checks):
+        if any(day > last_service for day in checks):
+            continue
+        if last_service in checks:
+            findings.append(
+                f"Checked on the same day she was served: {cow_label(key, names)} "
+                f"was served on {last_service}, and a pregnancy check is recorded "
+                f"on {last_service} as well. That check covers the earlier breeding. "
+                f"She still needs a check after this latest service."
+            )
+        elif not possible_check_without_date and not any(
+                day >= last_service for day in possible_checks):
             findings.append(
                 f"Served and never checked: {cow_label(key, names)} was "
                 f"last served on {last_service.isoformat()} and has no "
@@ -199,19 +271,22 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
                 f"otherwise, nobody knows whether she is open or pregnant."
             )
 
-    # 4. Event codes the item list does not define.
-    known = {row.get("code", "").strip().lower() for row in items}
-    used: dict[str, int] = {}
-    for row in events:
-        code = row.get("event_type", "")
-        used[code] = used.get(code, 0) + 1
+    # 4. Event codes missing from the item list or the vocabulary.
+    used = Counter(row.get("event_type", "").strip() for row in events)
     for code, count in sorted(used.items()):
-        if code.strip().lower() not in known:
+        # A spelling missing from both lists gets only the item-list finding.
+        if code.lower() not in known:
             findings.append(
                 f"Code missing from the item list: \"{code}\" appears on "
                 f"{count} event row(s) but the item list never defines "
                 f"it. Any reader has to guess what it means, and guesses "
                 f"differ."
+            )
+        elif code.lower() in unmapped:
+            findings.append(
+                f'Event spelling left unmapped: "{code}" appears on {count} '
+                f"event row(s). The farm's item list defines it, but the "
+                f"shared vocabulary does not. Check those rows by hand."
             )
 
     return findings

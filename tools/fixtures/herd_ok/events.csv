@@ -5,6 +5,6 @@ barn_number,birth_date,date,event_type,detail
 102,2020-06-11,2026-09-19,Insemination,
 102,2020-06-11,2026-10-17,Preg,pregnant
 103,2022-01-25,2026-05-30,Calving,
-103,2022-01-25,2026-11-02,Hoof Trim,
+103,2022-01-25,2026-11-02,hoof_trim,
 104,2019-09-30,2026-10-05,Dry Off,
 105,2021-12-02,2026-08-14,Sold,

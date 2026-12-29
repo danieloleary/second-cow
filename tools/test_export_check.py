@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Tests for the export checker, run against two tiny fixture herds.
+"""Tests for the export checker, using small simulated herds.
 
-herd_ok reconciles. herd_bad carries one planted error of each kind
-the checker exists to catch. Run from anywhere:
+herd_ok reconciles. herd_bad carries four planted errors. Run from anywhere:
 
     python3 tools/test_export_check.py
 """
@@ -80,6 +79,74 @@ class TestPlantedErrors(unittest.TestCase):
              str(folder / "items.csv")],
             capture_output=True, text=True)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+
+class TestSimulatedRows(unittest.TestCase):
+    def setUp(self):
+        self.vocab = export_check.load_vocabulary()
+        self.cow = {"barn_number": "31", "birth_date": "2021-04-15", "name": "June"}
+        self.service = {"barn_number": "31", "birth_date": "2021-04-15",
+                        "date": "2026-03-01", "event_type": "service"}
+        self.check_row = dict(self.service, date="2026-04-10", event_type="preg_check")
+        self.items = [{"code": code} for code in ("service", "preg_check", "Preg Check")]
+
+    def findings(self, cows, events):
+        return export_check.check(cows, events, self.items, self.vocab)
+
+    def test_unmapped_spelling(self):
+        possible = dict(self.check_row, event_type="Preg Check")
+        findings = self.findings([self.cow], [self.service, possible])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("unmapped", findings[0])
+        self.assertIn('"Preg Check"', findings[0])
+        self.assertNotIn("Served and never checked", findings[0])
+
+    def test_dates(self):
+        for value in ("04/10/2026", "4/10/26"):
+            check = dict(self.check_row, date=value)
+            self.assertEqual(self.findings([self.cow], [self.service, check]), [])
+        check = dict(self.check_row, date="2026-02-30")
+        findings = self.findings([self.cow], [self.service, check])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("Unreadable dates", findings[0])
+        self.assertIn('"2026-02-30" in the event file', findings[0])
+
+    def test_blank_birth_dates(self):
+        cow = dict(self.cow, barn_number="1001", birth_date="")
+        cows = [cow, dict(cow, name="Hazel")]
+        findings = self.findings(cows, [])
+        self.assertEqual(len(findings), 1)
+        self.assertNotIn("Duplicate animal key", findings[0])
+        self.assertIn("Missing birth date", findings[0])
+        self.assertIn("1001", findings[0])
+        self.assertIn("2 cow row", findings[0])
+        event = dict(self.service, barn_number="1001", birth_date="")
+        findings = self.findings(cows, [event])
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(any("no matching cow" in f and "with no birth date" in f
+                            for f in findings))
+
+    def test_same_day_check(self):
+        check = dict(self.check_row, date=self.service["date"])
+        findings = self.findings([self.cow], [self.service, check])
+        self.assertEqual(len(findings), 1)
+        self.assertNotIn("nobody knows", findings[0])
+        self.assertIn("pregnancy check is recorded on 2026-03-01", findings[0])
+
+    def test_orphan_events(self):
+        findings = self.findings([], [self.service, self.check_row])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("no matching cow", findings[0])
+        self.assertIn("31", findings[0])
+        self.assertIn("2021-04-15", findings[0])
+        self.assertIn("2 event row", findings[0])
+
+    def test_duplicate_service(self):
+        findings = self.findings([self.cow], [self.service, self.service, self.check_row])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("Duplicate service", findings[0])
+        self.assertIn("Cow 31 (June, born 2021-04-15)", findings[0])
+        self.assertIn("2026-03-01", findings[0])
 
 
 class TestVocabulary(unittest.TestCase):

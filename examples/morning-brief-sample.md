@@ -19,6 +19,8 @@ a lesion at her last two inspections. The next inspection found a
 lesion about 70 percent of the time after a lesion and about 37
 percent after a clean inspection.
 
+Those rates come from the Teramo herd records: 3,024 hoof inspections on 763 cows. Of 1,180 inspections that followed one with a lesion, 821 found a lesion again. Of 1,081 that followed a clean inspection, 404 did.
+
 ## Repeat breeders
 
 54 cows have been bred three or more times without a confirmed
