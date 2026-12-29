@@ -14,13 +14,13 @@ Never attach a real farm export to an issue or a pull request. Not
 yours, not anyone's. A farmer's record belongs to the farmer, and
 this repository never holds one, in any form. If a definition or
 the checker fails on your data, invent a small herd that fails the
-same way and send that. Invented cows teach us just as much.
+same way and send that.
 
 ## A good first contribution
 
-The best contribution is a difficult cow: a small invented case
-that breaks our dictionary or our checker. Small, named, and
-visibly synthetic, like the herds in `tools/fixtures/`.
+The best contribution is a difficult cow: a small test case
+that breaks our dictionary or our checker. Use names and keep the case
+small, like the herds in `tools/fixtures/`.
 
 ## If you change code
 

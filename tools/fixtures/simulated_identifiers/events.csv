@@ -1,0 +1,3 @@
+barn_number,birth_date,date,event_type,detail,data_source
+007,2017-03-01,2022-05-01,sold,"sold for dairy",simulated
+018,2021-04-03,2025-01-02,test_day,"milk 32 kg, fat 4%",simulated

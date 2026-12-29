@@ -1,0 +1,6 @@
+barn_number,birth_date,date,event_type,detail,data_source
+31,2021-04-15,2026-03-01,weighing,1450 lb,simulated
+31,2021-04-15,2026-03-01,test_day,82 lb milk,simulated
+42,2020-09-03,2026-03-01,weighing,660 kg,simulated
+42,2020-09-03,2026-03-01,test_day,37 kg milk,simulated
+53,2022-01-18,2026-03-01,test_day,34 kg milk,simulated

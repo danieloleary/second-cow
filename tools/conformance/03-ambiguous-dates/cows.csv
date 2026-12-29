@@ -1,0 +1,4 @@
+barn_number,birth_date,name,status,exit_date,data_source
+31,2021-04-15,June,in_herd,,simulated
+42,2020-09-03,Hazel,in_herd,,simulated
+53,2022-01-18,Dot,in_herd,,simulated

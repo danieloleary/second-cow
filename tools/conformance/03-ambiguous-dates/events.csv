@@ -1,0 +1,5 @@
+barn_number,birth_date,date,event_type,detail,data_source
+31,2021-04-15,2026-03-01,service,AI,simulated
+42,2020-09-03,03/05/2026,heat,standing,simulated
+53,2022-01-18,03/08/2026,heat,standing,simulated
+31,2021-04-15,04/10/2026,preg_check,pregnant,simulated

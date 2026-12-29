@@ -1,22 +1,18 @@
-# What Is Not Here, and Why
+# What stays out of this repository
 
-This repository is public on purpose. Some things are absent on
-purpose too.
+- **Farm records.** A farmer owns the record. We keep each farm's
+  exports separate and private. We use them for that farm alone
+  unless the farmer gives permission for another use. No real farm
+  data goes here, even in totals or with names removed.
+- **Partner material.** We keep private conversations with farmers
+  and researchers out of the repository.
+- **Our internal ledger.** For each claim, we track what we've
+  verified, what we're still checking and what we got wrong.
+  While the company is young, we keep the ledger private because
+  it names confidential sources. We publish [how we check our
+  numbers](how-we-grade.md).
+- **A methane product.** We account for methane limits. Our goals
+  are to make the farm money and keep cows healthy and comfortable.
+  We'll update this page if those goals change.
 
-- **No real farm data.** Not anonymized, not aggregated, not ever.
-  A farmer's record belongs to the farmer. Our custody rule: real
-  exports land in isolated private custody, are worked on for that
-  farm, and are promoted nowhere without the farm's own word.
-- **No partner material.** Farmers and researchers who talk with us
-  are not content. Nothing from a private conversation appears here.
-- **No internal ledger.** We keep a claim-by-claim record of what we
-  have proven, what is still working, and what we got wrong. Its
-  public face is the grading language in `how-we-grade.md`. The
-  ledger itself stays private while the company is young, because
-  it names sources we hold in confidence.
-- **No methane product.** Methane is a constraint to satisfy, never
-  the mission and never a headline. The mission is money and happy
-  cows. If that sentence ever changes, this file will say so.
-
-If you think something here crosses one of these lines, open an
-issue. We would rather hear it from you than from a headline.
+Open an issue if you find anything here that crosses these lines.

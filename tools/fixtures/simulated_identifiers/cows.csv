@@ -1,0 +1,4 @@
+barn_number,birth_date,name,status,exit_date,farm_name,owner_email,state,data_source
+007,2017-03-01,Pearl,sold,2022-05-01,Sample Farm,owner@example.invalid,WI,simulated
+007,2022-06-02,Rose,in_herd,,Sample Farm,owner@example.invalid,WI,simulated
+018,2021-04-03,Lily,in_herd,,Sample Farm,owner@example.invalid,WI,simulated

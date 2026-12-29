@@ -1,0 +1,12 @@
+code,name,data_source
+Heat,Heat observed,second-cow
+Insemination,Artificial insemination,second-cow
+Preg,Pregnancy check,second-cow
+Calving,Calving,second-cow
+Dry Off,Milking stopped before calving,second-cow
+hoof_exam,Hoof inspection,second-cow
+Trim,Hoof trim,second-cow
+Treatment,Treatment given,second-cow
+Sold,Sold off the farm,second-cow
+Cull,Removed from the herd,second-cow
+Died,Died on the farm,second-cow

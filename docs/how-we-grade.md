@@ -1,14 +1,13 @@
-# How We Work
+# How we check our numbers
 
-We check our numbers against the record before we print them. We caught
-our own headline overstating the monthly cost of open cows by 23x when
-we checked each cow's last breeding against her pregnancy checks.
-We printed the corrected estimate of $683 a month for open days and
-rebuilt the brief to count only cows checked open.
+We check each number against the record before we publish it.
+For one herd, our first estimate overstated the monthly
+cost of open days by 23x. We went back to each cow's last breeding.
+Did a later pregnancy check show she was open?
 
-A model gives us an estimate. We label it that way and name the method
-and inputs so you can tell what we calculated from what we measured.
-When we get something wrong, we fix it in the open so everyone can see
+We counted only those cows, published the corrected estimate of
+$683 a month and changed the morning brief to use the same rule.
+
+We label model estimates and list the method and inputs so you can
+tell which figures we measured. We publish corrections and explain
 what changed.
-
-Demonstration data: the herd and its figures are simulated.

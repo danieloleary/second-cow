@@ -1,31 +1,27 @@
-# The Farm Export Spec
+# The farm export spec
 
-What Second Cow asks a farm for. Nothing else.
+## The three files to export
 
-## The three files
+Export these files from your herd software.
 
-Your herd system already makes these. We ask for exports, never for
-logins, credentials, or live access.
+1. **Cow file.** Use one row per animal. Include her identity, birth
+   date, breed, status and current lactation details.
+2. **Event file.** Use one row per event. Give the date and cow for
+   each calving, service, pregnancy check, dry-off, treatment, hoof
+   event and exit.
+3. **Item list.** Give a plain name for every code in the first two
+   files.
 
-1. The cow file: one row per animal. Identity, birth date, breed,
-   status, and her current lactation facts.
-2. The event file: one row per thing that happened. Calvings,
-   services, pregnancy checks, dry-offs, treatments, hoof events,
-   exits, each with its date and the cow it belongs to.
-3. The item list: the dictionary that travels with the first two
-   files, so every code in them has a name a human can read.
+## What to leave out
 
-## The never-ask list
+We never ask for logins, passwords, other credentials or live access
+to your system. We never ask for pay records, bank or tax papers,
+barn video, family business details or a neighbor's records. If you
+send extra material, we use only the three exports.
 
-We never ask for pay records, bank or tax papers, live system access
-or passwords, barn video, family business details, or a neighbour's
-records. If a file contains something beyond the three files above,
-we work from the export and leave the rest alone.
+## Your record belongs to you
 
-## Whose record it is
-
-Yours. An export you send is worked on for your snapshot and your
-brief, and it is never published, pooled, or shown to another farm
-unless you have opted into pooling in writing. Pooling, when a farm
-chooses it, is aggregate only, and it never overwrites the farm's
-own record.
+We use your export to prepare your snapshot and morning brief.
+We never publish, pool or show your data to another farm unless
+you opt into pooling in writing. Even then, we share only combined
+figures. Pooling never changes your farm's own record.

@@ -1,52 +1,48 @@
 # Roadmap
 
-Here's what's coming to this repository and what you'll be able to
-do with it. Claim a piece by pull request.
+Open an issue or claim a piece by pull request. Include evidence
+with corrections.
 
-## A complete simulated farm in a folder
+## Check the reports against the herd
 
-You'll get a fictional dairy's cow file, event file and item list,
-plus the morning brief and snapshot they produce. Every animal ID
-will match across the files, so you can test everything here against
-the same herd. When someone asks to see the data, you'll be able to
-hand over the whole folder, every file marked simulated.
+The [herd record](examples/simulated-farm/) includes all three
+export files. Use them to check the counts in the morning brief
+and snapshot.
 
-## The normalization test corpus
+## Test how the checker reads different exports
 
-We'll pair clean exports and deliberately broken ones with the results
-the checker should return. You'll test pounds against kilograms, dates
-that read both ways, duplicate services, events on the wrong cow and
-missing item definitions. You'll be able to test your importer the way
-we test ours, so every tool that passes reads the records the same way.
+Each [test herd](tools/conformance/) comes with the findings you
+should get. Run all the cases to see where the checker falls short.
 
-## The evidence rules
+## Contribute your herd's data
 
-We'll spell out what a cow's record must show before you can call her
-checked open, waiting on a check or a repeat breeder. We'll list what
-rules each one out, too. You'll be able to hold any tool to those
-rules, including ours.
+If you can [share your herd's whole record](docs/contribute-data.md),
+run the [cleaner](tools/sanitize_export.py) at home first.
+We pool the cleaned records and make the combined data public.
 
-## The difficult cows library
+## Evidence rules
 
-We'll give each invented cow a name, a short history and an explanation
-of how to read it. You'll see a negative pregnancy check followed by
-another service, a reused barn number, twins, a backdated exit and
-pregnancy records that disagree. The best cow you can send us will
-be one you invent that breaks the dictionary.
+We'll list what qualifies a cow as checked open, waiting on a check
+or a repeat breeder, and what rules each out. Use those rules to
+check any tool, including ours.
+
+## Difficult cows
+
+We'll give each cow a name, a short history and a guide
+to reading her record. Cases will cover a breeding after a negative
+pregnancy check, a reused barn number, twins, a backdated exit and
+conflicting pregnancy records. Make up a cow and send us a case
+our dictionary can't handle.
 
 ## Vendor translation tables
 
-We'll map DairyComp 305, PCDART and BoviSync to the shared vocabulary
-by version. Each entry will show an exact match, a partial match or
-an unknown. Vendors and experienced users will be able to correct a
-single cell by pull request and keep the standard current together.
+We'll map terms from each version of DairyComp 305, PCDART and
+BoviSync to the shared vocabulary. We'll mark each match as exact,
+partial or unknown. Vendors and experienced users can correct a
+single cell by pull request.
 
 ## Bring your own agent
 
-We'll walk through a farm agent reading the vocabulary and the
-evidence rules to turn a cow file and its events into a morning list.
-Farmers and builders who run their own agents will have an example
-they can run and adapt.
-
-Pick a piece. Open an issue or a pull request. Corrections with
-evidence beat praise.
+We'll publish an example farmers and builders can run and adapt.
+It will show how an agent uses the vocabulary and evidence rules
+to turn a cow file and its events into a morning list.

@@ -1,46 +1,36 @@
 # The Open Dairy Ontology
 
-A shared dictionary for dairy data, built in public.
+Herd programs don't always agree on what counts as a lactation.
+Across the US, Europe and New Zealand, you'll find three or four
+definitions. Some private dictionaries cost a lot to use. Without
+an agreed public dictionary, each builder has to translate the
+same terms again.
 
-## The problem
+## What's in the dictionary
 
-There is no open, agreed ontology for dairy farming. Private ones
-exist behind large paywalls. Meanwhile the same word means different
-things in different systems and different countries. Lactation, the
-most basic unit there is, gets three or four different definitions
-across the US, Europe, and New Zealand. Every integration in this
-industry quietly re-solves the same translation problem, badly, alone.
+- [Event types](event-types.md) covers 30 events, including breeding,
+  pregnancy checks, calving, dry-off and exit. Herd programs use
+  74 spellings for them. [The JSON file](event-types.json) is the
+  source of truth.
+- [Identity schemes](identity-schemes.md) covers 14 ways to identify
+  a cow and when you can use each to match records.
+- [The animal key](animal-key.md) explains why you need both barn
+  number and birth date to match records within a herd.
 
-## What we are building
+## What each entry should tell you
 
-Plain definitions, in farm words, each one carrying:
+- What the term means on a farm.
+- What each major system calls it, where we know the name.
+- How the definition varies by country or system.
+- How confident we are in the definition. See [how we check our
+  work](../docs/how-we-grade.md).
 
-- The term and what it means on a working farm.
-- The names each major system uses for it, where we know them.
-- Where definitions differ by country or system, the difference,
-  stated, never blended away.
-- A confidence grade, the same way we grade everything (see
-  `docs/how-we-grade.md` in the parent repo).
+We'll add separate files for lactation, milk, components, feed,
+health and hoof care as we write and grade the definitions.
 
-## What has landed
+## Help correct a definition
 
-- [`event-types.md`](event-types.md) and
-  [`event-types.json`](event-types.json): the 30 canonical event
-  types (service, pregnancy check, calving, dry-off, exit, and the
-  rest of her life) with the 74 spellings real systems write for
-  them. The JSON is the source of truth.
-- [`identity-schemes.md`](identity-schemes.md): the 14 ways the
-  world names one cow, and the rules each name lives under.
-- [`animal-key.md`](animal-key.md): the working key inside one
-  herd's record, barn number plus birth date, and why neither half
-  is enough alone.
-
-More terms land here as their own files as they are written and
-graded: lactation, milk, components, feed, health, hoof.
-
-## How to help
-
-Farmers, vets, hoof trimmers, researchers, vendors: if a definition
-here is wrong on your farm, say so in an issue with your system and
-your country. A definition that only works in one barn is a note,
-not a definition, and we will label it that way.
+Farmers, vets, hoof trimmers, researchers and vendors can open an
+issue. Tell us your country, which system you use and what the term
+means there. If a definition applies only to one farm, we'll mark
+it as a local note.

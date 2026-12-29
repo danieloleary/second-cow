@@ -2,39 +2,39 @@
 
 Your cow in the herd. Her twin in the cloud.
 
-The first cow makes the milk. The second one makes the decisions.
+The first cow makes the milk. Her twin helps you decide what to do next.
 
-A cow can be code. A sales rep has forty accounts. A farmer has four
-hundred cows, each one a deal moving or quietly dying.
+A sales rep has forty accounts to follow up on. A farmer with four
+hundred cows needs to know which ones are due for a pregnancy check.
 
 I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy
-since I was a student there. I used to take Maria there on dates to
-pet the cows. She's my wife now. Recently she asked me what AI could
-do for a place like that. Second Cow is my answer.
+since I was a student there. My wife and I used to go there on dates
+to pet the cows. Recently she asked me what AI could do for a place
+like that. Second Cow is my answer.
 
-I've spent my career building software for enterprise sales teams. I
-love helping people work a whole book of accounts without dropping a
-single follow-up. Now I get to bring that work to the oldest
-industry there is. On a dairy, the follow-up might be a pregnancy
-check.
+I've spent my career building software that helps enterprise sales
+teams keep track of follow-ups. Now I get to put that work to use in
+an industry I care about. Dairy is one of the world's backbone
+businesses. It's the farmers and entrepreneurs who keep it running.
 
-That's why I care about open data and open standards. Dairy runs on
-records kept in systems that don't speak the same language. One says
-“bred.” Another says “insemination.” We're building a shared
-dictionary and the rest of the open core in public so anyone can use
-it, test it and make it better.
+One herd program calls a breeding “bred.” Another calls it
+“insemination.” I want open data and open standards so you can take
+a cow's history from one program to the next without losing a
+breeding. We're building a shared dictionary in public so anyone can
+use it, test it and correct it.
 
-Then there's Paul, a farmer in Michigan. The tool he needed didn't
-exist, so he built his own AI agent on his own herd's data.
+Very few people are both dairy scientists and AI scientists. One
+goal of this project is to bring the two groups together to work on
+problems farmers face.
 
-Guys like Paul fire me up. Farmers aren't waiting for somebody to
-sell them the future. They're building it in their barns at night.
+Paul, a farmer in Michigan, needed a tool he couldn't find. He built
+his own AI agent using his herd's records.
 
 ![The herd dashboard](assets/dashboard.png)
 
 ![The morning brief](assets/morning-brief.png)
 
-*The demonstration herd.*
+*The herd dashboard and the morning brief.*
 
 ## One record per cow
 
@@ -47,53 +47,50 @@ already exports, join the records by cow and hand you a short
 morning list. Which cows are actually open? Who's due for a check?
 What would it cost to wait another month to breed her?
 
-We sell the joins, not lectures. You know your cows. You've got
-better things to do before breakfast than match up records by hand.
-
-The US has 9.4 million dairy cows in 23,609 herds. Dairy is decades
-behind on software.
+The US has 9.4 million dairy cows in 23,609 herds.
 
 A farmer's record is the farmer's. It never appears here, in any form.
 
 ## What lives here
 
-Dairy data has no shared dictionary. We're building one in public.
-The standard is the strategy. The brain that runs on it stays private.
+The dictionary is public. The software that models the herd stays private.
 
 - [ontology/](ontology/) defines cow events and the ways to name a cow.
 - [spec/](spec/) lays out the files a farm can export from its herd software.
-- [examples/](examples/) shows a morning brief and snapshot for a simulated herd.
-- [tools/](tools/) checks where your files disagree, right on your computer.
+- [examples/](examples/) shows a morning brief, a snapshot and the
+  [complete herd record](examples/simulated-farm/).
+- [tools/](tools/) has a checker, a cleaner and cow status functions.
+  All run on your computer.
 - [docs/](docs/) explains how we check our numbers.
 - [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
 
 ## How we caught a 23x overstatement
 
-Our headline put 117 cows on the open list at $15,702 a month.
-We checked every cow in the simulated herd. Just 6 cows had a negative
+Our first estimate for one herd put 117 cows on the open list at $15,702 a month.
+We checked every cow in the record. Just 6 cows had a negative
 pregnancy check after their last breeding. We added up the cost of open
 days for those cows alone. We printed the corrected estimate of
 $683 a month and rebuilt the [morning brief](examples/morning-brief-sample.md).
-Cows waiting on a check now get their own list. They can't quietly
-slip into the checked open total.
+Cows waiting on a check now get their own list. We leave them out of
+the cost estimate.
 
 ## Try the checker in two minutes
 
 You need Python 3 and nothing else. From the `tools/` folder, run
-the checker on the tiny invented herd that reconciles:
+the checker on the small herd whose files agree.
 
 ```
 python3 export_check.py fixtures/herd_ok/cows.csv fixtures/herd_ok/events.csv fixtures/herd_ok/items.csv
 ```
 
 Then run it on the herd with one planted error of each kind, and
-read what it finds:
+read what it finds.
 
 ```
 python3 export_check.py fixtures/herd_bad/cows.csv fixtures/herd_bad/events.csv fixtures/herd_bad/items.csv
 ```
 
-Then yours: swap in your own three export files. The columns it
+Then try your own three export files. The columns it
 expects are listed in [`tools/README.md`](tools/README.md). It
 changes nothing and sends nothing anywhere.
 
@@ -101,6 +98,7 @@ changes nothing and sends nothing anywhere.
 
 Farmers, read the [vocabulary](ontology/event-types.md) and send us
 a difficult cow. Make her up and tell us where our definitions break.
+Consider [contributing your herd's records](docs/contribute-data.md), too.
 Builders, run the checker and claim a piece of the [roadmap](ROADMAP.md)
 by pull request. Agents, start with [AGENTS.md](AGENTS.md).
 
@@ -108,4 +106,3 @@ by pull request. Agents, start with [AGENTS.md](AGENTS.md).
 
 MIT for code. The ontology is offered for anyone to use, copy, and build on.
 
-Demonstration data: the herd and its figures are simulated.

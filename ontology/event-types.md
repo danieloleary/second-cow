@@ -1,80 +1,67 @@
 # Event Types
 
-The shared vocabulary for what happened to a cow.
+One herd program records a breeding as "Insemination," another as
+"service" and a third as "bred." A reader that looks for just one
+word can miss thousands of breedings without reporting an error.
 
-Every herd system writes the same events in its own words. One
-system's "Insemination" is another's "service" and a third's "bred."
-When software reads those words without a translation table, it does
-not report an error. It reports a false absence: no breedings on this
-farm, on a farm holding thousands of services. That failure is why
-this file exists.
+## How to match an event
 
-## The rule
+Keep the original spelling in the record. When reading it, ignore
+case and any whitespace at either end. Look up the spelling in the table.
+If there's no match, mark it unmapped and list it in every report
+that uses the record. Never guess the closest match.
 
-A stored record keeps the spelling its own system wrote. Readers
-translate through this table. A spelling that is not in the table is
-not forced into the nearest type. It stays visibly unmapped, and any
-report built on the record names what it could not read instead of
-calling the herd quiet.
-
-Matching is case-insensitive and ignores surrounding whitespace.
-
-The machine-readable source of truth is
-[`event-types.json`](event-types.json): 30 canonical types, 74
-accepted spellings. If this page and the JSON ever disagree, the
-JSON wins and the page gets fixed in the same change.
+[The JSON file](event-types.json) defines 30 canonical types and 74
+accepted spellings. If this page disagrees with the JSON, follow
+the JSON and fix the page in the same change.
 
 ## The JSON format
 
-The file is one object:
+The file contains one object.
 
-- `name` and `version`: the vocabulary's name and version. The
-  version moves when a type or spelling is added, changed, or
-  removed, so a tool can pin to the table it was tested against.
-- `date`: the date of this version.
-- `note`: the matching rule, stated for whoever reads the file
-  without this page.
-- `canonical_count` and `spelling_count`: the counts in this
-  version, so a reader can check the file arrived whole.
-- `event_types`: the list of types. Each entry carries:
-  - `canonical`: the one name this vocabulary uses for the event.
-  - `meaning`: what the event means, in the same words as the
-    table below.
-  - `standards_family`: the family this type sits in, named for
-    the standards and recording worlds it maps toward. A grouping
-    label, not a second definition.
-  - `accepted_spellings`: every spelling a source system is known
-    to write for this event, the canonical name included. Matching
-    is case-insensitive and ignores surrounding whitespace.
+- `name` and `version` identify the vocabulary. Change the version
+  whenever you add, edit or remove a type or spelling. Tools can
+  then use the version they were tested with.
+- `date` gives the date of this version.
+- `note` explains the matching rule.
+- `canonical_count` and `spelling_count` let you check that the file
+  is complete.
+- `event_types` lists the events. Each entry has four fields.
+  - `canonical` gives the shared name.
+  - `meaning` defines the event.
+  - `standards_family` groups events by the recording standards
+    they relate to. It doesn't change the definition.
+  - `accepted_spellings` lists all known spellings for the event,
+    including the canonical name.
 
 ## The 30 canonical types
 
 | Canonical type | What it means | Accepted spellings |
 | --- | --- | --- |
-| `service` | A breeding. She was inseminated, by AI or a bull service, and the service was recorded. | `ai_service`, `bred`, `breeding`, `insemination`, `service` |
-| `hoof_inspection` | Her hooves were examined. A lesion finding may ride on this event. | `hoof_exam`, `hoof_inspection` |
-| `calving` | She gave birth and a new lactation opened. | `calving`, `fresh` |
-| `pregnancy_check` | A pregnancy examination, with its result. The check that turns a served cow into a confirmed pregnant cow or a checked open cow. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
-| `exit` | An animal left the herd: sold, culled, or removed. The departure itself, whatever the reason. | `cull`, `exit`, `removal`, `sold` |
-| `diagnosis` | A diagnosis was recorded, without a more specific home in this list. | `diagnosis` |
-| `heat` | She showed heat (estrus) and it was recorded, served or not. | `estrus`, `heat`, `oestrus` |
-| `dry_off` | Milking stopped for this lactation. She entered the dry period. | `dry`, `dry off`, `dry_off` |
-| `birth` | An animal was born. The calf's own record opens here. | `birth` |
-| `entry` | An animal entered the herd: bought in, or a homebred heifer joining the herd. | `entry` |
+| `service` | The record shows she was bred by artificial insemination or natural service. | `ai_service`, `bred`, `breeding`, `insemination`, `service` |
+| `hoof_inspection` | Someone examined her hooves and may have recorded a lesion. | `hoof_exam`, `hoof_inspection` |
+| `calving` | She calved and started a new lactation. | `calving`, `fresh` |
+| `pregnancy_check` | A pregnancy exam and its result. After breeding, the result can confirm she's pregnant or show she's open. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
+| `exit` | She left the herd through sale, culling or other removal. | `cull`, `exit`, `removal`, `sold` |
+| `diagnosis` | The recorded diagnosis has no more specific type in this table. | `diagnosis` |
+| `heat` | The record shows she was in heat (estrus), whether or not she was bred. | `estrus`, `heat`, `oestrus` |
+| `dry_off` | Milking stopped for this lactation and her dry period began. | `dry`, `dry off`, `dry_off` |
+| `birth` | The calf was born. Her own record starts here. | `birth` |
+| `entry` | A purchased animal or a homebred heifer joined the herd. | `entry` |
 | `pen_move` | She changed pens or management groups. | `change group`, `move`, `pen_move`, `toclose` |
-| `death` | An animal died on the farm. | `death`, `died` |
-| `abortion` | A pregnancy ended early and was recorded as an abortion. | `abort`, `abortion` |
-| `pregnancy_loss` | A pregnancy that had been confirmed was later found lost. | `pregnancy_loss` |
-| `do_not_breed` | She was marked not to be served again. A decision recorded as an event. | `dnb`, `do_not_breed`, `not for insemination`, `not for lnsemination` |
-| `treatment` | A treatment was given. | `treated`, `treatment` |
-| `hoof_trim` | Her hooves were trimmed. A procedure. A trim by itself does not imply a lesion was found. | `hoof_trim`, `hooftrm`, `trim` |
-| `milking` | A milking, recorded as an event. | `milking` |
-| `robot_visit` | A milking robot visit, including visits that ended refused, incomplete, or failed. | `failed`, `incomplete`, `milked`, `refused`, `robot_visit` |
-| `test_day` | A test day: milk weighed and sampled for components, DHIA style. | `test_day` |
+| `death` | She died on the farm. | `death`, `died` |
+| `abortion` | Her pregnancy ended early and the farm recorded an abortion. | `abort`, `abortion` |
+| `pregnancy_loss` | The farm learned she had lost a confirmed pregnancy. | `pregnancy_loss` |
+| `do_not_breed` | The farm recorded a decision to stop breeding her. | `dnb`, `do_not_breed`, `not for insemination`, `not for lnsemination` |
+| `treatment` | She received treatment. | `treated`, `treatment` |
+| `hoof_trim` | Someone trimmed her hooves. A trim alone tells you nothing about lesions. | `hoof_trim`, `hooftrm`, `trim` |
+| `milking` | The record shows a milking. | `milking` |
+| `robot_visit` | She visited the milking robot. Count refused, incomplete and failed visits too. | `failed`, `incomplete`, `milked`, `refused`, `robot_visit` |
+| `test_day` | Her milk was weighed and sampled for components, as on a DHIA test day. | `test_day` |
 | `weighing` | She was weighed. | `weigh_day`, `weighing` |
-| `vaccination` | A vaccination was given. | `vacc`, `vaccination` |
+| `vaccination` | She received a vaccine. | `vacc`, `vaccination` |
 | `hoof_bath` | She went through the hoof bath. | `bath`, `hoof_bath` |
-| `diagnostic_test` | A diagnostic test was run, for example a culture. The test, not its result. | `culture`, `diagnostic_test` |
+| `diagnostic_test` | Someone ran a test, such as a culture. This event records the test itself. The result is separate. | `culture`, `diagnostic_test` |
 | `mastitis_case` | A case of mastitis was diagnosed. | `mastit`, `mastitis_case` |
 | `metritis_case` | A case of metritis was diagnosed. | `metritis_case` |
 | `displaced_abomasum` | A displaced abomasum was diagnosed. | `displaced_abomasum`, `lda` |
@@ -82,23 +69,19 @@ The file is one object:
 | `milk_fever` | Milk fever (hypocalcemia) was diagnosed. | `milk_fever`, `milkfv` |
 | `ketosis_case` | A case of ketosis was diagnosed or recorded as an episode. | `clinical_ketosis`, `ketosis_case`, `ketosis_episode` |
 
-## Two splits worth knowing
+## Counting lesions and vaccinations
 
-**Hoof inspection is not hoof trim.** An inspection is an
-examination; a lesion finding may ride on it. A trim is a procedure;
-it implies nothing about what was found. Systems that write one word
-for both make recurrence invisible, so the vocabulary keeps them
-apart, and neither one implies a finding by itself.
+To tell whether a lesion came back, compare the findings from
+successive hoof inspections. Neither an inspection nor a trim
+alone tells you a lesion was present. Using one code for both can
+hide repeat lesions.
 
-**Vaccination rides with treatments in some systems.** The
-canonical list gives it its own type so a reader can count
-vaccinations without guessing which treatments they were.
+Some systems file vaccinations under treatments. We give vaccines
+their own event type so you can count them separately.
 
-## Unmapped on purpose
+## Unmapped DairyComp terms
 
-Six DairyComp dictionary names have no canonical home yet, and stay
-visibly unmapped rather than guessed: HOSP, WELL, CHECK, KETONE,
-WRAP, UTERUS. Each lacks a settled public definition (what CHECK
-examines, whether WRAP is a treatment). If your system defines one
-of them, that definition, from your farm, is exactly the pull
-request this repo wants.
+Six names still lack agreed public definitions. Leave HOSP, WELL,
+CHECK, KETONE, WRAP and UTERUS visibly unmapped. What does CHECK
+examine? Does WRAP mean a treatment? If your system defines any
+of these terms, propose the definition in a pull request.

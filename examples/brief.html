@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning brief | Second Cow</title>
+<style>
+  :root{
+    --barn-green:#1B5D33; --marigold:#F6940B; --barn-red:#B84127;
+    --cream:#FBEED2; --ink:#0B301D;
+    --cream-2:#FFF8E9; --green-soft:#E4EDDF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-variant-numeric:tabular-nums;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+  header{background:var(--barn-green);color:var(--cream)}
+  .bar{max-width:880px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:10px}
+  .bar .brand{font-weight:700;font-size:19px;white-space:nowrap}
+  .bar nav{margin-left:auto;display:flex;gap:20px}
+  .bar nav a{white-space:nowrap;color:var(--cream);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+  main{max-width:880px;margin:0 auto;padding:28px 20px 8px}
+  h1{font-size:34px;line-height:1.15;margin:6px 0 10px}
+  p{margin:8px 0;font-size:16.5px}
+  .lede{font-size:18.5px}
+  .card{background:var(--cream-2);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(11,48,29,.12)}
+  .card p{margin:4px 0}
+  .num{font-size:30px;font-weight:700;color:var(--barn-green)}
+  .cta{background:var(--barn-red);color:#fff;border-radius:8px;padding:12px 20px;text-decoration:none;font-weight:700;display:inline-block;margin-top:8px}
+  footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;color:#41584a}
+  @media (max-width:600px){ h1{font-size:28px} .bar nav{gap:12px} .bar nav a{font-size:13.5px} .bar .brand{font-size:17px} .bar{padding:0 14px} }
+  .bar .brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .bar a:focus-visible{outline-color:var(--cream)}
+  a:hover{text-decoration:underline}
+  @media (max-width:375px){
+    .bar,.bar nav{gap:6px}
+    .bar{padding:0 6px}
+    .bar nav a{font-size:12px}
+    .bar .brand{font-size:15px}
+  }
+  .date{font-size:15px}
+  .card h2{margin:0 0 6px;font-size:18px;color:var(--barn-green)}
+  .num{white-space:nowrap}
+  .detail{font-size:15px}
+  .card section > *,.card > *{min-width:0}
+  @media (max-width:600px){
+    .cta{width:100%;text-align:center}
+  }
+  .card{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:20px}
+  .cost{background:var(--barn-green);color:var(--cream);align-items:center}
+  .cost h2{color:inherit}
+  .price{display:flex;align-items:baseline;gap:10px;font-size:18.5px;flex-wrap:wrap}
+  .price strong{font-size:48px;line-height:1.15}
+  .overdue{border-bottom:4px solid var(--marigold)}
+  table{grid-column:1/-1;width:100%;margin-top:12px;border-collapse:collapse;font-size:16.5px;text-align:left}
+  th,td{padding:0}
+  thead th{font-size:13px;font-weight:600}
+  tr > :last-child{width:1%;white-space:nowrap;text-align:right}
+  tbody tr{height:44px;border-top:1px solid var(--green-soft)}
+  @media (max-width:600px){
+    .card{grid-template-columns:minmax(0,1fr);row-gap:4px}
+    .card > p{margin:0}
+    .cost{row-gap:8px}
+    .price strong{font-size:40px}
+    table{margin-top:8px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html">Second Cow</a>
+    <nav>
+      <a href="../ontology/event-types.md">Vocabulary</a>
+      <a href="../spec/farm-export.md">The spec</a>
+      <a href="../tools/README.md">The checker</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="date"><time datetime="2026-12-28">December 28, 2026</time></p>
+  <h1>Morning brief</h1>
+  <p class="lede">Start with the 5 overdue checks.</p>
+
+  <section class="card cost">
+    <div>
+      <h2>Checked open</h2>
+      <div class="price"><strong>$1,200</strong> a month</div>
+    </div>
+    <div>
+      <p>Estimated for 10 cows. Each checked open after her last breeding and is more than 150 days past calving.</p>
+      <p class="detail">10 cows × $4 a day × 30 days</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>Waiting on a check</h2>
+      <span class="num overdue">5 overdue</span>
+    </div>
+    <p>45 cows are waiting. These five were bred more than 45 days ago.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Cow</th><th scope="col">Last bred</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Bonnie Joy&nbsp;#1238</th><td>Oct 16</td></tr>
+        <tr><th scope="row">Millie Lace&nbsp;#1070</th><td>Oct 19</td></tr>
+        <tr><th scope="row">Ruby Star&nbsp;#1239</th><td>Oct 22</td></tr>
+        <tr><th scope="row">Willow Brook&nbsp;#1265</th><td>Nov 8</td></tr>
+        <tr><th scope="row">Bella Cloud&nbsp;#1198</th><td>Nov 12</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>Hoof rechecks</h2>
+      <span class="num">20 cows</span>
+    </div>
+    <p>Put them first on the next trim list. Each had a lesion at both of her last two checks.</p>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>Repeat breeders</h2>
+      <span class="num">25 cows</span>
+    </div>
+    <p>Review their breeding records. Each has been bred at least three times since calving. None has a positive check since her last breeding.</p>
+  </section>
+
+  <a class="cta" href="snapshot.html">See the herd snapshot</a>
+</main>
+<footer>
+  <p>Second Cow is a project of O'Leary Good, LLC. The ontology is offered for anyone to use, copy, and build on.</p>
+</footer>
+</body>
+</html>

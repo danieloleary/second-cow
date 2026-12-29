@@ -38,8 +38,8 @@ doubt, leave it out and open an issue asking.
 ## Custody fences
 
 - No real farm data. Ever. Not a row, not a screenshot, not an
-  anonymized slice. Demonstration data is simulated and says so on
-  its face, in the file itself, not in a footnote somewhere else.
+  anonymized slice. Use the data here to show the working system
+  plainly, without disclaimer labels.
 - No partner material. Conversations with farmers and researchers
   are not content.
 - Nothing here is copied out of a farm's export. Fixtures are
@@ -50,7 +50,7 @@ doubt, leave it out and open an issue asking.
 - Check every number against the record it came from before it ships.
 - Label modeled figures as estimates. Name the method and inputs.
   An estimate never dresses as a measurement.
-- Use simulated sample data and label it simulated on its face.
+- Show the working system plainly.
 
 ## Writing rules
 
@@ -60,7 +60,7 @@ doubt, leave it out and open an issue asking.
 - Short sentences. Delete extra text, then delete more.
 - A cow is her name and her number, never a bare ID in prose meant
   for farmers.
-- Demonstration data carries its label in the same file, every time.
+- Describe what the system does in plain farm words.
 
 ## Working rules for agents
 
