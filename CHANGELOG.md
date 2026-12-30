@@ -5,6 +5,8 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 ## Unreleased: Second Cow skills (2026-12-30)
 
+- Clarify dry versus pregnant state totals, unresolved conflicts between exports, and conditional cost assumptions. Remove answer hint from fictional workbook while keeping raw source tabs identical.
+
 - Add one downloadable fictional workbook, identical to the current source CSVs. Unify conflicting example pages and distinguish overdue from due today.
 - Add repeat-use prompts for changes, missing files, handoff and farmer-reported notes. Simplify the homepage.
 

@@ -32,7 +32,7 @@ For a large file, use the assistant's available spreadsheet/file analysis capabi
 
 ## Return something useful
 
-Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; label estimates and their assumptions. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
+Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; do not mix overlapping state categories. Label estimates and their assumptions. Do not classify a combined contradictory history from only its latest export. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
 
 ## Repeat use without extra admin
 
@@ -78,7 +78,7 @@ A source row, a normalized event, a result, a dated interpretation, and a sugges
 | Later explicit positive check after latest service | Recorded positive / supported pregnant state as of cutoff, absent a later contradiction. It does not prove which service caused conception. |
 | Pregnancy loss | Prior positive no longer establishes active pregnancy; do not invent a new negative exam. Review before recommending work. |
 | New service after positive, same-day service/check of unknown order, unknown/qualified or conflicting result | Review required; withhold routine jobs. |
-| Dry-off | Milking ended; not proof of pregnancy. |
+| Dry-off | Milking ended; not proof of pregnancy. A supported dry cow may also have a recorded positive check, but in a mutually exclusive herd state breakdown, count her as dry, not twice or as actively milking pregnant. If the underlying pregnancy evidence does not reconcile, hold. |
 | Calving | Ends the previous episode. |
 | Do not breed | Separate decision; no implied pregnancy result. |
 | Exit or death by cutoff | No subsequent active-herd work for that animal. |
@@ -86,6 +86,12 @@ A source row, a normalized event, a result, a dated interpretation, and a sugges
 | Movement document only | Documents an intended or recorded movement, not actual arrival. Separate dated linked arrival evidence is needed. |
 
 Treat unreadable or missing dates, repeated same-day services, edits without persistent event identity, and unknown/ambiguous source coverage as evidence problems. Resolve them with the farmer or source documentation, preserving original rows and the correction provenance. Do not guess clinical findings or dates. If an event is absent, say "not recorded in the supplied files" rather than "never happened." Use the farmer's documented work protocols for scheduling. No coverage implies no reliable herd-wide conclusion.
+
+When reporting herd totals, state whether categories overlap. For a mutually exclusive lifecycle breakdown, distinguish active pregnant, dry, checked open, waiting, not yet served, exited, and unresolved. Do not add dry cows to active pregnant counts. A broad supported-positive count may include dry cows only if the overlap is explicit.
+
+An export-to-export same-day conflict without a stable event ID or verified correction is a review hold. You may describe each file's recorded result in isolation, but do not classify the combined record as checked open or pregnant, or issue a routine job, until resolved.
+
+Money: if a user mentions an existing estimate, reconstruct its stated inputs if available, label them as assumptions, and distinguish that arithmetic from measured losses or savings. Days since calving are not confirmed days open. If the rate or period is not supplied, do not invent it; show only a conditional formula and ask for the missing input.
 
 
 ## Bundled reference: references/routine.md
@@ -137,6 +143,8 @@ Everything below is invented. Export scope: one herd, one source, active roster,
 Ask: "Which cows can I confidently call checked open as of June 30? What do I need to investigate?"
 
 Expected: Daisy 007 has a dated negative check after service (events rows 2–3); Rose 008 has a later pregnancy loss (rows 4–6), so her prior positive is no longer sufficient, not a new negative exam; Clover 009 has same-day service and negative check with no proven order (rows 7–8), review instead of checked open. One supported checked-open case, two review cases. No due dates or treatment recommendations without the farmer's protocol.
+
+For a larger fictional workbook, the sample cost illustration is conditional, not an observed loss: 10 eligible cows × assumed $4 per day × 30 days = $1,200. The workbook has no measured financial loss or cost records. Do not apply this assumed rate to a real farm.
 
 
 ## Bundled reference: references/event-types.json

@@ -27,3 +27,5 @@ Everything below is invented. Export scope: one herd, one source, active roster,
 Ask: "Which cows can I confidently call checked open as of June 30? What do I need to investigate?"
 
 Expected: Daisy 007 has a dated negative check after service (events rows 2–3); Rose 008 has a later pregnancy loss (rows 4–6), so her prior positive is no longer sufficient, not a new negative exam; Clover 009 has same-day service and negative check with no proven order (rows 7–8), review instead of checked open. One supported checked-open case, two review cases. No due dates or treatment recommendations without the farmer's protocol.
+
+For a larger fictional workbook, the sample cost illustration is conditional, not an observed loss: 10 eligible cows × assumed $4 per day × 30 days = $1,200. The workbook has no measured financial loss or cost records. Do not apply this assumed rate to a real farm.

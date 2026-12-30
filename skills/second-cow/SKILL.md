@@ -30,7 +30,7 @@ For a large file, use the assistant's available spreadsheet/file analysis capabi
 
 ## Return something useful
 
-Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; label estimates and their assumptions. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
+Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; do not mix overlapping state categories. Label estimates and their assumptions. Do not classify a combined contradictory history from only its latest export. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
 
 ## Repeat use without extra admin
 
