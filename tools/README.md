@@ -1,12 +1,14 @@
 # The Export Checker
 
+Farmers: [use the skill in your existing AI](../docs/use-second-cow-with-ai.md). The following tools are optional developer verification.
+
 The checker compares your three export files on your computer.
 It reports where they disagree. It leaves the files alone and
 sends nothing anywhere.
 
 ## What you need
 
-- Python 3, which most computers already have.
+- Python 3 (developer tooling, not required by the skill).
 - Your three export files, as CSV: the cow file, the event file,
   and the item list. The columns it expects are listed at the top
   of `export_check.py`. If your system's headers differ, rename the
@@ -37,7 +39,7 @@ python3 export_check.py cows.csv events.csv items.csv
 5. **Missing birth dates.** Fill in each cow's birth date. A barn
    number alone cannot tie an event to a cow.
 6. **Unreadable dates.** Check birth dates, exit dates and event
-   dates. Use YYYY-MM-DD or put the month first in slash dates
+   dates. Prefer YYYY-MM-DD or use MM/DD/YYYY. Two-digit slash dates use the DairyComp 50-year pivot (00–49 = 2000–2049; 50–99 = 1950–1999); resolve different source conventions before importing
    like 04/10/2026 or 4/10/26.
 7. **Unmapped spellings.** Your item list defines the word, but
    the shared vocabulary does not. Review those events by hand.

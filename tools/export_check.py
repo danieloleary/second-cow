@@ -55,6 +55,9 @@ def load_vocabulary(path: Path = VOCAB_PATH) -> dict[str, str]:
 def parse_date(raw: str | None) -> date | None:
     """Read an ISO date or timestamp, MM/DD/YYYY or MM/DD/YY.
 
+    The slash-date compatibility convention uses the DairyComp 50-year
+    pivot (00–49 -> 2000–2049; 50–99 -> 1950–1999). Prefer ISO;
+    other source conventions must be resolved before import.
     Blank and unreadable values return None. check() collects and
     reports the unreadable values.
     """
@@ -68,7 +71,11 @@ def parse_date(raw: str | None) -> date | None:
     except ValueError:
         for fmt in ("%m/%d/%Y", "%m/%d/%y"):
             try:
-                return datetime.strptime(text, fmt).date()
+                parsed = datetime.strptime(text, fmt).date()
+                if fmt == "%m/%d/%y":
+                    year = int(text.rsplit("/", 1)[-1])
+                    parsed = parsed.replace(year=(1900 if year >= 50 else 2000) + year)
+                return parsed
             except ValueError:
                 continue
         return None

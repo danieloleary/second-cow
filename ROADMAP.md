@@ -3,6 +3,8 @@
 Open an issue or claim a piece by pull request. Include evidence
 with corrections.
 
+This public roadmap improves useful, independently usable tools for farmers and their existing AI assistants. Keep basic record reading, interoperability, explicit calculations and review aids free. Maintained herd intelligence, private research and service operation are separate from this repository.
+
 ## From DairyComp 305 to the morning list
 
 In [tools/](tools/), the importer reads three DairyComp 305 reports.
@@ -72,6 +74,14 @@ Next: verify scope authorization and stable event identifiers for each
 source; implement an MCP adapter that exposes the same versioned JSON
 under explicit read-only local batch permissions. No hosted MCP service
 or writeback is claimed.
+
+The farmer path is [the portable skill](docs/use-second-cow-with-ai.md), not a new dashboard, terminal or server. Attach the reports already available in the assistant the farmer uses. First-value jobs: a missing-record review, a cow history, a daily list and a comparison against the previous export. Test on the same invented workbook in multiple assistants, including incomplete inputs and source-citation accuracy. Verify fit against farmers' real workflows before adding specialized interfaces.
+
+For engineers, the [portable herd history](docs/portable-history.md) and optional deterministic checker remain independent verification tools. No MCP server required; add an adapter only if a real integration needs it.
+
+## Farm data dictionary
+
+[Practical definitions](ontology/farm-data-dictionary.md) and [semantic layer](ontology/semantic-layer.md) are the first farmer-facing measurement dictionary. Next: verify source-specific vendor profiles with versioned definitions and real authorized examples, add coverage for more metrics, and test unit/method/grain/time comparability. Do not change runtime ontology mappings until independently verified.
 
 ## Institutional standards
 

@@ -1,4 +1,6 @@
-# The Open Dairy Ontology
+# Farm data dictionary and semantic layer
+
+**Start here:** [What does this field mean?](farm-data-dictionary.md) · [Map my own report or sensor](semantic-layer.md). The existing event vocabulary, ID and standards documents below remain technical references.
 
 Herd programs don't always agree on what counts as a lactation.
 Across the US, Europe and New Zealand, you'll find three or four
@@ -34,8 +36,7 @@ same terms again.
 - How the definition varies by country or system.
 - How confident we are in the definition. See [How We Work](../docs/how-we-grade.md).
 
-We'll add separate files for lactation, milk, components, feed,
-health and hoof care as we write and grade the definitions.
+The initial practical dictionary covers cow records, milk, sensors, feed and business terms. Additional vendor profiles and measurement definitions require reviewed source evidence.
 
 ## Help correct a definition
 

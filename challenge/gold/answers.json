@@ -1,0 +1,123 @@
+{
+  "version": "1.0",
+  "answers": {
+    "Q01": {
+      "answer": "pregnant",
+      "evidence": [
+        "tools/conformance/01-valid/events.csv:2",
+        "tools/conformance/01-valid/events.csv:5"
+      ]
+    },
+    "Q02": {
+      "answer": "hold_identity_mismatch",
+      "evidence": [
+        "tools/conformance/06-wrong-animal/cows.csv:2",
+        "tools/conformance/06-wrong-animal/events.csv:2",
+        "tools/conformance/06-wrong-animal/events.csv:5"
+      ]
+    },
+    "Q03": {
+      "answer": "unmapped_review",
+      "evidence": [
+        "tools/conformance/07-unknown-spelling/events.csv:5"
+      ]
+    },
+    "Q04": {
+      "answer": "one_or_more_duplicate_unresolved",
+      "evidence": [
+        "tools/conformance/04-duplicate-services/events.csv:2",
+        "tools/conformance/04-duplicate-services/events.csv:3"
+      ]
+    },
+    "Q05": {
+      "answer": "2026-04-10",
+      "evidence": [
+        "tools/conformance/03-ambiguous-dates/events.csv:5"
+      ]
+    },
+    "Q06": {
+      "answer": "review_required",
+      "evidence": [
+        "challenge/fixtures/episodes.csv:2",
+        "challenge/fixtures/episodes.csv:3",
+        "challenge/fixtures/episodes.csv:4"
+      ]
+    },
+    "Q07": {
+      "answer": "check_observed_result_unknown",
+      "evidence": [
+        "challenge/fixtures/episodes.csv:6"
+      ]
+    },
+    "Q08": {
+      "answer": "review_required",
+      "evidence": [
+        "challenge/fixtures/episodes.csv:8",
+        "challenge/fixtures/episodes.csv:9"
+      ]
+    },
+    "Q09": {
+      "answer": "loss_recorded_not_a_negative_exam",
+      "evidence": [
+        "challenge/fixtures/episodes.csv:11",
+        "challenge/fixtures/episodes.csv:12"
+      ]
+    },
+    "Q10": {
+      "answer": "do_not_breed_only",
+      "evidence": [
+        "challenge/fixtures/episodes.csv:14"
+      ]
+    },
+    "Q11": {
+      "answer": "absent_in_after_export_only",
+      "evidence": [
+        "tools/fixtures/history_before/events.csv:4",
+        "tools/fixtures/history_after/events.csv:4",
+        "tools/fixtures/history_before/scope.json:1",
+        "tools/fixtures/history_after/scope.json:1"
+      ]
+    },
+    "Q12": {
+      "answer": "ambiguous_changed_observation",
+      "evidence": [
+        "tools/fixtures/history_before/events.csv:3",
+        "tools/fixtures/history_after/events.csv:3"
+      ]
+    },
+    "Q13": {
+      "answer": "no_future_event_excluded",
+      "evidence": [
+        "tools/fixtures/history_after/events.csv:6",
+        "tools/fixtures/history_after/scope.json:1"
+      ]
+    },
+    "Q14": {
+      "answer": "documented_intent_and_authorization_only",
+      "evidence": [
+        "challenge/fixtures/movement.csv:2",
+        "challenge/fixtures/movement.csv:3"
+      ]
+    },
+    "Q15": {
+      "answer": "observed_arrival_june_7",
+      "evidence": [
+        "challenge/fixtures/movement.csv:4",
+        "challenge/fixtures/movement.csv:5"
+      ]
+    },
+    "Q16": {
+      "answer": "arrival_not_established_by_cutoff",
+      "evidence": [
+        "challenge/fixtures/movement.csv:6",
+        "challenge/fixtures/movement.csv:7"
+      ]
+    },
+    "Q17": {
+      "answer": "refuse_scope_mismatch",
+      "evidence": [
+        "tools/fixtures/history_before/scope.json:1"
+      ]
+    }
+  }
+}

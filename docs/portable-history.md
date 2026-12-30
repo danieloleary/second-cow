@@ -1,4 +1,6 @@
-# Bring your own agent: portable herd history
+# Developer verification: portable herd history
+
+For the no-install farmer workflow, [use the Second Cow skill](use-second-cow-with-ai.md). This page documents the optional local verifier.
 
 The two tools run on local, authorized copies of one herd's normalized
 records. They need Python 3 and no service or account. They do not

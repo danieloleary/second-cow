@@ -1,40 +1,12 @@
 # Second Cow
 
-Your cow in the herd. Her twin in the cloud.
+Use the AI you already have to understand the herd records you already export. Get a short, source-backed answer, not another dashboard.
 
-The first cow makes the milk. Her twin helps you decide what to do next.
+1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
+2. Attach your authorized report or [fictional example workbook](downloads/second-cow-example-herd.xlsx).
+3. Ask: “Use Second Cow. What needs my attention today? Show the source rows and separate uncertain records.”
 
-A sales rep has forty accounts to follow up on. A farmer with four
-hundred cows needs to know which ones are due for a pregnancy check.
-
-I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy
-since I was a student there. My wife and I used to go there on dates
-to pet the cows. Recently she asked me what AI could do for a place
-like that. Second Cow is my answer.
-
-I've spent my career building software that helps enterprise sales
-teams keep track of follow-ups. Now I get to put that work to use in
-an industry I care about. Dairy is one of the world's backbone
-businesses. It's the farmers and entrepreneurs who keep it running.
-
-One herd program calls a breeding “bred.” Another calls it
-“insemination.” I want open data and open standards so you can take
-a cow's history from one program to the next without losing a
-breeding. We're building a shared dictionary in public so anyone can
-use it, test it and correct it.
-
-Very few people are both dairy scientists and AI scientists. One
-goal of this project is to bring the two groups together to work on
-problems farmers face.
-
-Paul, a farmer in Michigan, needed a tool he couldn't find. He built
-his own AI agent using his herd's records.
-
-![The herd dashboard](assets/dashboard.png)
-
-![The morning brief](assets/morning-brief.png)
-
-*The herd dashboard and the morning brief.*
+No need to install Python or a separate app. See the [setup guide](docs/use-second-cow-with-ai.md) for platform and data handling details.
 
 ## One record per cow
 
@@ -54,8 +26,11 @@ A farmer's record is the farmer's. It never appears here, in any form.
 
 ## What lives here
 
+Our free tools are for workflows a farmer can do with their own records and AI. Use them without a Second Cow subscription. Separately, Second Cow is developing a maintained intelligence service for the dairy business: herd predictions, feed costs, contracts, document intelligence, business follow-up and verified outcomes. The free tools do not require that service.
+
 The dictionary is public. The software that models the herd stays private.
 
+- [Farm data dictionary](ontology/farm-data-dictionary.md) and [interpret your data](ontology/semantic-layer.md) help map your columns and sensor values.
 - [ontology/](ontology/) defines cow events and the ways to name a cow.
 - [spec/](spec/) lays out the files a farm can export from its herd software.
 - [examples/](examples/) shows a morning brief, a snapshot and the
@@ -65,17 +40,13 @@ The dictionary is public. The software that models the herd stays private.
 - [docs/](docs/) explains how we check our numbers.
 - [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
 
-## How we caught a 23x overstatement
+## Try it on an invented herd
 
-Our first modeled estimate for an example herd put 117 cows on the open list at $15,702 a month. This is a model correction, not measured farm savings.
-We checked every cow in the record. Just 6 cows had a negative
-pregnancy check after their last breeding. We added up the cost of open
-days for those cows alone. We printed the corrected estimate of
-$683 a month and rebuilt the [morning brief](examples/morning-brief-sample.md).
-Cows waiting on a check now get their own list. We leave them out of
-the cost estimate.
+Download the [example herd workbook](downloads/second-cow-example-herd.xlsx) and attach it with the skill. It contains 295 invented animal records, 8,631 dated event rows and 11 item definitions. Not a real farm.
 
-## Try the checker in two minutes
+Ask: “Which cows warrant a review today? Separate overdue checks from checks due today and cite the records.” The [December 28 example](examples/simulated-farm/brief.md) has 10 checked-open cows, 45 waiting on a check, five overdue and two due on the date, 20 hoof rechecks and 25 repeat breeders. These are software-derived results from fictional records, not measured farm outcomes. The older $683 example was a different illustration and is not the downloadable herd.
+
+## Developer verification (optional)
 
 You need Python 3 and nothing else. From the `tools/` folder, run
 the checker on the small herd whose files agree.

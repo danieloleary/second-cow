@@ -11,7 +11,7 @@ Events list:
 ALTER\\2 item list:
     Name,Index,Loc/Op1,Len/Op2,Type,Description
 
-Dates put the month first (MM/DD/YY). Use a separate output folder.
+Dates put the month first (MM/DD/YY); two-digit years use the documented 50-year DairyComp pivot. Prefer four-digit years when exporting. Use a separate output folder.
 Look in unmapped.csv for the original event rows needing review.
 All non-summary cow and event rows stay in the standard export.
 """

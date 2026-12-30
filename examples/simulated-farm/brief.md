@@ -1,3 +1,5 @@
+> **Fictional example herd.** Not actual farm records.
+
 # Morning brief for 2026-12-28
 
 ## Checked open
@@ -7,13 +9,12 @@
 Each had a negative pregnancy check after her last breeding.
 All are past 150 days since calving.
 
-We use an estimated $4 an open day, or $120 per cow for 30 days once
-she is past 150 days open.
+We use an estimated $4 an open day, or $120 per cow for 30 days for cows more than 150 days since their recorded calving and with a later negative check.
 
 ## Waiting on a check
 
 45 cows have had no pregnancy check since their last service.
-Start with the 5 overdue cows. Their last service was more than 45 days ago.
+Five are overdue and two are due today under the illustrative 45-day interval. Confirm the actual farm protocol.
 
 ## Hoof rechecks
 

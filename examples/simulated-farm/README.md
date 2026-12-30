@@ -1,7 +1,6 @@
 # The herd record
 
-We keep this complete herd record up to date. Use the same files to
-run the checker and verify the morning brief and snapshot.
+These are fictional source records for the December 28, 2026 example (295 animal rows, 8,631 dated event rows, 11 item definitions). [Download one workbook](../../downloads/second-cow-example-herd.xlsx) for ordinary AI chat. Developer verification uses the same CSVs. The example is not a real farm or proof of complete event coverage.
 
 - `cows.csv` lists the cows and when they left.
 - `events.csv` gives each cow's history. `items.csv` explains the codes.
