@@ -1,35 +1,12 @@
 # Second Cow
 
-Your cow in the herd. Her twin in the cloud.
+Use the AI you already have to understand the herd records you already export. Get a short, source-backed answer, not another dashboard.
 
-The first cow makes the milk. Her twin helps you decide what to do next.
+1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
+2. Attach your authorized report or [fictional example workbook](downloads/second-cow-example-herd.xlsx).
+3. Ask: “Use Second Cow. What needs my attention today? Show the source rows and separate uncertain records.”
 
-A sales rep has forty accounts to follow up on. A farmer with four
-hundred cows needs to know which ones are due for a pregnancy check.
-
-I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy
-since I was a student there. My wife and I used to go there on dates
-to pet the cows. Recently she asked me what AI could do for a place
-like that. Second Cow is my answer.
-
-I've spent my career building software that helps enterprise sales
-teams keep track of follow-ups. Now I get to put that work to use in
-an industry I care about. Dairy is one of the world's backbone
-businesses. It's the farmers and entrepreneurs who keep it running.
-
-One herd program calls a breeding “bred.” Another calls it
-“insemination.” I want open data and open standards so you can take
-a cow's history from one program to the next without losing a
-breeding. We're building a shared dictionary in public so anyone can
-use it, test it and correct it.
-
-Very few people are both dairy scientists and AI scientists. One
-goal of this project is to bring the two groups together to work on
-problems farmers face.
-
-## Use Second Cow in your AI
-
-[Download the skill ZIP](downloads/second-cow-skill.zip) or [attach the single Markdown file](downloads/second-cow-for-any-agent.md) in Claude, Gemini, ChatGPT or another assistant. No Python, server or new app. Attach an authorized herd export and ask a question. Start with [the two-minute guide](docs/use-second-cow-with-ai.md).
+No need to install Python or a separate app. See the [setup guide](docs/use-second-cow-with-ai.md) for platform and data handling details.
 
 ## One record per cow
 

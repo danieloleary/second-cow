@@ -5,6 +5,9 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 ## Unreleased: Second Cow skills (2026-12-30)
 
+- Simplify the first-screen journey and add one-click copyable questions, a source-cited fictional answer preview and clear plain-chat versus native skill download paths.
+- Refine skill responses: proceed when inputs are present, use exact source rows for named decisions, disclose aggregate scope and exclusions, and omit unrelated dashboards.
+
 - Clarify dry versus pregnant state totals, unresolved conflicts between exports, and conditional cost assumptions. Remove answer hint from fictional workbook while keeping raw source tabs identical.
 
 - Add one downloadable fictional workbook, identical to the current source CSVs. Unify conflicting example pages and distinguish overdue from due today.

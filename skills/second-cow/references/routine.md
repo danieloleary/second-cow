@@ -1,6 +1,6 @@
 # Useful repeat requests
 
-Start with the farmer's actual question; do not dump a full dashboard.
+Start with the farmer's actual question; do not dump a full dashboard. Give a short answer first. In a draft crew list, name each animal, due/overdue/review status, the recorded date, and evidence. Confirmed farm authority controls work; never silently send, update or mark done.
 
 - **What changed since the last export?** New observations, corrections/unmatched rows, newly overdue versus due today, and follow-ups resolved by later evidence. Compare scope first.
 - **What should I check before milking?** Lead with at most five evidence-based review candidates, then the complete list if requested. Distinguish overdue, due today, upcoming and data-review holds. Use the farm's confirmed interval, not an invented scheduling rule.
