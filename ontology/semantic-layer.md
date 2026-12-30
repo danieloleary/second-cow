@@ -26,7 +26,7 @@ Keep the original row and value. Add meaning only when justified:
 2. **Identity:** herd, scope, animal ID plus known birth date where required, or pen/tank/feed lot/contract/vendor identifier as appropriate. A location reading is not a cow reading. Cross-source joins require evidence.
 3. **Meaning:** stable dictionary ID, mapping status (`confirmed`, `provisional`, `unresolved`, `not_applicable`), source definition/version and mapping evidence. `confirmed` means source meaning is established; it does not certify measurement accuracy.
 4. **Value:** original unit, normalized value/unit if justified, method (measured, device-inferred, farmer-reported, calculated, estimate), scale, sample/basis, conversion inputs, and quality flags. A null is not zero. No inferred device-specific equivalence. Unit codes may use UCUM where known; named business units and indices need their own documented definitions. Keep method separate from unit.
-5. **Time:** observation/period start and end, time zone/date precision and source century convention for two-digit years, report extraction, and freshness. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
+5. **Time:** observation/period start and end, time zone/date precision and source century convention for two-digit years, report extraction, and freshness. For month-first DairyComp two-digit years, the documented starting convention is 00–49 = 2000–2049 and 50–99 = 1950–1999. Prefer four-digit dates. Resolve any different or implausible source convention before using the date; do not guess from the short year alone. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
 6. **Rollup:** population, relevant denominator, calculation/definition version, aggregation window, missing/excluded counts, and whether values overlap. Every derived figure cites inputs; calculations are explicitly typed as derived/estimate, even when their source observations are measured. Document the calculation and input classes. Never round away missing records or make a group average into an individual measurement.
 7. **Decision:** a proposed review or locally approved work item linked to supporting evidence, not a sensor reading. Clinical, contractual, or financial decisions need the appropriate authority and confirmed protocols. No inferred authorization to act.
 
@@ -37,7 +37,7 @@ Keep the original row and value. Add meaning only when justified:
 - Two proprietary collar scores compared as if they measured the same thing.
 - Missing sensor packets counted as zero activity; a stale value presented as current.
 - Pounds as fed confused with dry matter consumed; delivery quantities treated as intake.
-- A test-day result presented as today’s milk yield; farm total divided by the wrong population.
+- A test-day result presented as today’s milk yield; daily and test-day rows summed together; a median cow SCC presented as bulk tank SCC.
 - A score or calculated summary treated as an independent observation.
 
 ## Recommendations for growing this standard

@@ -5,6 +5,8 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 ## Unreleased: Second Cow skills (2026-12-30)
 
+- Dictionary 0.3: add existing lying-duration concept; align milk record types, tank versus test-day SCC, activity scale and dated source convention. Public two-digit slash dates use the DairyComp 50-year pivot rather than the language runtime default.
+
 - Reconcile all 23 farmer-facing concepts against existing model definitions; distinguish daily versus milking grain, counts versus scores, sample scopes, and cost totals versus per-cow-day KPI. Keep canonical runtime identifiers unchanged.
 
 - Add 23 practical farmer-facing measurement and business definitions, source references, candidate vendor field hints and an agent-readable semantic mapping contract. Keep the existing runtime event vocabulary intact.

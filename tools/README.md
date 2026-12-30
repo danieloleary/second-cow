@@ -39,7 +39,7 @@ python3 export_check.py cows.csv events.csv items.csv
 5. **Missing birth dates.** Fill in each cow's birth date. A barn
    number alone cannot tie an event to a cow.
 6. **Unreadable dates.** Check birth dates, exit dates and event
-   dates. Use YYYY-MM-DD or put the month first in slash dates
+   dates. Prefer YYYY-MM-DD or use MM/DD/YYYY. Two-digit slash dates use the DairyComp 50-year pivot (00–49 = 2000–2049; 50–99 = 1950–1999); resolve different source conventions before importing
    like 04/10/2026 or 4/10/26.
 7. **Unmapped spellings.** Your item list defines the word, but
    the shared vocabulary does not. Review those events by hand.

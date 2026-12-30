@@ -83,6 +83,13 @@ class TestCoverage(unittest.TestCase):
         self.events.append(self.events[0])
         self.assert_held()
 
+    def test_dairycomp_century_rule(self):
+        for source, expected in [("1/2/49", "2049-01-02"), ("1/2/50", "1950-01-02"),
+                                 ("3/4/55", "1955-03-04"), ("12/31/68", "1968-12-31"),
+                                 ("2/29/00", "2000-02-29"), ("1/2/2055", "2055-01-02")]:
+            self.assertEqual(parse_date(source).isoformat(), expected)
+        self.assertIsNone(parse_date("2/29/55"))
+
     def test_birth_formats_join_and_junk_date_rejected(self):
         self.events.append(self.event("2026-02-15", "PREG", "not pregnant", birth_date="01/02/22"))
         self.assertEqual(cow_status(self.cows, self.events, VOCAB, "1001", "01/02/22", AS_OF)["state"], "checked_open")

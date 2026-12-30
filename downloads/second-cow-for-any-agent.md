@@ -1144,7 +1144,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
 ```json
 {
   "schema": "second-cow/farm-data-dictionary",
-  "version": "0.2",
+  "version": "0.3",
   "date": "2026-12-30",
   "scope": "Farmer-facing view of shared concepts, reconciled to existing project definitions. These display IDs are not storage field IDs or automatic vendor mappings. Examples are invented; no private thresholds, model parameters, or farm records included.",
   "sources": {
@@ -1352,8 +1352,8 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
       "meaning": "Milk amount over a defined 24-hour reporting window.",
       "subject_and_grain": "One cow, one day",
       "unit_examples": [
-        "kg/d",
-        "lb/d"
+        "kg or lb for a declared daily total",
+        "kg/d or lb/d for a daily reporting rate"
       ],
       "method": "Measured aggregation or calculated estimate",
       "required_context": [
@@ -1362,7 +1362,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "coverage",
         "method"
       ],
-      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window.",
+      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window. Do not sum duplicate daily totals or test-day samples into a daily or herd total.",
       "not_equivalent_to": "Last test-day milk, one milking or farm shipments.",
       "fictional_example": "30 kg/day is not 30 kg per milking.",
       "sources": [
@@ -1378,8 +1378,8 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
       "meaning": "Reported milk yield for a milk test day.",
       "subject_and_grain": "One cow, one test day",
       "unit_examples": [
-        "kg/d",
-        "lb/d"
+        "kg or lb in a declared test-day report",
+        "kg/d or lb/d for the test-day daily rate"
       ],
       "method": "Recorded/calculated test-day result",
       "required_context": [
@@ -1387,7 +1387,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "unit",
         "recording method"
       ],
-      "compare_or_check": "Compare only known test dates and methods; do not call it today’s output.",
+      "compare_or_check": "Compare only known test dates and methods; do not call it today’s output. A cow test-day median is not a bulk tank measurement; never merge test-day values into daily production.",
       "not_equivalent_to": "Live meter value or latest daily yield.",
       "fictional_example": "MILK 72 lb without a test date is not today’s milk.",
       "sources": [
@@ -1478,7 +1478,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "scale",
         "measurement or prediction method"
       ],
-      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count.",
+      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count. Median cow test-day SCC is not bulk SCC; bulk requires a tank sample or compatible shipped-volume weighting.",
       "not_equivalent_to": "Electrical conductivity, mastitis diagnosis, or linear score.",
       "fictional_example": "SCC 180 in thousands = 180,000 cells/mL; if scale unknown, hold.",
       "sources": [
@@ -1559,11 +1559,39 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "window",
         "wear state"
       ],
-      "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes.",
+      "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes. The counts/day form is only counts per day, not steps or a generic vendor score.",
       "not_equivalent_to": "Step count, activity duration, or another vendor scale without demonstrated equivalence.",
       "fictional_example": "Index 80 and 80 minutes are different.",
       "sources": [
         "icar_ade",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.lying_duration",
+      "label": "Lying duration",
+      "group": "Collars & sensors",
+      "meaning": "Time a device records or estimates that a cow was lying down during a stated window.",
+      "subject_and_grain": "One cow, stated daily or shorter window",
+      "unit_examples": [
+        "min/day",
+        "h/day"
+      ],
+      "method": "Device-derived duration",
+      "required_context": [
+        "device",
+        "method",
+        "window",
+        "wear state",
+        "unit"
+      ],
+      "compare_or_check": "Convert minutes to hours by dividing by 60 only for compatible complete windows. Keep lying duration separate from lying bouts and missing packets.",
+      "not_equivalent_to": "Number of lying bouts, steps, or a diagnosis.",
+      "fictional_example": "720 minutes over a complete day is 12 hours; it is not 720 bouts.",
+      "sources": [
+        "icar_ade",
+        "ucum",
         "project"
       ],
       "source_field_hints": []
@@ -1864,7 +1892,7 @@ Keep the original row and value. Add meaning only when justified:
 2. **Identity:** herd, scope, animal ID plus known birth date where required, or pen/tank/feed lot/contract/vendor identifier as appropriate. A location reading is not a cow reading. Cross-source joins require evidence.
 3. **Meaning:** stable dictionary ID, mapping status (`confirmed`, `provisional`, `unresolved`, `not_applicable`), source definition/version and mapping evidence. `confirmed` means source meaning is established; it does not certify measurement accuracy.
 4. **Value:** original unit, normalized value/unit if justified, method (measured, device-inferred, farmer-reported, calculated, estimate), scale, sample/basis, conversion inputs, and quality flags. A null is not zero. No inferred device-specific equivalence. Unit codes may use UCUM where known; named business units and indices need their own documented definitions. Keep method separate from unit.
-5. **Time:** observation/period start and end, time zone/date precision and source century convention for two-digit years, report extraction, and freshness. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
+5. **Time:** observation/period start and end, time zone/date precision and source century convention for two-digit years, report extraction, and freshness. For month-first DairyComp two-digit years, the documented starting convention is 00–49 = 2000–2049 and 50–99 = 1950–1999. Prefer four-digit dates. Resolve any different or implausible source convention before using the date; do not guess from the short year alone. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
 6. **Rollup:** population, relevant denominator, calculation/definition version, aggregation window, missing/excluded counts, and whether values overlap. Every derived figure cites inputs; calculations are explicitly typed as derived/estimate, even when their source observations are measured. Document the calculation and input classes. Never round away missing records or make a group average into an individual measurement.
 7. **Decision:** a proposed review or locally approved work item linked to supporting evidence, not a sensor reading. Clinical, contractual, or financial decisions need the appropriate authority and confirmed protocols. No inferred authorization to act.
 
@@ -1875,7 +1903,7 @@ Keep the original row and value. Add meaning only when justified:
 - Two proprietary collar scores compared as if they measured the same thing.
 - Missing sensor packets counted as zero activity; a stale value presented as current.
 - Pounds as fed confused with dry matter consumed; delivery quantities treated as intake.
-- A test-day result presented as today’s milk yield; farm total divided by the wrong population.
+- A test-day result presented as today’s milk yield; daily and test-day rows summed together; a median cow SCC presented as bulk tank SCC.
 - A score or calculated summary treated as an independent observation.
 
 ## Recommendations for growing this standard

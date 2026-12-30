@@ -1,6 +1,6 @@
 {
   "schema": "second-cow/farm-data-dictionary",
-  "version": "0.2",
+  "version": "0.3",
   "date": "2026-12-30",
   "scope": "Farmer-facing view of shared concepts, reconciled to existing project definitions. These display IDs are not storage field IDs or automatic vendor mappings. Examples are invented; no private thresholds, model parameters, or farm records included.",
   "sources": {
@@ -208,8 +208,8 @@
       "meaning": "Milk amount over a defined 24-hour reporting window.",
       "subject_and_grain": "One cow, one day",
       "unit_examples": [
-        "kg/d",
-        "lb/d"
+        "kg or lb for a declared daily total",
+        "kg/d or lb/d for a daily reporting rate"
       ],
       "method": "Measured aggregation or calculated estimate",
       "required_context": [
@@ -218,7 +218,7 @@
         "coverage",
         "method"
       ],
-      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window.",
+      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window. Do not sum duplicate daily totals or test-day samples into a daily or herd total.",
       "not_equivalent_to": "Last test-day milk, one milking or farm shipments.",
       "fictional_example": "30 kg/day is not 30 kg per milking.",
       "sources": [
@@ -234,8 +234,8 @@
       "meaning": "Reported milk yield for a milk test day.",
       "subject_and_grain": "One cow, one test day",
       "unit_examples": [
-        "kg/d",
-        "lb/d"
+        "kg or lb in a declared test-day report",
+        "kg/d or lb/d for the test-day daily rate"
       ],
       "method": "Recorded/calculated test-day result",
       "required_context": [
@@ -243,7 +243,7 @@
         "unit",
         "recording method"
       ],
-      "compare_or_check": "Compare only known test dates and methods; do not call it today’s output.",
+      "compare_or_check": "Compare only known test dates and methods; do not call it today’s output. A cow test-day median is not a bulk tank measurement; never merge test-day values into daily production.",
       "not_equivalent_to": "Live meter value or latest daily yield.",
       "fictional_example": "MILK 72 lb without a test date is not today’s milk.",
       "sources": [
@@ -334,7 +334,7 @@
         "scale",
         "measurement or prediction method"
       ],
-      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count.",
+      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count. Median cow test-day SCC is not bulk SCC; bulk requires a tank sample or compatible shipped-volume weighting.",
       "not_equivalent_to": "Electrical conductivity, mastitis diagnosis, or linear score.",
       "fictional_example": "SCC 180 in thousands = 180,000 cells/mL; if scale unknown, hold.",
       "sources": [
@@ -415,11 +415,39 @@
         "window",
         "wear state"
       ],
-      "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes.",
+      "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes. The counts/day form is only counts per day, not steps or a generic vendor score.",
       "not_equivalent_to": "Step count, activity duration, or another vendor scale without demonstrated equivalence.",
       "fictional_example": "Index 80 and 80 minutes are different.",
       "sources": [
         "icar_ade",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.lying_duration",
+      "label": "Lying duration",
+      "group": "Collars & sensors",
+      "meaning": "Time a device records or estimates that a cow was lying down during a stated window.",
+      "subject_and_grain": "One cow, stated daily or shorter window",
+      "unit_examples": [
+        "min/day",
+        "h/day"
+      ],
+      "method": "Device-derived duration",
+      "required_context": [
+        "device",
+        "method",
+        "window",
+        "wear state",
+        "unit"
+      ],
+      "compare_or_check": "Convert minutes to hours by dividing by 60 only for compatible complete windows. Keep lying duration separate from lying bouts and missing packets.",
+      "not_equivalent_to": "Number of lying bouts, steps, or a diagnosis.",
+      "fictional_example": "720 minutes over a complete day is 12 hours; it is not 720 bouts.",
+      "sources": [
+        "icar_ade",
+        "ucum",
         "project"
       ],
       "source_field_hints": []
