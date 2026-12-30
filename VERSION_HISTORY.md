@@ -5,7 +5,7 @@ Every example is synthetic unless separately and explicitly sourced.
 
 | Version or checkpoint | Contract | Verification |
 |---|---|---|
-| 2026-12-29 candidate | Local coverage and lifecycle review gate; event vocabulary 0.3 (same 30 canonical types and 74 accepted spellings, clearer evidence semantics). | Synthetic regression and conformance tests; no farm validation. |
+| 2026-12-29 candidate | Local coverage and lifecycle review gate; portable herd-history JSON schema 1.0; event vocabulary 0.3 (same 30 canonical types and 74 accepted spellings, clearer evidence semantics). | Synthetic regression and conformance tests; no farm validation. |
 | [8ae8063](https://github.com/danieloleary/second-cow/commit/8ae8063da02b72d5eedfb895d9c3ed8da4265f48) | Initial DairyComp importer, status and worklist; vocabulary 0.2. | Prior synthetic fixtures and reference outputs. |
 
 For exact changes and backward-compatibility notes, see the

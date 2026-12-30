@@ -159,3 +159,10 @@ The `days_since_calving` field is calendar days from the last calving,
 not a claim about days open. Overdue means more than 45 days; day 45
 is due but not overdue. The worklist intervals are illustrative
 defaults, not farm-specific advice.
+
+## Compare two exports or read one cow's history
+
+Use `herd_history.py` on local, documented batches. See
+[the portable history guide](../docs/portable-history.md) for exact
+commands, scope declarations, source references and JSON contract.
+This compares observed rows, not inferred edits or deletions.

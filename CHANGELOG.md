@@ -17,6 +17,9 @@ tests demonstrate software behavior, not real-farm outcomes.
   Dates since calving are no longer misleadingly called days open.
 - Keep all public contributions synthetic. Document the local workflow
   and the need to agree private data custody and consent before intake.
+- Add a local JSON export-comparison and cow-history command with declared
+  source scope, date overlap, row references and conservative identity rules.
+  Document a bring-your-own-agent workflow and future read-only MCP adapter.
 - Refine the ontology's evidence contract without adding unverified
   vendor event mappings.
 

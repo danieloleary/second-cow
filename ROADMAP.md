@@ -62,6 +62,9 @@ single cell by pull request.
 
 ## Bring your own agent
 
-We'll publish an example farmers and builders can run and adapt.
-It will show how an agent uses the vocabulary and evidence rules
-to turn a cow file and its events into a morning list.
+The candidate includes [portable herd history](docs/portable-history.md):
+read-only, local comparison of documented exports and exact cow history.
+Next: verify scope authorization and stable event identifiers for each
+source; implement an MCP adapter that exposes the same versioned JSON
+under explicit read-only local batch permissions. No hosted MCP service
+or writeback is claimed.

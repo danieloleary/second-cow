@@ -1,0 +1,5 @@
+barn_number,birth_date,date,event_type,detail
+007,2022-01-02,2026-01-10,BRED,
+007,2022-01-02,2026-02-24,PREG,pregnant
+007,2022-01-02,2026-03-01,hoof_exam,lesion
+9,2021-02-01,2026-02-11,HEAT,standing

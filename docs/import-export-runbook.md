@@ -111,3 +111,10 @@ send credentials.
    (`git rev-parse HEAD`), vocabulary version, run date and review notes
    together on the farm's approved storage. The public repo accepts
    **invented fixtures only**. A scrubbed real row is still a real row.
+
+## 5. Compare a later export
+
+Keep each batch in its own folder, with a documented scope and dates.
+Use the [portable herd history tool](portable-history.md) to compare
+observed records and ask about a cow by exact source identity. Never
+overwrite either export; a missing entry is not proof of deletion.

@@ -108,7 +108,8 @@ See the [import/export runbook](docs/import-export-runbook.md) for the
 three DairyComp reports, exact commands, review holds and expected
 results. Unknown events and unresolved identities are withheld from
 job lists, not interpreted as absence. Confirm your farm's protocols
-before acting on any default schedule. Read the [changelog](CHANGELOG.md)
+before acting on any default schedule. Use the [portable herd history](docs/portable-history.md)
+for two documented local exports and machine-readable changes. Read the [changelog](CHANGELOG.md)
 and [version history](VERSION_HISTORY.md) for changes and limitations.
 
 ## Come build it
