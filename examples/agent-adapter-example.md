@@ -18,7 +18,7 @@ print(json.dumps(status, indent=2))
 ```json
 {
   "state": "checked_open",
-  "days_open": 306,
+  "days_since_calving": 306,
   "services_since_calving": 5,
   "repeat_breeder": true,
   "last_service": "2026-10-25",
