@@ -31,3 +31,7 @@ For a large file, use the assistant's available spreadsheet/file analysis capabi
 ## Return something useful
 
 Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; label estimates and their assumptions. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
+
+## Repeat use without extra admin
+
+For a daily or weekly follow-up, use the last authorized export and today's export. If no new export was supplied, show the previous result with its date and age; do not quietly treat it as current. Read `references/routine.md` for the short morning list, data checklist, handoff and reply-to-update format. Never make the farmer maintain a second herd database or retype a record already present.

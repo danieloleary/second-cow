@@ -62,12 +62,9 @@ single cell by pull request.
 
 ## Bring your own agent
 
-The candidate includes [portable herd history](docs/portable-history.md):
-read-only, local comparison of documented exports and exact cow history.
-Next: verify scope authorization and stable event identifiers for each
-source; implement an MCP adapter that exposes the same versioned JSON
-under explicit read-only local batch permissions. No hosted MCP service
-or writeback is claimed.
+The farmer path is [the portable skill](docs/use-second-cow-with-ai.md), not a new dashboard, terminal or server. Attach the reports already available in the assistant the farmer uses. First-value jobs: a missing-record review, a cow history, a daily list and a comparison against the previous export. Test on the same invented workbook in multiple assistants, including incomplete inputs and source-citation accuracy. Verify fit against farmers' real workflows before adding specialized interfaces.
+
+For engineers, the [portable herd history](docs/portable-history.md) and optional deterministic checker remain independent verification tools. No MCP server required; add an adapter only if a real integration needs it.
 
 ## Institutional standards
 

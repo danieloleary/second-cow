@@ -1,7 +1,9 @@
+> **Fictional example herd.** Not actual farm records.
+
 # Herd snapshot for 2026-12-28
 
 - **Checked open.** We estimate open days for 10 cows cost $1,200 a month.
-  Each had a negative check after her last service and is past 150 days open.
+  Each had a negative check after her last service and is more than 150 days since her recorded calving.
 - **Repeat breeders.** 25 cows had at least three services since calving
   and no positive check after the last service. Some are also on the
   checked-open list, so their cost is counted only once.

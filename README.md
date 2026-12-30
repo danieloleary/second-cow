@@ -31,15 +31,6 @@ problems farmers face.
 
 [Download the skill ZIP](downloads/second-cow-skill.zip) or [attach the single Markdown file](downloads/second-cow-for-any-agent.md) in Claude, Gemini, ChatGPT or another assistant. No Python, server or new app. Attach an authorized herd export and ask a question. Start with [the two-minute guide](docs/use-second-cow-with-ai.md).
 
-Paul, a farmer in Michigan, needed a tool he couldn't find. He built
-his own AI agent using his herd's records.
-
-![The herd dashboard](assets/dashboard.png)
-
-![The morning brief](assets/morning-brief.png)
-
-*The herd dashboard and the morning brief.*
-
 ## One record per cow
 
 Her milk weights are in the parlor software. Her breedings are in
@@ -69,17 +60,13 @@ The dictionary is public. The software that models the herd stays private.
 - [docs/](docs/) explains how we check our numbers.
 - [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
 
-## How we caught a 23x overstatement
+## Try it on an invented herd
 
-Our first modeled estimate for an example herd put 117 cows on the open list at $15,702 a month. This is a model correction, not measured farm savings.
-We checked every cow in the record. Just 6 cows had a negative
-pregnancy check after their last breeding. We added up the cost of open
-days for those cows alone. We printed the corrected estimate of
-$683 a month and rebuilt the [morning brief](examples/morning-brief-sample.md).
-Cows waiting on a check now get their own list. We leave them out of
-the cost estimate.
+Download the [example herd workbook](downloads/second-cow-example-herd.xlsx) and attach it with the skill. It contains 295 invented animal records, 8,631 dated event rows and 11 item definitions. Not a real farm.
 
-## Try the checker in two minutes
+Ask: “Which cows warrant a review today? Separate overdue checks from checks due today and cite the records.” The [December 28 example](examples/simulated-farm/brief.md) has 10 checked-open cows, 45 waiting on a check, five overdue and two due on the date, 20 hoof rechecks and 25 repeat breeders. These are software-derived results from fictional records, not measured farm outcomes. The older $683 example was a different illustration and is not the downloadable herd.
+
+## Developer verification (optional)
 
 You need Python 3 and nothing else. From the `tools/` folder, run
 the checker on the small herd whose files agree.

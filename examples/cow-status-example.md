@@ -1,3 +1,5 @@
+> **Fictional example herd.** Not actual farm records.
+
 # Cow status, run on the herd record
 
 The morning lists for 2026-12-28 came from the [herd record](simulated-farm/).

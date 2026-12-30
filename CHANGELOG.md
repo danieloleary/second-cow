@@ -5,6 +5,9 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 ## Unreleased: Second Cow skills (2026-12-30)
 
+- Add one downloadable fictional workbook, identical to the current source CSVs. Unify conflicting example pages and distinguish overdue from due today.
+- Add repeat-use prompts for changes, missing files, handoff and farmer-reported notes. Simplify the homepage.
+
 - Add a portable, instruction-only Agent Skill and single-file download for ordinary AI chats. No Python or server needed by farmers.
 - Put the skill first on the public landing page; keep checker and synthetic challenge as optional engineering tools.
 

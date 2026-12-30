@@ -5,7 +5,7 @@ description: Read dairy herd exports, explain a cow's recorded history, reconcil
 
 # Second Cow
 
-The named references below are embedded in this same document. Read the relevant sections; no separate files are required.
+The named references below are embedded in this same document. No separate files are required.
 
 Help the farmer use the herd records they already have, directly in their AI assistant. No local software, scripts, server, API key, or new account is required. Use only the files and tools the farmer has authorized in this conversation. Ask before sending herd information to another service; do not publish herd data or alter the source system.
 
@@ -33,6 +33,10 @@ For a large file, use the assistant's available spreadsheet/file analysis capabi
 ## Return something useful
 
 Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; label estimates and their assumptions. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.
+
+## Repeat use without extra admin
+
+For a daily or weekly follow-up, use the last authorized export and today's export. If no new export was supplied, show the previous result with its date and age; do not quietly treat it as current. Read `references/routine.md` for the short morning list, data checklist, handoff and reply-to-update format. Never make the farmer maintain a second herd database or retype a record already present.
 
 
 ## Bundled reference: references/exports.md
@@ -82,6 +86,24 @@ A source row, a normalized event, a result, a dated interpretation, and a sugges
 | Movement document only | Documents an intended or recorded movement, not actual arrival. Separate dated linked arrival evidence is needed. |
 
 Treat unreadable or missing dates, repeated same-day services, edits without persistent event identity, and unknown/ambiguous source coverage as evidence problems. Resolve them with the farmer or source documentation, preserving original rows and the correction provenance. Do not guess clinical findings or dates. If an event is absent, say "not recorded in the supplied files" rather than "never happened." Use the farmer's documented work protocols for scheduling. No coverage implies no reliable herd-wide conclusion.
+
+
+## Bundled reference: references/routine.md
+
+# Useful repeat requests
+
+Start with the farmer's actual question; do not dump a full dashboard.
+
+- **What changed since the last export?** New observations, corrections/unmatched rows, newly overdue versus due today, and follow-ups resolved by later evidence. Compare scope first.
+- **What should I check before milking?** Lead with at most five evidence-based review candidates, then the complete list if requested. Distinguish overdue, due today, upcoming and data-review holds. Use the farm's confirmed interval, not an invented scheduling rule.
+- **Why is this cow on the list?** Give date, event/result, exact source row, competing evidence, and the next record to check. Never diagnose from a missing check.
+- **What files am I missing?** Identify only the specific missing source/report field, who usually holds it (if known), and what question it unlocks. Ask once; accept a partial export and return the answer it supports.
+- **Prepare a handoff for my vet/crew.** Plain names and numbers, observed event/date, reason, review question, source. Draft only; farmer decides whether to share.
+- **Make a weekly recap.** Compare evidence from matching scopes. Separate reported action, recorded action, observed outcome and unresolved item; do not claim an outcome from a verbal completion alone.
+
+## Reply-to-update
+
+If the farmer says "Daisy was checked this morning," record this as a farmer-reported note, with time and any supplied identity. Ask only for missing identity/result if needed. A report is not a verified source event. Keep it separate until a subsequent record confirms it; do not write into the herd system. Offer a copyable list of the unresolved notes to review in the next export. For every recap, include previously held data with its original vintage and point out a missed refresh. Never copy an older value into a new period.
 
 
 ## Bundled reference: references/example.md

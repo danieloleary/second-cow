@@ -4,7 +4,7 @@
 
 1. Download the [Second Cow skill ZIP](../downloads/second-cow-skill.zip) or the [single-file instructions](../downloads/second-cow-for-any-agent.md).
 2. Add the skill to your assistant, or attach the single file to a normal chat and ask it to follow the instructions.
-3. Start with the fictional example, or attach your authorized herd export and ask a question.
+3. Start with [the fictional herd workbook](../downloads/second-cow-example-herd.xlsx), or attach your authorized herd export and ask a question.
 
 Try: **"Use Second Cow. Which cows have conflicting or missing records? Give me a list with the source rows."**
 

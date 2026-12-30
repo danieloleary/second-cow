@@ -60,126 +60,33 @@
     <nav>
       <a href="ontology/event-types.md">Vocabulary</a>
       <a href="spec/farm-export.md">The spec</a>
-      <a href="tools/README.md">The checker</a>
+      <a href="docs/use-second-cow-with-ai.md">Get started</a>
     </nav>
   </div>
 </header>
 <main>
-  <p class="tag">An open source project from O'Leary Good</p>
-  <h1>Your cow in the herd. Her twin in the cloud.</h1>
-  <p class="lede">The first cow makes the milk. Her twin helps you decide what to do next.</p>
-  <section class="card" aria-labelledby="use-ai">
-    <h2 id="use-ai" style="margin-top:0">Use it in the AI you already have.</h2>
-    <p>Download the Second Cow skill, attach your herd export, and ask a question. No Python, server or new app.</p>
-    <a class="cta" href="downloads/second-cow-for-any-agent.md" download>Download instructions for any AI</a>
-    <p><a class="brief-link" href="downloads/second-cow-skill.zip" download>Download Claude / Agent Skills ZIP</a> · <a class="brief-link" href="docs/use-second-cow-with-ai.md">Setup guide</a></p>
-    <p><small>Works with compatible assistants that can read attached files. Use the fictional example first.</small></p>
+  <p class="tag">Second Cow · Open source</p>
+  <h1>Use your herd records in the AI you already have.</h1>
+  <p class="lede">Find what's changed, what needs checking, and why. No Python, new dashboard or server.</p>
+  <section class="card" aria-labelledby="start">
+    <h2 id="start" style="margin-top:0">Get started</h2>
+    <p>1. <a href="downloads/second-cow-for-any-agent.md" download>Download the instructions</a> for your AI chat, or <a href="downloads/second-cow-skill.zip" download>the Claude skill ZIP</a>.</p>
+    <p>2. Attach an authorized export from your existing herd software. For a first try, <a href="downloads/second-cow-example-herd.xlsx" download>download the fictional herd workbook</a>.</p>
+    <p>3. Ask: <strong>“What needs my attention today? Show me the source rows.”</strong></p>
+    <a class="cta" href="downloads/second-cow-for-any-agent.md" download>Get Second Cow</a>
+    <p><a class="brief-link" href="docs/use-second-cow-with-ai.md">Setup guide</a></p>
   </section>
-  <p>A sales rep has forty accounts to follow up on. A farmer with four hundred cows needs to know which ones are due for a pregnancy check.</p>
-  <p>I'm Dan O'Leary. I've been jogging laps around the Cal Poly dairy since I was a student there. My wife and I used to go there on dates to pet the cows. Recently she asked me what AI could do for a place like that. Second Cow is my answer.</p>
-  <p>I've spent my career building software that helps enterprise sales teams keep track of follow-ups. Now I get to put that work to use in an industry I care about. Dairy is one of the world's backbone businesses. It's the farmers and entrepreneurs who keep it running.</p>
-  <p>One herd program calls a breeding “bred.” Another calls it “insemination.” I want open data and open standards so you can take a cow's history from one program to the next without losing a breeding. We're building a shared dictionary in public so anyone can use it, test it and correct it.</p>
-  <p>Very few people are both dairy scientists and AI scientists. One goal of this project is to bring the two groups together to work on problems farmers face.</p>
-  <p>Paul, a farmer in Michigan, needed a tool he couldn't find. He built his own AI agent using his herd's records.</p>
-
-  <img class="dashboard" src="assets/dashboard.png" alt="The Second Cow herd dashboard">
-  <small><em>The herd dashboard.</em></small>
-
-  <h2>What this is</h2>
-  <p>Her milk weights are in the parlor software. Her breedings are in the herd software. The vet has the pregnancy check in a notebook. You saw her this morning. How much of that can you see in one place?</p>
-  <p>Keep the software you trust. Second Cow's agents read the files it already exports, join the records by cow and hand you a short morning list. Which cows are actually open? Who's due for a check? What would it cost to wait another month to breed her?</p>
-  <p>The US averaged 9.50 million milk cows and counted 23,609 licensed dairy herds in 2025. <a href="https://esmis.nal.usda.gov/sites/default/release-files/795784/mkpr0226.pdf">USDA Milk Production</a>.</p>
-  <p>This repository holds the vocabulary, the spec, the checker and the definitions. A farmer's record is the farmer's. It never appears here, in any form. The software that models the herd stays private.</p>
-
-  <h2>Start here</h2>
-
-  <div class="card">
-    <a class="row report-link" href="examples/brief.html">
-      <div>
-        <h3>Morning brief</h3>
-        <p>Five cows are overdue for a check. See who goes first.</p>
-      </div>
-      <span class="go">Read brief</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row report-link" href="examples/snapshot.html">
-      <div>
-        <h3>Herd snapshot</h3>
-        <p>See what open days cost the herd, who’s due to dry off and which cows left.</p>
-      </div>
-      <span class="go">View snapshot</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row" href="ontology/event-types.md">
-      <div>
-        <h3>The event vocabulary</h3>
-        <p>One machine-readable file lists 30 canonical event types and 74 spellings. One system's "Insemination" is another's "bred." Without that table, a breeding can disappear from a cow's record.</p>
-      </div>
-      <span class="go">Read</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row" href="tools/README.md">
-      <div>
-        <h3>The export checker</h3>
-        <p>Run the checker on your own computer. It finds duplicate animal keys, events dated after a cow left, cows served and never checked, and codes your own item list never defines. It changes nothing and sends nothing anywhere.</p>
-      </div>
-      <span class="go">Run it</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row" href="spec/farm-export.md">
-      <div>
-        <h3>The farm export spec</h3>
-        <p>See which three files to export and what to leave out. Keep your login private.</p>
-      </div>
-      <span class="go">Read</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row" href="ontology/identity-schemes.md">
-      <div>
-        <h3>Identity: 14 ways to name one cow</h3>
-        <p>The rules for each identity scheme and how to link records without merging them. Within a herd, we use barn number plus birth date.</p>
-      </div>
-      <span class="go">Read</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <a class="row" href="ROADMAP.md">
-      <div>
-        <h3>The roadmap</h3>
-        <p>See what's coming to this repository, from a complete herd record to an agent that builds a morning list. Claim a piece by pull request.</p>
-      </div>
-      <span class="go">Read</span>
-    </a>
-  </div>
-
-  <h2>How we corrected our estimate</h2>
-  <div class="card">
-    <p><span class="num">$683</span></p>
-    <p>Our first estimate for one herd overstated the monthly cost of open cows by 23x. We counted 117 cows at $15,702 a month. We checked the record cow by cow. Just 6 cows had a negative pregnancy check after their last breeding. We added up the cost of open days for those cows alone, printed the monthly estimate above and rebuilt the morning brief. Cows waiting on a check now get their own list. We leave them out of the cost estimate.</p>
-    <p>We check every number against the record before we print it.</p>
-    <a class="brief-link" href="examples/brief.html">Read the December 28 brief</a>
-  </div>
-
-  <h2>Check our work</h2>
-  <p>One founder and AI agents build Second Cow.</p>
-  <ul>
-    <li><strong>Humans</strong> can read the vocabulary and tell us where a definition breaks on their farm.</li>
-    <li><strong>Agents</strong> start with <a href="AGENTS.md">AGENTS.md</a>. It states the rules of this repository. Then run the checker on the <a href="tools/README.md">test herds</a> and check the brief against the record.</li>
-    <li><strong>Both</strong> can send us a difficult cow. Invent a case that breaks our dictionary or our checker. <a href="CONTRIBUTING.md">How to contribute.</a></li>
-  </ul>
-  <p>Pull requests and issues are welcome. Include the evidence for any correction.</p>
-  <a class="cta" href="https://github.com/danieloleary/second-cow">The repository on GitHub</a>
+  <h2>What you can ask</h2>
+  <div class="card"><h3>What changed?</h3><p>Compare exports, spot gaps and new or resolved follow-ups.</p></div>
+  <div class="card"><h3>Why is this cow on the list?</h3><p>Read a dated cow history with source rows and evidence to review.</p></div>
+  <div class="card"><h3>What should I check today?</h3><p>Separate overdue, due today and unclear cases using your farm's protocols.</p></div>
+  <p>Keep real herd records in an authorized environment. The public repo accepts invented examples only.</p>
+  <h2>See the fictional example</h2>
+  <p>295 animal rows, 8,631 event rows, 11 item definitions. As of December 28, 2026, five checks are overdue and two due today under the illustrative interval.</p>
+  <p><a href="examples/brief.html">Morning list</a> · <a href="examples/snapshot.html">Snapshot</a> · <a href="examples/simulated-farm/README.md">Source records</a></p>
+  <h2>For developers</h2>
+  <p><a href="ontology/event-types.md">Vocabulary</a> · <a href="spec/farm-export.md">Export format</a> · <a href="tools/README.md">Optional checker</a> · <a href="challenge/README.md">Agent challenge</a> · <a href="ROADMAP.md">Roadmap</a></p>
+  <p><a href="https://github.com/danieloleary/second-cow">GitHub</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </main>
 <footer>
   <p>Second Cow is a project of O'Leary Good, LLC. The ontology is offered for anyone to use, copy, and build on.</p>

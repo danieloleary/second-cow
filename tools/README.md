@@ -1,12 +1,14 @@
 # The Export Checker
 
+Farmers: [use the skill in your existing AI](../docs/use-second-cow-with-ai.md). The following tools are optional developer verification.
+
 The checker compares your three export files on your computer.
 It reports where they disagree. It leaves the files alone and
 sends nothing anywhere.
 
 ## What you need
 
-- Python 3, which most computers already have.
+- Python 3 (developer tooling, not required by the skill).
 - Your three export files, as CSV: the cow file, the event file,
   and the item list. The columns it expects are listed at the top
   of `export_check.py`. If your system's headers differ, rename the
