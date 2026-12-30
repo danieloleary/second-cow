@@ -64,7 +64,7 @@ def parse_date(raw: str | None) -> date | None:
     if not text:
         return None
     try:
-        return date.fromisoformat(text[:10])
+        return date.fromisoformat(text) if len(text) <= 10 else datetime.fromisoformat(text).date()
     except ValueError:
         for fmt in ("%m/%d/%Y", "%m/%d/%y"):
             try:
@@ -74,7 +74,7 @@ def parse_date(raw: str | None) -> date | None:
         return None
 
 
-def read_csv(path: str) -> list[dict[str, str]]:
+def read_csv(path: str, required=()) -> list[dict[str, str]]:
     """Read one export file into a list of plain row dicts.
 
     Header names and values are stripped and headers lowercased,
@@ -84,12 +84,26 @@ def read_csv(path: str) -> list[dict[str, str]]:
     spreadsheet exports like to prepend.
     """
     with open(path, newline="", encoding="utf-8-sig") as handle:
-        reader = csv.DictReader(handle)
+        reader = csv.DictReader(handle, strict=True)
+        fields = reader.fieldnames or []
+        normalized = [field.strip().lower() for field in fields]
+        if not normalized or any(not field for field in normalized) or len(set(normalized)) != len(normalized):
+            raise ValueError(f"{path}: missing or duplicate CSV header.")
+        if not set(required) <= set(normalized):
+            raise ValueError(f"{path}: missing columns: {', '.join(sorted(set(required) - set(normalized)))}.")
         rows = []
         for row in reader:
-            rows.append({(k or "").strip().lower(): (v or "").strip()
-                         for k, v in row.items()})
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"{path}: wrong number of columns on line {reader.line_num}.")
+            rows.append({k.strip().lower(): v.strip() for k, v in row.items()})
         return rows
+
+
+def read_export(cow_path, event_path, item_path):
+    """Reject malformed headers even when there are no data rows."""
+    return (read_csv(cow_path, ("barn_number", "birth_date", "status", "exit_date")),
+            read_csv(event_path, ("barn_number", "birth_date", "date", "event_type", "detail")),
+            read_csv(item_path, ("code",)))
 
 
 def animal_key(row: dict[str, str]) -> tuple[str, str]:
@@ -97,7 +111,9 @@ def animal_key(row: dict[str, str]) -> tuple[str, str]:
     birth date. Neither half is enough alone. Barn numbers are
     reused when a cow leaves, and birth dates repeat across
     hundreds of calves. See ontology/animal-key.md."""
-    return (row.get("barn_number", ""), row.get("birth_date", "").strip())
+    birth = row.get("birth_date", "").strip()
+    day = parse_date(birth)
+    return (row.get("barn_number", "").strip(), day.isoformat() if day else birth)
 
 
 def cow_label(key: tuple[str, str], names: dict[tuple[str, str], str]) -> str:
@@ -116,6 +132,13 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
     findings: list[str] = []
     known = {row.get("code", "").strip().lower() for row in items}
     unmapped = known.difference(vocab)
+    # Missing dates needed for an event are not optional.
+    blank_dates = sum(not row.get("date", "").strip() for row in events)
+    if blank_dates:
+        findings.append(f"Missing event dates: {blank_dates} event row(s) cannot be placed in time.")
+    blank_ids = sum(not row.get("barn_number", "").strip() for row in cows + events)
+    if blank_ids:
+        findings.append(f"Missing barn number: {blank_ids} cow or event row(s) cannot be identified.")
 
     unreadable = []
     for source, records, fields in (
@@ -180,7 +203,7 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
         key = animal_key(row)
         if key not in seen:
             orphans[key] += 1
-        if parse_date(key[1]):
+        if key[0] and parse_date(key[1]) and seen[key] == 1:
             by_animal.setdefault(key, []).append(row)
     for (number, birth), count in sorted(orphans.items()):
         description = f"birth date {birth}" if birth else "no birth date"
@@ -232,13 +255,13 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
             raw = row.get("date", "").strip()
             when = parse_date(raw)
             if when is None:
-                if raw and (canonical == "pregnancy_check" or code in unmapped):
+                if canonical == "pregnancy_check" or canonical is None:
                     possible_check_without_date = True
             elif canonical == "service":
                 services[when] += 1
             elif canonical == "pregnancy_check":
                 checks.add(when)
-            elif code in unmapped:
+            elif canonical is None:
                 possible_checks.add(when)
 
         for when, count in sorted(services.items()):
@@ -250,7 +273,7 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
                     f"or explain why both belong."
                 )
 
-        if not services or key in exit_dates:
+        if not services or key in exit_dates or blank_ids or blank_dates:
             continue
         last_service = max(services)
         if any(day > last_service for day in checks):
@@ -300,11 +323,18 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip().splitlines()[0])
         print("Usage: python3 export_check.py cows.csv events.csv items.csv")
         return 2
-    cows = read_csv(argv[1])
-    events = read_csv(argv[2])
-    items = read_csv(argv[3])
-    vocab = load_vocabulary()
-    findings = check(cows, events, items, vocab)
+    try:
+        cows, events, items = read_export(*argv[1:])
+        vocab = load_vocabulary()
+        if __package__:
+            from .record_coverage import legacy_import_holds
+        else:
+            from record_coverage import legacy_import_holds
+        findings = legacy_import_holds(*argv[1:])
+        findings.extend(check(cows, events, items, vocab))
+    except (OSError, ValueError, csv.Error) as error:
+        print(f"Could not read the export or vocabulary: {error}", file=sys.stderr)
+        return 1
     if not findings:
         print(f"Clean. {len(cows)} cows, {len(events)} events, "
               f"{len(items)} item definitions, and the three files "

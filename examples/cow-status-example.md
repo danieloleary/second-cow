@@ -8,12 +8,14 @@ Waiting on check: 45
 Overdue: 5
 Repeat breeders: 25
 Hoof rechecks: 20
+Review required: 0
+Unresolved cow rows: 0
 ```
 
 ```
 Cow 1003 (Lily Plum, born 2018-12-01)
 State: checked open
-Days open: 306
+Days since calving: 306
 Services since calving: 5
 Repeat breeder: yes
 Last service: 2026-10-25

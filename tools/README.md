@@ -75,7 +75,7 @@ a check after her last service, the checker holds back the
 If your system uses "Preg Check", propose the spelling in a pull
 request.
 
-## Clean a copy before you share it
+## Clean a private copy (not for public sharing)
 
 ```
 python3 sanitize_export.py cows.csv events.csv items.csv sanitized/
@@ -92,6 +92,8 @@ the rows written, columns dropped and names replaced for each file.
 It tells you if state or region stayed in. Add `--drop state,region`
 to leave them out, or list other columns you want to keep back.
 Read through any notes yourself. A name can turn up there, too.
+Do not publish the cleaned files. The cleaner is not anonymization;
+see [contribution boundaries](../docs/contribute-data.md).
 
 ## Check one cow or count the morning lists
 
@@ -115,8 +117,19 @@ Give the three files in that order and choose a new folder.
 python3 import_dc305.py DC_COWS DC_EVENTS DC_ITEMS export/
 ```
 
-Run the checker on the three files in `export/`. Look in
-`unmapped.csv` for events with a blank ID or an unknown word.
+Run the checker on the three files in `export/`. All non-summary cow
+and event rows remain in the normalized files, including unresolved
+IDs, dates and event words. `unmapped.csv` carries original event rows
+needing review, with source-row references. It is not a fourth event
+stream. Reimport older exports that moved unknown events out of
+`events.csv`; keep the original reports and audit file private.
+
+The status report and worklist return a nonzero exit if records need
+review. A missing ID can hold the whole list. Unknown or contradictory
+events hold affected cows out of jobs; valid unaffected cows remain
+eligible. The review section is separate from action lists. Do not
+infer that an empty list means no work unless the coverage is clear.
+See the [local runbook](../docs/import-export-runbook.md).
 
 ## Print the morning worklist
 
@@ -134,4 +147,15 @@ python3 certify.py
 ```
 
 This checks the export cases, both DairyComp imports and the saved
-crew sheet. Each case gets one line.
+crew sheet. Each case gets one line. To run all unit tests from the
+repository root:
+
+```sh
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 tools/certify.py
+```
+
+The `days_since_calving` field is calendar days from the last calving,
+not a claim about days open. Overdue means more than 45 days; day 45
+is due but not overdue. The worklist intervals are illustrative
+defaults, not farm-specific advice.

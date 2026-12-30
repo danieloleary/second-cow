@@ -20,11 +20,24 @@ and snapshot.
 Each [test herd](tools/conformance/) comes with the findings you
 should get. Run all the cases to see where the checker falls short.
 
-## Contribute your herd's data
+## Before private data intake
 
-If you can [share your herd's whole record](docs/contribute-data.md),
-run the [cleaner](tools/sanitize_export.py) at home first.
-We pool the cleaned records and make the combined data public.
+The [public contribution path](docs/contribute-data.md) is synthetic
+only. Agree private pilot custody, consent, permitted uses and the
+separate research/pooling policy before opening any real data channel.
+A column cleaner is not a de-identification guarantee.
+
+## Coverage and lifecycle gates
+
+The local importer retains unknown and unresolved records. The status
+report and crew sheet use a shared review gate for ambiguous identities,
+unknown events and conflicting reproductive evidence. See
+[changes](CHANGELOG.md) and the [runbook](docs/import-export-runbook.md).
+Next: verify vendor-specific mappings from primary documentation and
+consented records; calibrate farm protocol settings; test delayed
+and corrected exports, and compare held records and eligible jobs
+against a human-reviewed expected list. No real farm validation is
+claimed by this synthetic suite.
 
 ## Evidence rules
 

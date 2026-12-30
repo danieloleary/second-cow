@@ -53,12 +53,15 @@ def imported(name):
         counts = len(cows), len(events), len(items)
         if name == "dc305_ok":
             return (counts == (6, 9, 9) and not aside
-                    and "Rows set aside: 0" in result.stdout.splitlines()
+                    and "Rows needing review: 0" in result.stdout.splitlines()
                     and not check(cows, events, items, load_vocabulary()))
-        return (counts == (2, 1, 4) and events[0]["event_type"] == "FRESH"
-                and "Rows set aside: 5" in result.stdout.splitlines()
+        return (counts == (3, 5, 4) and events[0]["event_type"] == "FRESH"
+                and "Rows needing review: 5" in result.stdout.splitlines()
                 and [row["event"] for row in aside] == ["KETONE", "CHECK", "KETONE", "HEAT"]
-                and not aside[-1]["id"])
+                and not aside[-1]["id"]
+                and bool(check(cows, events, items, load_vocabulary()))
+                and (report := run("worklist.py", *files(out), "2026-12-28")).returncode == 1
+                and "Review required" in report.stdout)
 
 
 def sheet():

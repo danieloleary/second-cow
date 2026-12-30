@@ -2,9 +2,14 @@ Morning crew sheet made with `python3 tools/worklist.py examples/simulated-farm/
 
 # Morning worklist for 2026-12-28
 
+Illustrative defaults, not farm-specific veterinary instructions. Confirm the farm's protocol.
 - Check for pregnancy 45 days after the last service.
 - Recheck hooves 14 days after the last exam if both recent exams found a lesion.
 - Count 280 days from service to calving. Dry her off 60 days before calving.
+
+## Review required
+
+None in the supplied record.
 
 ## Pregnancy checks (7)
 

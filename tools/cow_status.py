@@ -13,59 +13,114 @@ The files stay on your computer. Nothing is changed.
 from __future__ import annotations
 
 import sys
+import csv
 from datetime import date
-from operator import itemgetter
 
 # Support both an import from the repository root and a run from tools/.
 if __package__:
-    from .export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv
+    from .export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from .record_coverage import assess, legacy_import_holds
 else:
-    from export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv
+    from export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from record_coverage import assess, legacy_import_holds
 
 
-def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date) -> dict:
-    """Read one cow's events in date order, up to and including as_of."""
-    # A later entry must not change what we knew on the morning in question.
+def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
+            review_reasons=()) -> dict:
+    """Read one cow through the report date, without inventing event order."""
     history = []
     for row in events:
         when = parse_date(row.get("date"))
         kind = vocab.get(row.get("event_type", "").strip().lower())
         if when and when <= as_of and kind:
             history.append((when, kind, row.get("detail", "").strip().lower()))
-    history.sort(key=itemgetter(0))
+    # Same-day orders are not supplied by the export. Deterministic tie order
+    # is used only for independent events; conflicting lifecycle ties hold.
+    history.sort()
+    from collections import defaultdict
+    days = defaultdict(list)
+    for when, kind, detail in history:
+        days[when].append((kind, detail))
 
     left = parse_date(cow.get("exit_date")) if cow else None
     exited = left is not None and left <= as_of
-    calving = last_service = last_check = dry_off = None
+    if cow and not left and cow.get("status", "").lower() in {"exited", "sold", "culled", "dead"}:
+        review_reasons = [*review_reasons, "Cow is marked exited but the exit date is unknown."]
+    calving = last_service = last_check = dry_off = loss = None
+    positive_check = None
+    subsequent_service = False
     result = ""
     services = 0
     hooves = []
-    for when, kind, detail in history:
-        if kind in ("exit", "death"):
+    lifecycle = set()
+    for when, entries in days.items():
+        kinds = {kind for kind, _ in entries}
+        if kinds & {"exit", "death"}:
             exited = True
-        elif kind == "hoof_inspection":
-            # "No lesion" is a clean exam. Match the whole finding.
-            hooves.append(detail == "lesion")
-        elif kind == "calving":
-            # The old pregnancy ended. Her hoof history still matters.
+        # Adjacent dates are clear; unordered same-day state changes are not.
+        if ("calving" in kinds and kinds & {"service", "pregnancy_check", "dry_off", "abortion", "pregnancy_loss"}) or (
+                kinds & {"abortion", "pregnancy_loss"} and kinds & {"service", "pregnancy_check", "dry_off"}):
+            lifecycle.add("Conflicting lifecycle events on the same day.")
+        if "calving" in kinds:
             calving = when
             services = 0
-            last_service = last_check = dry_off = None
-        elif kind == "service":
-            services += 1
-            last_service = when
-        elif kind == "pregnancy_check":
+            last_service = last_check = dry_off = loss = None
+            result = ""
+            positive_check = None
+            subsequent_service = False
+        for kind, detail in entries:
+            if kind == "hoof_inspection":
+                hooves.append(detail == "lesion")
+            elif kind == "service":
+                services += 1
+                last_service = when
+                if positive_check is not None and when >= positive_check:
+                    subsequent_service = True
+            elif kind == "dry_off":
+                dry_off = when
+            elif kind in ("abortion", "pregnancy_loss"):
+                loss = when
+                positive_check = None
+                subsequent_service = False
+            elif kind == "do_not_breed":
+                lifecycle.add("Do-not-breed decision recorded; confirm current plan.")
+        if "pregnancy_check" in kinds:
+            values = {detail for kind, detail in entries if kind == "pregnancy_check"}
             last_check = when
-            result = detail
-        elif kind == "dry_off":
-            dry_off = when
+            result = next(iter(values)) if len(values) == 1 else ""
+            if len(values) != 1:
+                lifecycle.add("Conflicting pregnancy check results on the same day.")
+            elif result == "pregnant":
+                if last_service == when:
+                    lifecycle.add("Positive check and service on the same day; their order is unknown.")
+                positive_check = when
+                if last_service and when > last_service:
+                    subsequent_service = False
+            elif result == "not pregnant":
+                # A negative check can resolve an earlier positive, but not
+                # contradictory same-day loss or calving.
+                positive_check = None
+                subsequent_service = False
+        if sum(kind == "hoof_inspection" for kind, _ in entries) > 1:
+            lifecycle.add("Multiple hoof exams on the same day; chronology is unresolved.")
 
-    # A check can only speak for a service before it. A blank or
-    # unfamiliar result tells us neither open nor pregnant.
+    if subsequent_service:
+        lifecycle.add("Service after a positive check without resolving evidence.")
+    if loss is not None and (last_service is None or loss >= last_service):
+        lifecycle.add("Pregnancy loss recorded; resolve the current reproductive status.")
+    if dry_off is not None and last_service is not None and dry_off >= last_service:
+        if last_check is None or last_check > dry_off or result != "pregnant":
+            lifecycle.add("Dry-off and pregnancy evidence do not reconcile.")
+    if last_check and last_service and last_check > last_service and result not in ("not pregnant", "pregnant"):
+        lifecycle.add("Pregnancy check has no recognized result.")
+    reasons = sorted(set(review_reasons) | lifecycle)
     if cow is None:
         state = "no_record"
-    elif exited:
+    elif exited and not review_reasons:
         state = "exited"
+        reasons = []
+    elif reasons:
+        state = "review_required"
     elif last_service is None:
         state = "not_yet_served"
     elif last_check is None or last_check <= last_service:
@@ -73,55 +128,77 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date) -> d
     elif result == "not pregnant":
         state = "checked_open"
     elif result == "pregnant":
-        state = "dry" if dry_off and dry_off > last_check else "pregnant"
+        state = "dry" if dry_off and dry_off >= last_check else "pregnant"
     else:
-        state = "no_record"
-
-    return {
+        state = "review_required"
+    status = {
         "state": state,
-        "days_open": (as_of - calving).days if calving else None,
+        "days_since_calving": (as_of - calving).days if calving else None,
         "services_since_calving": services,
-        "repeat_breeder": services >= 3 and state not in ("pregnant", "dry", "exited"),
+        "repeat_breeder": services >= 3 and state not in ("pregnant", "dry", "exited", "review_required", "no_record"),
         "last_service": last_service,
         "last_check": last_check,
-        "hoof_flag": hooves[-2:] == [True, True],
+        "hoof_flag": state != "review_required" and hooves[-2:] == [True, True],
     }
+    if reasons:
+        status["review_reasons"] = reasons
+        # Counts and dates are not attributed when the evidence is unresolved.
+        for field in ("days_since_calving", "services_since_calving", "last_service", "last_check"):
+            status[field] = None
+    return status
 
 
 def cow_status(cows: list[dict], events: list[dict], vocab: dict,
-               barn_number: str, birth_date: str, as_of: date) -> dict:
-    """Return one cow's state, dates and flags for the morning lists."""
-    # A barn number can go to another cow after the first one leaves.
-    key = (barn_number, birth_date)
-    cow = next((row for row in cows if animal_key(row) == key), None)
-    rows = [row for row in events if animal_key(row) == key] if cow else []
-    return _status(cow, rows, vocab, as_of)
+               barn_number: str, birth_date: str, as_of: date, items=None,
+               extra_holds=()) -> dict:
+    """Return one cow's state, dates and flags, with explicit review holds."""
+    key = animal_key({"barn_number": barn_number, "birth_date": birth_date})
+    gate = assess(cows, events, vocab, as_of, items, extra_holds)
+    cow = gate.cows.get(key)
+    reasons = gate.reasons(key)
+    if cow is None and reasons:
+        # No safe identity exists; return the evidence hold, not an empty history.
+        return _status({}, [], vocab, as_of, reasons)
+    return _status(cow, gate.events.get(key, []), vocab, as_of, reasons)
 
 
-def herd_summary(cows: list[dict], events: list[dict], vocab: dict, as_of: date) -> dict:
-    """Count cows still in the herd on each list in the morning brief."""
-    # Gather each cow's rows once so a large herd needs just one
-    # pass through the event file. Count each animal key only once.
-    by_cow = {}
-    for row in events:
-        by_cow.setdefault(animal_key(row), []).append(row)
+def reviewed_statuses(cows, events, vocab, as_of, items=None, extra_holds=()):
+    """Shared roster for summaries and crew sheets."""
+    gate = assess(cows, events, vocab, as_of, items, extra_holds)
+    statuses = {key: _status(cow, gate.events.get(key, []), vocab, as_of, gate.reasons(key))
+                for key, cow in gate.cows.items()}
+    return gate, statuses
+
+
+def herd_summary(cows: list[dict], events: list[dict], vocab: dict, as_of: date,
+                 items=None, extra_holds=()) -> dict:
+    """Count only reviewable cows; separate explicitly unresolved records."""
+    gate, statuses = reviewed_statuses(cows, events, vocab, as_of, items, extra_holds)
     counts = dict(checked_open=0, waiting_on_check=0, overdue=0,
-                  repeat_breeders=0, hoof_rechecks=0)
-    for key, cow in {animal_key(row): row for row in cows}.items():
-        status = _status(cow, by_cow.get(key, []), vocab, as_of)
-        if status["state"] == "exited":
+                  repeat_breeders=0, hoof_rechecks=0, review_required=0,
+                  unresolved_cow_rows=gate.missing_cow_rows)
+    for status in statuses.values():
+        state = status["state"]
+        if state == "review_required":
+            counts["review_required"] += 1
             continue
-        if status["state"] == "checked_open":
+        if state == "exited":
+            continue
+        if state == "checked_open":
             counts["checked_open"] += 1
-        elif status["state"] == "waiting_on_check":
+        elif state == "waiting_on_check":
             counts["waiting_on_check"] += 1
             if (as_of - status["last_service"]).days > 45:
                 counts["overdue"] += 1
-        # A cow can be on more than one list.
         if status["repeat_breeder"]:
             counts["repeat_breeders"] += 1
         if status["hoof_flag"]:
             counts["hoof_rechecks"] += 1
+    if gate.has_gaps() or counts["review_required"]:
+        counts["coverage"] = "review required"
+        counts["unmapped_events"] = [f"{code}: {count}" for code, count in sorted(gate.unknown_events.items())]
+        counts["review_reasons"] = sorted(gate.global_holds | set().union(*gate.holds.values()) |
+            {reason for status in statuses.values() for reason in status.get("review_reasons", [])})
     return counts
 
 
@@ -134,32 +211,35 @@ def main(argv: list[str]) -> int:
         return 2
     as_of = parse_date(argv[4])
     try:
-        cows = read_csv(argv[1])
-        events = read_csv(argv[2])
-        # Read the same three files as the checker. The shared vocabulary
-        # supplies the meanings, even when a farm uses different item names.
-        read_csv(argv[3])
+        cows, events, items = read_export(*argv[1:4])
+        extra_holds = legacy_import_holds(*argv[1:4])
         vocab = load_vocabulary()
-    except (OSError, UnicodeError) as error:
+    except (OSError, ValueError, csv.Error) as error:
         print(f"Could not read the export or vocabulary: {error}", file=sys.stderr)
         return 1
 
     if len(argv) == 8:
-        key = (argv[6], argv[7])
-        names = {animal_key(row): row.get("name", "") for row in cows}
+        key = animal_key({"barn_number": argv[6], "birth_date": argv[7]})
+        from collections import Counter
+        keys = Counter(animal_key(row) for row in cows)
+        names = {animal_key(row): row.get("name", "") for row in cows
+                 if keys[animal_key(row)] == 1}
         print(cow_label(key, names))
-        report = cow_status(cows, events, vocab, *key, as_of)
+        report = cow_status(cows, events, vocab, *key, as_of, items, extra_holds)
     else:
-        report = herd_summary(cows, events, vocab, as_of)
+        report = herd_summary(cows, events, vocab, as_of, items, extra_holds)
     for field, value in report.items():
         if isinstance(value, bool):
             value = "yes" if value else "no"
         elif value is None:
             value = "none recorded"
+        elif isinstance(value, list):
+            value = "; ".join(value)
         elif isinstance(value, str):
             value = value.replace("_", " ")
         print(f"{field.replace('_', ' ').capitalize()}: {value}")
-    return 1 if report.get("state") == "no_record" else 0
+    return 1 if (report.get("state") in ("review_required", "no_record") or
+                 report.get("review_required") or report.get("coverage")) else 0
 
 
 if __name__ == "__main__":

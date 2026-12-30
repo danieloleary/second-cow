@@ -40,7 +40,7 @@ class TestImport(unittest.TestCase):
 
     def test_clean_export(self):
         report = self.run_reports("dc305_ok")
-        self.assertIn("Rows set aside: 0", report)
+        self.assertIn("Rows needing review: 0", report)
         self.assertEqual(read_csv(self.folder / "unmapped.csv"), [])
         result = subprocess.run(
             [sys.executable, HERE / "export_check.py",
@@ -53,7 +53,7 @@ class TestImport(unittest.TestCase):
         cows = read_csv(self.folder / "cows.csv")
         self.assertEqual([cow["barn_number"] for cow in cows], list("123456"))
         self.assertEqual(cows[0], dict(barn_number="1", birth_date="2022-02-01",
-                                      name="Daisy", status="in_herd", exit_date=""))
+                                      name="Daisy", status="in_herd", exit_date="", source_row="2"))
         self.assertEqual(cows[-1]["status"], "exited")
         self.assertEqual(cows[-1]["exit_date"], "2026-10-10")
 
@@ -62,28 +62,28 @@ class TestImport(unittest.TestCase):
         events = read_csv(self.folder / "events.csv")
         self.assertEqual(events[2], dict(barn_number="1", birth_date="2022-02-01",
                                         date="2026-04-24", event_type="PREG",
-                                        detail="pregnant"))
+                                        detail="pregnant", source_remark="", source_r="pregnant", source_row="4"))
         self.assertEqual(events[6]["detail"], "Pen 2")
         self.assertEqual(read_csv(self.folder / "items.csv")[0],
                          dict(code="FRESH", name="Calving"))
 
     def test_rows_set_aside_keep_all_fields(self):
         report = self.run_reports("dc305_unmapped")
-        for line in ("Rows set aside: 5", "Cow rows skipped for blank ID: 1",
+        for line in ("Rows needing review: 5", "Cow rows retained with blank ID: 1",
                      "Event rows with blank ID: 1", "Unknown event word CHECK: 1",
                      "Unknown event word KETONE: 2"):
             self.assertIn(line, report.splitlines())
         cows = read_csv(self.folder / "cows.csv")
-        self.assertEqual([cow["name"] for cow in cows], ["", ""])
+        self.assertEqual([cow["name"] for cow in cows], ["", "", ""])
         events = read_csv(self.folder / "events.csv")
-        self.assertEqual([row["event_type"] for row in events], ["FRESH"])
+        self.assertEqual([row["event_type"] for row in events], ["FRESH", "KETONE", "CHECK", "KETONE", "HEAT"])
         with (self.source / "events.csv").open(newline="") as handle:
             header, kept, *rest = csv.reader(handle)
         with (self.folder / "unmapped.csv").open(newline="") as handle:
             fields, *rows = csv.reader(handle)
-        self.assertEqual(fields, header + ["reason"])
-        self.assertEqual([row[:-1] for row in rows], rest)
-        self.assertEqual([row[-1] for row in rows], ["Unknown event word"] * 3 + ["Blank ID"])
+        self.assertEqual(fields, header + ["reason", "source_row"])
+        self.assertEqual([row[:-2] for row in rows], rest)
+        self.assertEqual([row[-2] for row in rows], ["Unknown event word"] * 3 + ["Blank ID"])
 
 
 if __name__ == "__main__":
