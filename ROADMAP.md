@@ -20,11 +20,24 @@ and snapshot.
 Each [test herd](tools/conformance/) comes with the findings you
 should get. Run all the cases to see where the checker falls short.
 
-## Contribute your herd's data
+## Before private data intake
 
-If you can [share your herd's whole record](docs/contribute-data.md),
-run the [cleaner](tools/sanitize_export.py) at home first.
-We pool the cleaned records and make the combined data public.
+The [public contribution path](docs/contribute-data.md) is synthetic
+only. Agree private pilot custody, consent, permitted uses and the
+separate research/pooling policy before opening any real data channel.
+A column cleaner is not a de-identification guarantee.
+
+## Coverage and lifecycle gates
+
+The local importer retains unknown and unresolved records. The status
+report and crew sheet use a shared review gate for ambiguous identities,
+unknown events and conflicting reproductive evidence. See
+[changes](CHANGELOG.md) and the [runbook](docs/import-export-runbook.md).
+Next: verify vendor-specific mappings from primary documentation and
+consented records; calibrate farm protocol settings; test delayed
+and corrected exports, and compare held records and eligible jobs
+against a human-reviewed expected list. No real farm validation is
+claimed by this synthetic suite.
 
 ## Evidence rules
 
@@ -52,3 +65,20 @@ single cell by pull request.
 Your agent can [read one cow's record](examples/agent-adapter-example.md),
 check the three files or get the morning worklist. The
 [adapter](tools/agent_adapter.py) gives each answer as JSON.
+
+The candidate includes [portable herd history](docs/portable-history.md):
+read-only, local comparison of documented exports and exact cow history.
+Next: verify scope authorization and stable event identifiers for each
+source; implement an MCP adapter that exposes the same versioned JSON
+under explicit read-only local batch permissions. No hosted MCP service
+or writeback is claimed.
+
+## Institutional standards
+
+Use the [standards crosswalk](ontology/standards-crosswalk.md) before
+building adapters. Next: preserve official identifier schemes and
+assignment evidence, establishment/movement facts, event timestamp
+precision, recording methods, units and versioned code lists. Test
+synthetic ADE serialization against the pinned schemas. The current
+reference checks do not establish regulatory compliance or clinical
+validation; USDA NASS remains an aggregate comparator.

@@ -47,7 +47,8 @@ already exports, join the records by cow and hand you a short
 morning list. Which cows are actually open? Who's due for a check?
 What would it cost to wait another month to breed her?
 
-The US has 9.4 million dairy cows in 23,609 herds.
+In 2025 the US averaged 9.50 million milk cows and counted 23,609
+licensed dairy herds ([USDA Milk Production, February 20, 2026](https://esmis.nal.usda.gov/sites/default/release-files/795784/mkpr0226.pdf)).
 
 A farmer's record is the farmer's. It never appears here, in any form.
 
@@ -66,7 +67,7 @@ The dictionary is public. The software that models the herd stays private.
 
 ## How we caught a 23x overstatement
 
-Our first estimate for one herd put 117 cows on the open list at $15,702 a month.
+Our first modeled estimate for an example herd put 117 cows on the open list at $15,702 a month. This is a model correction, not measured farm savings.
 We checked every cow in the record. Just 6 cows had a negative
 pregnancy check after their last breeding. We added up the cost of open
 days for those cows alone. We printed the corrected estimate of
@@ -94,11 +95,29 @@ Then try your own three export files. The columns it
 expects are listed in [`tools/README.md`](tools/README.md). It
 changes nothing and sends nothing anywhere.
 
+## Local workflow: from export to crew sheet
+
+From the repository root, try the included made-up farm:
+
+```sh
+python3 tools/certify.py
+python3 tools/worklist.py examples/simulated-farm/cows.csv examples/simulated-farm/events.csv examples/simulated-farm/items.csv 2026-12-28
+```
+
+See the [import/export runbook](docs/import-export-runbook.md) for the
+three DairyComp reports, exact commands, review holds and expected
+results. Unknown events and unresolved identities are withheld from
+job lists, not interpreted as absence. Confirm your farm's protocols
+before acting on any default schedule. Use the [portable herd history](docs/portable-history.md)
+for two documented local exports and machine-readable changes. Read the [changelog](CHANGELOG.md)
+and [version history](VERSION_HISTORY.md) for changes and limitations.
+
 ## Come build it
 
 Farmers, read the [vocabulary](ontology/event-types.md) and send us
 a difficult cow. Make her up and tell us where our definitions break.
-Consider [contributing your herd's records](docs/contribute-data.md), too.
+Read [how to contribute a synthetic case](docs/contribute-data.md).
+Do not send actual herd records through this repository.
 Builders, run the checker and claim a piece of the [roadmap](ROADMAP.md)
 by pull request. Agents, start with [AGENTS.md](AGENTS.md).
 

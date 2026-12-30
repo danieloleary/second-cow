@@ -1,0 +1,37 @@
+# Changelog
+
+Changes are listed by their landed or proposed version. Synthetic
+tests demonstrate software behavior, not real-farm outcomes.
+
+## Unreleased — local workflow evidence gate (2026-12-29)
+
+- Retain original event spellings, identity/date gaps and raw result
+  fields through DairyComp import. Keep raw review rows in the audit
+  sidecar without counting them twice.
+- Normalize valid birth-date formats within a single herd. Block
+  unresolved or duplicate identities, unknown event meanings and
+  conflicting reproductive records from automatic job lists.
+- Separate pregnancy loss, a subsequent service after a positive check,
+  do-not-breed and unknown check results from ordinary waiting.
+- Report review-required records and return a nonzero status for them.
+  Dates since calving are no longer misleadingly called days open.
+- Keep all public contributions synthetic. Document the local workflow
+  and the need to agree private data custody and consent before intake.
+- Add a local JSON export-comparison and cow-history command with declared
+  source scope, date overlap, row references and conservative identity rules.
+  Document a bring-your-own-agent workflow and future read-only MCP adapter.
+- Add a 59-row standards crosswalk covering all 30 canonical events
+  against pinned ICAR ADE v1.5.1, ICAR milk recording, US APHIS, EU
+  traceability and USDA NASS aggregate references. Assess exact, partial,
+  unknown and not-applicable relations; this is not a compliance assertion.
+- Refine the ontology's evidence contract without adding unverified
+  vendor event mappings.
+
+## Earlier public baseline (2026-12-29)
+
+At commit [8ae8063](https://github.com/danieloleary/second-cow/commit/8ae8063da02b72d5eedfb895d9c3ed8da4265f48),
+the open core added a DairyComp import adapter, morning worklist and
+certification runner. The checker already distinguished unreadable
+dates, missing birth dates, duplicates, orphan events and unmapped
+spellings. The fixture suite is synthetic; no actual farm trial is
+claimed.

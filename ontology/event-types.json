@@ -1,6 +1,6 @@
 {
   "name": "second-cow-event-vocabulary",
-  "version": "0.2",
+  "version": "0.3",
   "date": "2026-12-29",
   "note": "Canonical event types for dairy herd records, with every accepted source spelling. Matching is case-insensitive and ignores surrounding whitespace. A spelling that is not in this file is not forced into a type: it stays visibly unmapped, and a reader must say so rather than report a false absence.",
   "canonical_count": 30,
@@ -38,7 +38,7 @@
     },
     {
       "canonical": "pregnancy_check",
-      "meaning": "A pregnancy examination, with its result. The check that turns a served cow into a confirmed pregnant cow or a checked open cow.",
+      "meaning": "A pregnancy examination was recorded. Its outcome is separate evidence: an explicit result can support pregnant or checked open; a blank, unfamiliar or contradictory result supports neither.",
       "standards_family": "pregnancy checks",
       "accepted_spellings": [
         "ok not pregnant",
@@ -144,7 +144,7 @@
     },
     {
       "canonical": "do_not_breed",
-      "meaning": "She was marked not to be served again. A decision recorded as an event.",
+      "meaning": "A decision not to breed this animal was recorded. This is a management restriction, not evidence of an open cow or the end of a pregnancy.",
       "standards_family": "scow:do_not_breed",
       "accepted_spellings": [
         "dnb",

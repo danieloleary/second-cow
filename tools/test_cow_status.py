@@ -43,7 +43,7 @@ class TestCowStatus(unittest.TestCase):
     def test_checked_open(self):
         self.add("2026-12-15", "Preg", "not pregnant")
         self.assertEqual(self.status(), dict(
-            state="checked_open", days_open=88, services_since_calving=1,
+            state="checked_open", days_since_calving=88, services_since_calving=1,
             repeat_breeder=False, last_service=date(2026, 11, 12),
             last_check=date(2026, 12, 15), hoof_flag=False))
 
@@ -91,7 +91,7 @@ class TestSimulatedFarm(unittest.TestCase):
         events = read_csv(str(FARM / "events.csv"))
         self.assertEqual(herd_summary(cows, events, VOCAB, AS_OF), dict(
             checked_open=10, waiting_on_check=45, overdue=5,
-            repeat_breeders=25, hoof_rechecks=20))
+            repeat_breeders=25, hoof_rechecks=20, review_required=0, unresolved_cow_rows=0))
 
 
 if __name__ == "__main__":
