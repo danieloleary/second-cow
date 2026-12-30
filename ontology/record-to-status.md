@@ -14,6 +14,19 @@ tell us the result. A line that says `DNB` tells us someone marked the cow
 | State on a date | A positive check on April 24 follows a March 10 service; on May 1 the record supports “pregnant.” | A dated interpretation. Don't use her October dry-off to describe her in May. A check does not prove which service caused conception. |
 | Work to consider | A dry-off *estimate* may be calculated from a dated, supported breeding episode. | A planning aid, not an observed event, a validated farm protocol or permission to change a cow card. |
 
+## Read the status label literally
+
+| Tool state | Read it as |
+| --- | --- |
+| `no_record` | No matching cow record was found. Not a negative result. |
+| `not_yet_served` | No service in the usable portion of this episode. Not proof she has never been served. |
+| `waiting_on_check` | A service is recorded without a later, usable check supporting this breeding. |
+| `checked_open` | A subsequent check explicitly says not pregnant. |
+| `pregnant` | A subsequent check explicitly says pregnant and there is no known unresolved contradiction. |
+| `dry` | A dry-off is recorded in a supported pregnancy episode. Dry-off alone is not proof of pregnancy. |
+| `exited` | The available dated record shows she left or died by this cutoff. |
+| `review_required` | Evidence or identity is not safe to interpret. Inspect the reported reasons before issuing work. |
+
 ## Reading an episode
 
 - **Identity first.** Work inside one herd and source. Use the original

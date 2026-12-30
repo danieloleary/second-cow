@@ -19,7 +19,14 @@ to make a match. A blank exit date says only that no exit date was supplied.
 The DairyComp bridge expects **raw source headings**, not these standard
 headings. Its output is a projection, not a backup: a cow report may
 include milk and lactation columns that the normalized cow table does not
-copy. Keep all three originals together with the report name, extraction
+copy. The adapter adds `source_row` to cow and event rows, and edits neither
+source result field in the original. In normalized event rows,
+`source_remark` and `source_r` preserve their separate trimmed texts;
+`detail` is the interpreted field. The audit includes the original
+event columns plus `reason` and `source_row`. Compare the named row in
+the original when formatting or punctuation matters.
+
+Keep all three originals together with the report name, extraction
 date, filters, covered dates, date convention and whether exited animals
 are included. Check actual event definitions separately if the item
 dictionary does not explain a local event.
