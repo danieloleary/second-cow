@@ -1,5 +1,7 @@
 # Cowbrain Agent Challenge v1.0
 
+Engineering-only benchmark. Farmers should start with the [Second Cow skill](../docs/use-second-cow-with-ai.md), not the scorer.
+
 Can your AI agent read a herd record without making up a fact?
 
 Seventeen fixed-choice, evidence-cited tasks cover individual records,
@@ -54,8 +56,7 @@ Scorer self-check (not an independent model benchmark):
 | Always abstain | 0/17 | 0/17 |
 | First option, no citations | 2/17 | 0/17 |
 
-No independent AI model has been run. The answer key is an explicit
-reviewable contract. Public tools and tests do not establish real farm
+One independent prompt-only solver obtained 17/17 correct choices and 15/17 grounded answers. This is one run, not a comparison of model families. The answer key is an explicit reviewable contract. Public tools and tests do not establish real farm
 performance, clinical truth or regulatory compliance. For real model
 comparison, use a new withheld set and publish the model/version,
 tool access, prompt version, settings, raw answers and scores.

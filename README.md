@@ -27,6 +27,10 @@ Very few people are both dairy scientists and AI scientists. One
 goal of this project is to bring the two groups together to work on
 problems farmers face.
 
+## Use Second Cow in your AI
+
+[Download the skill ZIP](downloads/second-cow-skill.zip) or [attach the single Markdown file](downloads/second-cow-for-any-agent.md) in Claude, Gemini, ChatGPT or another assistant. No Python, server or new app. Attach an authorized herd export and ask a question. Start with [the two-minute guide](docs/use-second-cow-with-ai.md).
+
 Paul, a farmer in Michigan, needed a tool he couldn't find. He built
 his own AI agent using his herd's records.
 

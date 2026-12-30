@@ -1,0 +1,680 @@
+{
+  "version": "1.0",
+  "reviewed": "2026-12-29",
+  "scope": "Semantic crosswalk, not executable adapters or certification. Exact refers only to the scoped concept, never schema completeness.",
+  "sources": {
+    "icar_ade": {
+      "authority": "ICAR Animal Data Exchange Working Group",
+      "version": "v1.5.1, commit 2448ee272378fe907cad04a0056225c63b2e0a4c (2025-12-10)",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/README.md",
+      "kind": "exchange specification"
+    },
+    "icar_milk": {
+      "authority": "ICAR",
+      "version": "Section 2 overview, June 2023",
+      "url": "https://www.icar.org/Guidelines/02-Overview-Cattle-Milk-Recording.pdf",
+      "kind": "recording guideline"
+    },
+    "us_adt": {
+      "authority": "USDA APHIS / eCFR",
+      "version": "9 CFR Part 86, current text consulted 2026-12-29; 2024 final rule 89 FR 39540",
+      "url": "https://www.ecfr.gov/current/title-9/chapter-I/subchapter-C/part-86",
+      "kind": "regulatory traceability"
+    },
+    "eu_adt": {
+      "authority": "European Union",
+      "version": "Delegated Regulation (EU) 2019/2035, consolidated 2026-04-22",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R2035-20260422",
+      "kind": "regulatory traceability"
+    },
+    "us_nass": {
+      "authority": "USDA NASS",
+      "version": "Milk Production and All Milk Prices survey guide, consulted 2026-12-29",
+      "url": "https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Milk/",
+      "kind": "aggregate statistics"
+    }
+  },
+  "mappings": [
+    {
+      "local": "event:service",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarReproInseminationEventResource",
+      "locator": "resources/icarReproInseminationEventResource.json",
+      "limit": "Requires actual inseminationType; local breeding word does not establish a method. Includes other modes outside local definition.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproInseminationEventResource.json",
+      "schema_path": "resources/icarReproInseminationEventResource.json",
+      "schema_fields": [
+        "inseminationType"
+      ]
+    },
+    {
+      "local": "event:pregnancy_check",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarReproPregnancyCheckEventResource",
+      "locator": "resources/icarReproPregnancyCheckEventResource.json",
+      "limit": "Check occurrence only; preserve separately coded method and result.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproPregnancyCheckEventResource.json",
+      "schema_path": "resources/icarReproPregnancyCheckEventResource.json",
+      "schema_fields": [
+        "method",
+        "result"
+      ]
+    },
+    {
+      "local": "event:calving",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarReproParturitionEventResource",
+      "locator": "resources/icarReproParturitionEventResource.json",
+      "limit": "Parturition details and the milk-recording lactation boundary are not established.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproParturitionEventResource.json",
+      "schema_path": "resources/icarReproParturitionEventResource.json",
+      "schema_fields": [
+        "damParity",
+        "liveProgeny",
+        "totalProgeny"
+      ]
+    },
+    {
+      "local": "event:abortion",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarReproAbortionEventResource",
+      "locator": "resources/icarReproAbortionEventResource.json",
+      "limit": "Occurrence only; no automatic lactation start.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproAbortionEventResource.json",
+      "schema_path": "resources/icarReproAbortionEventResource.json"
+    },
+    {
+      "local": "event:pregnancy_loss",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarReproAbortionEventResource",
+      "locator": "resources/icarReproAbortionEventResource.json",
+      "limit": "Loss of a confirmed pregnancy is broader; unknown or inferred loss is not automatically an abortion.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproAbortionEventResource.json",
+      "schema_path": "resources/icarReproAbortionEventResource.json"
+    },
+    {
+      "local": "event:do_not_breed",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarReproDoNotBreedEventResource",
+      "locator": "resources/icarReproDoNotBreedEventResource.json",
+      "limit": "Local event means restriction set; ADE supports a boolean. Do not infer a cleared restriction.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproDoNotBreedEventResource.json",
+      "schema_path": "resources/icarReproDoNotBreedEventResource.json",
+      "schema_fields": [
+        "doNotBreed"
+      ]
+    },
+    {
+      "local": "event:heat",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarReproHeatEventResource",
+      "locator": "resources/icarReproHeatEventResource.json",
+      "limit": "Detection method and certainty may still be missing.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarReproHeatEventResource.json",
+      "schema_path": "resources/icarReproHeatEventResource.json",
+      "schema_fields": [
+        "heatDetectionMethod",
+        "certainty"
+      ]
+    },
+    {
+      "local": "event:dry_off",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarMilkingDryOffEventResource",
+      "locator": "resources/icarMilkingDryOffEventResource.json",
+      "limit": "Occurrence only; date does not establish pregnancy.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMilkingDryOffEventResource.json",
+      "schema_path": "resources/icarMilkingDryOffEventResource.json"
+    },
+    {
+      "local": "event:birth",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarMovementBirthEventResource",
+      "locator": "resources/icarMovementBirthEventResource.json",
+      "limit": "Calf identity and location are separate from dam parturition.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMovementBirthEventResource.json",
+      "schema_path": "resources/icarMovementBirthEventResource.json",
+      "schema_fields": [
+        "animalDetail"
+      ]
+    },
+    {
+      "local": "event:entry",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarMovementArrivalEventResource",
+      "locator": "resources/icarMovementArrivalEventResource.json",
+      "limit": "Local entry may be internal joining, not inter-premises arrival.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMovementArrivalEventResource.json",
+      "schema_path": "resources/icarMovementArrivalEventResource.json",
+      "schema_fields": [
+        "arrivalReason",
+        "consignment"
+      ]
+    },
+    {
+      "local": "event:exit",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarMovementDepartureEventResource",
+      "locator": "resources/icarMovementDepartureEventResource.json",
+      "limit": "Local departure alone does not establish consignment or destination.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMovementDepartureEventResource.json",
+      "schema_path": "resources/icarMovementDepartureEventResource.json",
+      "schema_fields": [
+        "departureKind",
+        "departureReason",
+        "consignment"
+      ]
+    },
+    {
+      "local": "event:death",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarMovementDeathEventResource",
+      "locator": "resources/icarMovementDeathEventResource.json",
+      "limit": "Occurrence only; reason and disposal are additional.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMovementDeathEventResource.json",
+      "schema_path": "resources/icarMovementDeathEventResource.json",
+      "schema_fields": [
+        "deathReason",
+        "disposalMethod"
+      ]
+    },
+    {
+      "local": "event:pen_move",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarAnimalSetJoinEventResource",
+      "locator": "resources/icarAnimalSetJoinEventResource.json",
+      "limit": "A group membership join may represent a new pen but not its physical location or old membership; see paired leave event.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarAnimalSetJoinEventResource.json",
+      "schema_path": "resources/icarAnimalSetJoinEventResource.json",
+      "schema_fields": [
+        "animalSetId"
+      ]
+    },
+    {
+      "local": "event:milking",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarMilkingVisitEventResource",
+      "locator": "resources/icarMilkingVisitEventResource.json",
+      "limit": "Actual milking not equivalent to every visit; need measured weight and start time.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMilkingVisitEventResource.json",
+      "schema_path": "resources/icarMilkingVisitEventResource.json",
+      "schema_fields": [
+        "milkingStartingDateTime",
+        "milkingMilkWeight",
+        "milkingComplete"
+      ]
+    },
+    {
+      "local": "event:robot_visit",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarMilkingVisitEventResource",
+      "locator": "resources/icarMilkingVisitEventResource.json",
+      "limit": "Refused/failed visits need verified visit semantics; no invented zero milk or time.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarMilkingVisitEventResource.json",
+      "schema_path": "resources/icarMilkingVisitEventResource.json",
+      "schema_fields": [
+        "milkingComplete",
+        "milkingMilkWeight"
+      ]
+    },
+    {
+      "local": "event:test_day",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarTestDayResultEventResource",
+      "locator": "resources/icarTestDayResultEventResource.json",
+      "limit": "Occurrence differs from measured or calculated test-day results.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarTestDayResultEventResource.json",
+      "schema_path": "resources/icarTestDayResultEventResource.json",
+      "schema_fields": [
+        "milkWeight24Hours",
+        "milkCharacteristics"
+      ]
+    },
+    {
+      "local": "event:weighing",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarWeightEventResource",
+      "locator": "resources/icarWeightEventResource.json",
+      "limit": "Occurrence only; numeric weight and unit require evidence.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarWeightEventResource.json",
+      "schema_path": "resources/icarWeightEventResource.json",
+      "schema_fields": [
+        "weight"
+      ]
+    },
+    {
+      "local": "event:diagnosis",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "A diagnosis occurrence; a standardized diagnosis code is additional.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:treatment",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icarTreatmentEventResource",
+      "locator": "resources/icarTreatmentEventResource.json",
+      "limit": "A treatment occurrence; medicine, dose and procedure must come from evidence.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarTreatmentEventResource.json",
+      "schema_path": "resources/icarTreatmentEventResource.json",
+      "schema_fields": [
+        "medicine",
+        "dose",
+        "procedure"
+      ]
+    },
+    {
+      "local": "event:vaccination",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarTreatmentEventResource",
+      "locator": "resources/icarTreatmentEventResource.json",
+      "limit": "Treatment/procedure is a broader category; exact coded procedure or medicine must be established.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarTreatmentEventResource.json",
+      "schema_path": "resources/icarTreatmentEventResource.json",
+      "schema_fields": [
+        "procedure",
+        "medicine"
+      ]
+    },
+    {
+      "local": "event:hoof_trim",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarTreatmentEventResource",
+      "locator": "resources/icarTreatmentEventResource.json",
+      "limit": "Treatment/procedure is a broader category; exact coded procedure or medicine must be established.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarTreatmentEventResource.json",
+      "schema_path": "resources/icarTreatmentEventResource.json",
+      "schema_fields": [
+        "procedure",
+        "medicine"
+      ]
+    },
+    {
+      "local": "event:hoof_bath",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarTreatmentEventResource",
+      "locator": "resources/icarTreatmentEventResource.json",
+      "limit": "Treatment/procedure is a broader category; exact coded procedure or medicine must be established.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarTreatmentEventResource.json",
+      "schema_path": "resources/icarTreatmentEventResource.json",
+      "schema_fields": [
+        "procedure",
+        "medicine"
+      ]
+    },
+    {
+      "local": "event:mastitis_case",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:metritis_case",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:displaced_abomasum",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:retained_placenta",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:milk_fever",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:ketosis_case",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarDiagnosisEventResource",
+      "locator": "resources/icarDiagnosisEventResource.json",
+      "limit": "Broader diagnosis resource; verified diagnosis code and code-list version needed. No Central Health Key code assigned here.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarDiagnosisEventResource.json",
+      "schema_path": "resources/icarDiagnosisEventResource.json",
+      "schema_fields": [
+        "diagnoses"
+      ]
+    },
+    {
+      "local": "event:hoof_inspection",
+      "source": "icar_ade",
+      "relationship": "unknown",
+      "target": "No specific resource established",
+      "locator": "resourceTypeCatalog.md",
+      "limit": "An examination/test is not automatically a diagnosis; need an appropriate event/result model.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/resourceTypeCatalog.md"
+    },
+    {
+      "local": "event:diagnostic_test",
+      "source": "icar_ade",
+      "relationship": "unknown",
+      "target": "No specific resource established",
+      "locator": "resourceTypeCatalog.md",
+      "limit": "An examination/test is not automatically a diagnosis; need an appropriate event/result model.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/resourceTypeCatalog.md"
+    },
+    {
+      "local": "identity:ain840",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "usa.ain",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "840-prefixed AIN is one US AIN form; do not turn historic USA or other IDs into 840 digits.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "identity:iso11785_rfid",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "std.iso.11785",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "Electronic identifier format only; cannot infer authority or equivalence to an AIN.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "identity:interbull_id",
+      "source": "icar_ade",
+      "relationship": "exact",
+      "target": "icar.Interbull",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "Use recognized scheme and genuine identifier; not the animal name.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "identity:herdbook_number",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "us.bovine",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "This is a US lifetime herdbook example, not every breed registry globally.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "identity:eu_bovine_passport",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "eu.bovine",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "Maps a verified bovine animal code, not the passport document or issuer itself.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "identity:barn_number",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarIdentifierType",
+      "locator": "well-known/icarAnimalIdentifierType.md; types/icarIdentifierType.json",
+      "limit": "Requires an explicit source/herd-scoped identity; reused number alone is not unique.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/well-known/icarAnimalIdentifierType.md"
+    },
+    {
+      "local": "field:event_date",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarEventCoreResource.eventDateTime",
+      "locator": "resources/icarEventCoreResource.json",
+      "limit": "Date-only source lacks actual timestamp and timezone; do not fabricate midnight UTC.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/resources/icarEventCoreResource.json",
+      "schema_path": "resources/icarEventCoreResource.json",
+      "schema_fields": [
+        "eventDateTime"
+      ]
+    },
+    {
+      "local": "field:pregnancy_result",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarReproPregnancyResultType",
+      "locator": "enums/icarReproPregnancyResultType.json",
+      "limit": "Explicit local pregnant matches Pregnant; not pregnant matches Empty conceptually. Multiple and Unknown are distinct upstream values; do not guess. Preserve original.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/enums/icarReproPregnancyResultType.json",
+      "schema_path": "enums/icarReproPregnancyResultType.json"
+    },
+    {
+      "local": "field:animal_identifier",
+      "source": "icar_ade",
+      "relationship": "partial",
+      "target": "icarIdentifierType.id + scheme",
+      "locator": "types/icarIdentifierType.json",
+      "limit": "Both fields required; local barn number and birth date are not an official global animal identifier.",
+      "url": "https://github.com/adewg/ICAR/blob/2448ee272378fe907cad04a0056225c63b2e0a4c/types/icarIdentifierType.json",
+      "schema_path": "types/icarIdentifierType.json",
+      "schema_fields": [
+        "id",
+        "scheme"
+      ]
+    },
+    {
+      "local": "event:calving",
+      "source": "icar_milk",
+      "relationship": "partial",
+      "target": "Lactation commencement from qualifying parturition",
+      "locator": "Section 2, 8.1.1; p.22",
+      "limit": "Specific recording criteria exclude some parturitions; local calving alias cannot prove an official ICAR lactation boundary."
+    },
+    {
+      "local": "event:milking",
+      "source": "icar_milk",
+      "relationship": "partial",
+      "target": "Individual milk recording",
+      "locator": "Section 2, 5.1; pp.9\u201310",
+      "limit": "Milk measurement, approved method, timing and components absent from basic event."
+    },
+    {
+      "local": "event:test_day",
+      "source": "icar_milk",
+      "relationship": "partial",
+      "target": "Test-day milk recording",
+      "locator": "Section 2, 5 and 8",
+      "limit": "Need weight, units, method and component results; do not label event count as milk yield."
+    },
+    {
+      "local": "event:dry_off",
+      "source": "icar_milk",
+      "relationship": "partial",
+      "target": "Lactation end date",
+      "locator": "Section 2, 8.1.2; pp.22–23",
+      "limit": "An actually recorded date differs from a date estimated under the guideline."
+    },
+    {
+      "local": "identity:ain840",
+      "source": "us_adt",
+      "relationship": "exact",
+      "target": "US AIN (840 prefix)",
+      "locator": "\u00a786.1",
+      "limit": "Same identifier scheme when genuine. No evidence that any local number is official."
+    },
+    {
+      "local": "identity:barn_number",
+      "source": "us_adt",
+      "relationship": "not_applicable",
+      "target": "AIN",
+      "locator": "\u00a786.1",
+      "limit": "Farm number is not an official AIN. Other numbering systems need authority-issued evidence."
+    },
+    {
+      "local": "identity:iso11785_rfid",
+      "source": "us_adt",
+      "relationship": "partial",
+      "target": "Official electronic identification device",
+      "locator": "\u00a786.1 and \u00a786.4",
+      "limit": "A readable RFID value alone does not prove APHIS device approval, assignment, or legality."
+    },
+    {
+      "local": "event:entry",
+      "source": "us_adt",
+      "relationship": "partial",
+      "target": "Interstate movement into a location",
+      "locator": "\u00a786.1 and \u00a786.5",
+      "limit": "Herd entry is not necessarily interstate movement; verify actual origin/destination, scope and document."
+    },
+    {
+      "local": "event:exit",
+      "source": "us_adt",
+      "relationship": "partial",
+      "target": "Interstate movement out of a location",
+      "locator": "\u00a786.1 and \u00a786.5",
+      "limit": "Same constraint; sale/culling alone does not prove transit."
+    },
+    {
+      "local": "event:pen_move",
+      "source": "us_adt",
+      "relationship": "not_applicable",
+      "target": "Interstate movement",
+      "locator": "\u00a786.1",
+      "limit": "Moving to another pen is not interstate travel."
+    },
+    {
+      "local": "identity:eu_bovine_passport",
+      "source": "eu_adt",
+      "relationship": "partial",
+      "target": "Bovine identification code and identity document",
+      "locator": "Arts. 38, 42(a), 44",
+      "limit": "Separate code from passport authority and issuance date; local scheme alone cannot certify either."
+    },
+    {
+      "local": "field:birth_date",
+      "source": "eu_adt",
+      "relationship": "exact",
+      "target": "Animal birth date",
+      "locator": "Art. 44(b)",
+      "limit": "Same calendar fact if sourced from the correct animal; no identity/document guarantee."
+    },
+    {
+      "local": "event:entry",
+      "source": "eu_adt",
+      "relationship": "partial",
+      "target": "Establishment arrival",
+      "locator": "Art. 42(d)",
+      "limit": "Need both registered establishments and movement context; internal roster entry alone is insufficient."
+    },
+    {
+      "local": "event:exit",
+      "source": "eu_adt",
+      "relationship": "partial",
+      "target": "Establishment departure",
+      "locator": "Art. 42(d)",
+      "limit": "Need both establishments, arrival and departure; departure is not proof of death."
+    },
+    {
+      "local": "event:death",
+      "source": "eu_adt",
+      "relationship": "partial",
+      "target": "Date of natural death, loss or slaughter on establishment",
+      "locator": "Art. 42(e)",
+      "limit": "The legal categories differ; do not collapse a loss or sale into death."
+    },
+    {
+      "local": "event:pen_move",
+      "source": "eu_adt",
+      "relationship": "not_applicable",
+      "target": "Establishment movement",
+      "locator": "Art. 42(d)",
+      "limit": "Internal pen switch does not establish movement between registered holdings."
+    },
+    {
+      "local": "metric:milk_production",
+      "source": "us_nass",
+      "relationship": "partial",
+      "target": "Monthly total milk production",
+      "locator": "Survey guide: publications and survey questions",
+      "limit": "Requires actual milk quantities, specified population, period, unit and scope; a single herd is not a state."
+    },
+    {
+      "local": "metric:milk_cows",
+      "source": "us_nass",
+      "relationship": "partial",
+      "target": "Average monthly milk cows",
+      "locator": "Survey guide: publications and survey questions",
+      "limit": "Daily inventory or active roster is not monthly average milk cows."
+    },
+    {
+      "local": "metric:milk_per_cow",
+      "source": "us_nass",
+      "relationship": "partial",
+      "target": "Monthly milk yield per cow",
+      "locator": "Survey guide: publications and survey questions",
+      "limit": "Match denominator, average number of milk cows and time basis; not per-lactation or single test-day milk."
+    },
+    {
+      "local": "field:animal_identifier",
+      "source": "us_nass",
+      "relationship": "not_applicable",
+      "target": "Published Milk Production statistics",
+      "locator": "Survey guide and confidentiality notice",
+      "limit": "Published statistics are aggregate, not animal-level records; cannot link a cow."
+    }
+  ]
+}

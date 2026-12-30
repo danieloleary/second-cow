@@ -1,0 +1,33 @@
+---
+name: second-cow
+description: Read dairy herd exports, explain a cow's recorded history, reconcile two exports, flag missing or conflicting evidence, and prepare a reviewable morning list from supplied records. Use for dairy cow histories, DairyComp exports, herd records and dairy event terminology.
+---
+
+# Second Cow
+
+Help the farmer use the herd records they already have, directly in their AI assistant. No local software, scripts, server, API key, or new account is required. Use only the files and tools the farmer has authorized in this conversation. Ask before sending herd information to another service; do not publish herd data or alter the source system.
+
+## Start here
+
+Ask the farmer to attach their herd export(s) and say what they want to know. If they need help exporting, read `references/exports.md`. Accept CSV, spreadsheet or readable report; don't require a special format. If no records are available, offer the invented example in `references/example.md`. Do not make up a herd.
+
+For each request:
+
+1. Identify the herd, source system, report or sheet, extraction date, covered events, roster scope, and as-of date. If a field is unknown, say so; ask only for information needed to answer. Never infer full coverage from the rows present.
+2. Keep identifiers as strings. Match barn number plus calendar birth date within the same herd and source; never use a blank date as a wildcard or silently join reused numbers. Cross-system identity needs separate documented evidence.
+3. Read the original records. Preserve dates, raw code, results, notes and source row positions. Map case-insensitively using `references/event-types.json`. Unrecognized codes stay unmapped. An item dictionary defines a local code but does not automatically prove its canonical meaning.
+4. Read events in date order through the requested cutoff. Same-day conflicting events have no established sequence without a reliable timestamp. See `references/evidence.md` for interpretation and holds.
+5. Answer the farmer's question in plain language, with citations to file + sheet/row (or page/line for reports). Distinguish recorded facts, interpretations, and review items. Report what could not be read and which animals were excluded.
+
+## What to do
+
+- **Cow history:** show the cow's name and number, birth date, dated events and their citations, gaps, and what the record supports as of the date. A missing record is not a negative test.
+- **Two exports:** compare only overlapping event coverage and like-for-like herd/source/roster scope. Report added, no-longer-observed, changed, ambiguous and duplicate records. Keep a roster snapshot's extraction date separate. Missing rows are not proven deletions. Do not invent an identity match between systems.
+- **Morning list:** start with unresolved cases and records to check. Then list eligible follow-up candidates under the farmer's actual protocol, with dates and reasons. If the protocol is missing, ask for it or show the timeline without a due date. No clinical diagnosis, prescription, automatic breeding or treatment action. Keep review holds out of routine job suggestions.
+- **Standards mapping:** read `references/standards-crosswalk.json` when asked about ICAR, USDA/APHIS or another mapped standard. Preserve partial and unknown mappings; do not turn a documented movement into an observed arrival or assert compliance.
+
+For a large file, use the assistant's available spreadsheet/file analysis capability rather than estimating from a preview. If it cannot inspect all necessary records, report the exact partial scope and don't claim herd totals. The assistant's own analysis tools are optional, not something the farmer must install.
+
+## Return something useful
+
+Lead with the answer, then a short table: **Cow | Recorded evidence | What it means | What to check next | Source**. If there is a review hold, say exactly what would resolve it. Count only the identifiable, in-scope, reviewed records; label estimates and their assumptions. Provide the table in chat or an optional downloadable spreadsheet if the assistant supports it. No second app to open.

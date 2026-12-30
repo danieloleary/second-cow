@@ -1,0 +1,294 @@
+{
+  "name": "second-cow-event-vocabulary",
+  "version": "0.3",
+  "date": "2026-12-29",
+  "note": "Canonical event types for dairy herd records, with every accepted source spelling. Matching is case-insensitive and ignores surrounding whitespace. A spelling that is not in this file is not forced into a type: it stays visibly unmapped, and a reader must say so rather than report a false absence.",
+  "canonical_count": 30,
+  "spelling_count": 74,
+  "event_types": [
+    {
+      "canonical": "service",
+      "meaning": "A breeding. She was inseminated, by AI or a bull service, and the service was recorded.",
+      "standards_family": "inseminations",
+      "accepted_spellings": [
+        "ai_service",
+        "bred",
+        "breeding",
+        "insemination",
+        "service"
+      ]
+    },
+    {
+      "canonical": "hoof_inspection",
+      "meaning": "Her hooves were examined. A lesion finding may ride on this event.",
+      "standards_family": "scow:hoof_inspection",
+      "accepted_spellings": [
+        "hoof_exam",
+        "hoof_inspection"
+      ]
+    },
+    {
+      "canonical": "calving",
+      "meaning": "She gave birth and a new lactation opened.",
+      "standards_family": "parturition",
+      "accepted_spellings": [
+        "calving",
+        "fresh"
+      ]
+    },
+    {
+      "canonical": "pregnancy_check",
+      "meaning": "A pregnancy examination was recorded. Its outcome is separate evidence: an explicit result can support pregnant or checked open; a blank, unfamiliar or contradictory result supports neither.",
+      "standards_family": "pregnancy checks",
+      "accepted_spellings": [
+        "ok not pregnant",
+        "open",
+        "pd (+)",
+        "preg",
+        "preg_check",
+        "pregnancy_check",
+        "pregnancy_diagnosis"
+      ]
+    },
+    {
+      "canonical": "exit",
+      "meaning": "An animal left the herd: sold, culled, or removed. The departure itself, whatever the reason.",
+      "standards_family": "departures",
+      "accepted_spellings": [
+        "cull",
+        "exit",
+        "removal",
+        "sold"
+      ]
+    },
+    {
+      "canonical": "diagnosis",
+      "meaning": "A diagnosis was recorded, without a more specific home in this list.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "diagnosis"
+      ]
+    },
+    {
+      "canonical": "heat",
+      "meaning": "She showed heat (estrus) and it was recorded, served or not.",
+      "standards_family": "heats",
+      "accepted_spellings": [
+        "estrus",
+        "heat",
+        "oestrus"
+      ]
+    },
+    {
+      "canonical": "dry_off",
+      "meaning": "Milking stopped for this lactation. She entered the dry period.",
+      "standards_family": "dry-offs",
+      "accepted_spellings": [
+        "dry",
+        "dry off",
+        "dry_off"
+      ]
+    },
+    {
+      "canonical": "birth",
+      "meaning": "An animal was born. The calf's own record opens here.",
+      "standards_family": "births",
+      "accepted_spellings": [
+        "birth"
+      ]
+    },
+    {
+      "canonical": "entry",
+      "meaning": "An animal entered the herd: bought in, or a homebred heifer joining the herd.",
+      "standards_family": "movements",
+      "accepted_spellings": [
+        "entry"
+      ]
+    },
+    {
+      "canonical": "pen_move",
+      "meaning": "She changed pens or management groups.",
+      "standards_family": "movements",
+      "accepted_spellings": [
+        "change group",
+        "move",
+        "pen_move",
+        "toclose"
+      ]
+    },
+    {
+      "canonical": "death",
+      "meaning": "An animal died on the farm.",
+      "standards_family": "deaths",
+      "accepted_spellings": [
+        "death",
+        "died"
+      ]
+    },
+    {
+      "canonical": "abortion",
+      "meaning": "A pregnancy ended early and was recorded as an abortion.",
+      "standards_family": "abortion",
+      "accepted_spellings": [
+        "abort",
+        "abortion"
+      ]
+    },
+    {
+      "canonical": "pregnancy_loss",
+      "meaning": "A pregnancy that had been confirmed was later found lost.",
+      "standards_family": "scow:pregnancy_loss",
+      "accepted_spellings": [
+        "pregnancy_loss"
+      ]
+    },
+    {
+      "canonical": "do_not_breed",
+      "meaning": "A decision not to breed this animal was recorded. This is a management restriction, not evidence of an open cow or the end of a pregnancy.",
+      "standards_family": "scow:do_not_breed",
+      "accepted_spellings": [
+        "dnb",
+        "do_not_breed",
+        "not for insemination",
+        "not for lnsemination"
+      ]
+    },
+    {
+      "canonical": "treatment",
+      "meaning": "A treatment was given.",
+      "standards_family": "treatments",
+      "accepted_spellings": [
+        "treated",
+        "treatment"
+      ]
+    },
+    {
+      "canonical": "hoof_trim",
+      "meaning": "Her hooves were trimmed. A procedure. A trim by itself does not imply a lesion was found.",
+      "standards_family": "scow:hoof_trim",
+      "accepted_spellings": [
+        "hoof_trim",
+        "hooftrm",
+        "trim"
+      ]
+    },
+    {
+      "canonical": "milking",
+      "meaning": "A milking, recorded as an event.",
+      "standards_family": "milkings",
+      "accepted_spellings": [
+        "milking"
+      ]
+    },
+    {
+      "canonical": "robot_visit",
+      "meaning": "A milking robot visit, including visits that ended refused, incomplete, or failed.",
+      "standards_family": "scow:robot_visit",
+      "accepted_spellings": [
+        "failed",
+        "incomplete",
+        "milked",
+        "refused",
+        "robot_visit"
+      ]
+    },
+    {
+      "canonical": "test_day",
+      "meaning": "A test day: milk weighed and sampled for components, DHIA style.",
+      "standards_family": "test days",
+      "accepted_spellings": [
+        "test_day"
+      ]
+    },
+    {
+      "canonical": "weighing",
+      "meaning": "She was weighed.",
+      "standards_family": "weights",
+      "accepted_spellings": [
+        "weigh_day",
+        "weighing"
+      ]
+    },
+    {
+      "canonical": "vaccination",
+      "meaning": "A vaccination was given.",
+      "standards_family": "treatments",
+      "accepted_spellings": [
+        "vacc",
+        "vaccination"
+      ]
+    },
+    {
+      "canonical": "hoof_bath",
+      "meaning": "She went through the hoof bath.",
+      "standards_family": "scow:hoof_bath",
+      "accepted_spellings": [
+        "bath",
+        "hoof_bath"
+      ]
+    },
+    {
+      "canonical": "diagnostic_test",
+      "meaning": "A diagnostic test was run, for example a culture. The test, not its result.",
+      "standards_family": "scow:diagnostic_test",
+      "accepted_spellings": [
+        "culture",
+        "diagnostic_test"
+      ]
+    },
+    {
+      "canonical": "mastitis_case",
+      "meaning": "A case of mastitis was diagnosed.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "mastit",
+        "mastitis_case"
+      ]
+    },
+    {
+      "canonical": "metritis_case",
+      "meaning": "A case of metritis was diagnosed.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "metritis_case"
+      ]
+    },
+    {
+      "canonical": "displaced_abomasum",
+      "meaning": "A displaced abomasum was diagnosed.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "displaced_abomasum",
+        "lda"
+      ]
+    },
+    {
+      "canonical": "retained_placenta",
+      "meaning": "A retained placenta was diagnosed.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "retained_placenta",
+        "rp"
+      ]
+    },
+    {
+      "canonical": "milk_fever",
+      "meaning": "Milk fever (hypocalcemia) was diagnosed.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "milk_fever",
+        "milkfv"
+      ]
+    },
+    {
+      "canonical": "ketosis_case",
+      "meaning": "A case of ketosis was diagnosed or recorded as an episode.",
+      "standards_family": "diagnoses",
+      "accepted_spellings": [
+        "clinical_ketosis",
+        "ketosis_case",
+        "ketosis_episode"
+      ]
+    }
+  ]
+}
