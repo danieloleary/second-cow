@@ -3,6 +3,8 @@
 Open an issue or claim a piece by pull request. Include evidence
 with corrections.
 
+This public roadmap improves useful, independently usable tools for farmers and their existing AI assistants. Keep basic record reading, interoperability, explicit calculations and review aids free. Maintained herd intelligence, private research and service operation are separate from this repository.
+
 ## From DairyComp 305 to the morning list
 
 In [tools/](tools/), the importer reads three DairyComp 305 reports.

@@ -6,6 +6,7 @@
   data goes here, even in totals or with names removed.
 - **Partner material.** We keep private conversations with farmers
   and researchers out of the repository.
+- **The maintained intelligence service.** The public tools read the files you supply. A continuously maintained herd memory, calibrated decision models, private evaluation records and measured outcomes are separate from these free tools.
 - **Our internal ledger.** For each claim, we track what we've
   verified, what we're still checking and what we got wrong.
   While the company is young, we keep the ledger private because

@@ -26,6 +26,8 @@ A farmer's record is the farmer's. It never appears here, in any form.
 
 ## What lives here
 
+Our free tools are for workflows a farmer can do with their own records and AI. Use them without a Second Cow subscription. Separately, Second Cow is developing a maintained intelligence service for ongoing integrations, calibration and outcome tracking. The free tools do not require that service.
+
 The dictionary is public. The software that models the herd stays private.
 
 - [ontology/](ontology/) defines cow events and the ways to name a cow.
