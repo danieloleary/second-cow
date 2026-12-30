@@ -62,6 +62,10 @@ single cell by pull request.
 
 ## Bring your own agent
 
+Your agent can [read one cow's record](examples/agent-adapter-example.md),
+check the three files or get the morning worklist. The
+[adapter](tools/agent_adapter.py) gives each answer as JSON.
+
 The candidate includes [portable herd history](docs/portable-history.md):
 read-only, local comparison of documented exports and exact cow history.
 Next: verify scope authorization and stable event identifiers for each
