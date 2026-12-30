@@ -20,6 +20,10 @@ tests demonstrate software behavior, not real-farm outcomes.
 - Add a local JSON export-comparison and cow-history command with declared
   source scope, date overlap, row references and conservative identity rules.
   Document a bring-your-own-agent workflow and future read-only MCP adapter.
+- Add a 59-row standards crosswalk covering all 30 canonical events
+  against pinned ICAR ADE v1.5.1, ICAR milk recording, US APHIS, EU
+  traceability and USDA NASS aggregate references. Assess exact, partial,
+  unknown and not-applicable relations; this is not a compliance assertion.
 - Refine the ontology's evidence contract without adding unverified
   vendor event mappings.
 

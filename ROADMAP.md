@@ -68,3 +68,13 @@ Next: verify scope authorization and stable event identifiers for each
 source; implement an MCP adapter that exposes the same versioned JSON
 under explicit read-only local batch permissions. No hosted MCP service
 or writeback is claimed.
+
+## Institutional standards
+
+Use the [standards crosswalk](ontology/standards-crosswalk.md) before
+building adapters. Next: preserve official identifier schemes and
+assignment evidence, establishment/movement facts, event timestamp
+precision, recording methods, units and versioned code lists. Test
+synthetic ADE serialization against the pinned schemas. The current
+reference checks do not establish regulatory compliance or clinical
+validation; USDA NASS remains an aggregate comparator.
