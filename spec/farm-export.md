@@ -1,27 +1,30 @@
-# The farm export spec
+# The farm export: three local CSVs
 
-## The three files to export
+**Try it first:** [Run the invented example, inspect one cow, and export a
+crew sheet](../docs/import-export-runbook.md). No account, vendor login,
+live connection or upload is needed.
 
-Export these files from your herd software.
+| File | One row for | Standard columns |
+| --- | --- | --- |
+| `cows.csv` | An animal in this herd and source | `barn_number,birth_date,name,status,exit_date` |
+| `events.csv` | One recorded occurrence, not one animal | `barn_number,birth_date,date,event_type,detail` |
+| `items.csv` | A local code and its definition | `code,name` |
 
-1. **Cow file.** Use one row per animal. Include her identity, birth
-   date, breed, status and current lactation details.
-2. **Event file.** Use one row per event. Give the date and cow for
-   each calving, service, pregnancy check, dry-off, treatment, hoof
-   event and exit.
-3. **Item list.** Give a plain name for every code in the first two
-   files.
+Use a CSV header row and UTF-8 text. Quote fields containing commas. Extra
+columns may carry source details. Preserve leading zeros in IDs. Prefer
+YYYY-MM-DD and four-digit years. The tools read US month-first slash dates;
+don't feed them an export of unknown date order. Don't invent a birth date
+to make a match. A blank exit date says only that no exit date was supplied.
 
-## What to leave out
+The DairyComp bridge expects **raw source headings**, not these standard
+headings. Its output is a projection, not a backup: a cow report may
+include milk and lactation columns that the normalized cow table does not
+copy. Keep all three originals together with the report name, extraction
+date, filters, covered dates, date convention and whether exited animals
+are included. Check actual event definitions separately if the item
+dictionary does not explain a local event.
 
-We never ask for logins, passwords, other credentials or live access
-to your system. We never ask for pay records, bank or tax papers,
-barn video, family business details or a neighbor's records. If you
-send extra material, we use only the three exports.
-
-## Your record belongs to you
-
-We use your export to prepare your snapshot and morning brief.
-We never publish, pool or show your data to another farm unless
-you opt into pooling in writing. Even then, we share only combined
-figures. Pooling never changes your farm's own record.
+Run on an authorized local copy only. Never post actual rows, unique
+identifiers, sidecars, or screenshots to this public repository, even
+after removing names. No pooling, publication, permission to access a
+herd system or vendor write-back is implied by this format.

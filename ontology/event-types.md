@@ -41,7 +41,7 @@ The file contains one object.
 | `service` | The record shows she was bred by artificial insemination or natural service. | `ai_service`, `bred`, `breeding`, `insemination`, `service` |
 | `hoof_inspection` | Someone examined her hooves and may have recorded a lesion. | `hoof_exam`, `hoof_inspection` |
 | `calving` | She calved and started a new lactation. | `calving`, `fresh` |
-| `pregnancy_check` | A pregnancy exam and its result. After breeding, the result can confirm she's pregnant or show she's open. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
+| `pregnancy_check` | A pregnancy exam was recorded. Only a clear result can support pregnant or checked open. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
 | `exit` | She left the herd through sale, culling or other removal. | `cull`, `exit`, `removal`, `sold` |
 | `diagnosis` | The recorded diagnosis has no more specific type in this table. | `diagnosis` |
 | `heat` | The record shows she was in heat (estrus), whether or not she was bred. | `estrus`, `heat`, `oestrus` |
@@ -52,7 +52,7 @@ The file contains one object.
 | `death` | She died on the farm. | `death`, `died` |
 | `abortion` | Her pregnancy ended early and the farm recorded an abortion. | `abort`, `abortion` |
 | `pregnancy_loss` | The farm learned she had lost a confirmed pregnancy. | `pregnancy_loss` |
-| `do_not_breed` | The farm recorded a decision to stop breeding her. | `dnb`, `do_not_breed`, `not for insemination`, `not for lnsemination` |
+| `do_not_breed` | The farm recorded a decision not to breed her. This is not a pregnancy result. | `dnb`, `do_not_breed`, `not for insemination`, `not for lnsemination` |
 | `treatment` | She received treatment. | `treated`, `treatment` |
 | `hoof_trim` | Someone trimmed her hooves. A trim alone tells you nothing about lesions. | `hoof_trim`, `hooftrm`, `trim` |
 | `milking` | The record shows a milking. | `milking` |
@@ -68,6 +68,12 @@ The file contains one object.
 | `retained_placenta` | A retained placenta was diagnosed. | `retained_placenta`, `rp` |
 | `milk_fever` | Milk fever (hypocalcemia) was diagnosed. | `milk_fever`, `milkfv` |
 | `ketosis_case` | A case of ketosis was diagnosed or recorded as an episode. | `clinical_ketosis`, `ketosis_case`, `ketosis_episode` |
+
+## From an event to a report
+
+An event type identifies what was recorded, not what a cow needs today.
+See [how to read the evidence](record-to-status.md) for unknown results,
+identity conflicts and episode boundaries.
 
 ## Counting lesions and vaccinations
 

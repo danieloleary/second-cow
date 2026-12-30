@@ -17,6 +17,11 @@ same terms again.
 - [The animal key](animal-key.md) explains why you need both barn
   number and birth date to match records within a herd.
 
+- [From a record to a status](record-to-status.md) separates events, results,
+  status and proposed work.
+- [Try a full import and export](../docs/import-export-runbook.md) on a small
+  invented herd before opening your own files.
+
 ## What each entry should tell you
 
 - What the term means on a farm.
