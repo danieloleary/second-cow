@@ -70,3 +70,35 @@ to official CDFA documents; no official forms or identifiers are copied.
 A future challenge can add blinded perturbations, free-form evidence
 grading and longitudinal holds. Keep evaluation data separate from
 agent inputs, and never publish actual farm records.
+
+## Stress the actual open-core pipeline
+
+```sh
+python3 challenge/stress.py
+python3 challenge/stress.py --batches 50
+```
+
+The deterministic generator (seed 20261229; cutoff December 28, 2026)
+creates fresh invented DairyComp-shaped report batches. It invokes the
+actual importer, checker, status report and worklist, verifies each
+cow's state and job against a predefined case expectation, and checks
+that reversing normalized source rows leaves the worklist unchanged.
+The last batch has a deliberately removed normalized event with a
+surviving audit row. It demonstrates detectable truncation; missing
+records with no surviving evidence cannot be reliably detected.
+
+| Run | Decisions | Matched state + job | Required holds | Actual holds | Incorrect jobs on held cows |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial 11 batches | 198 | 188 | 148 | 138 | 10 |
+| After same-day service/check fix, 11 batches | 198 | 198 | 148 | 148 | 0 |
+| Expanded 51 batches | 918 | 918 | 668 | 668 | 0 |
+
+The initial run exposed a date-only negative check and service on the
+same day being promoted to an overdue pregnancy check. The order is
+not established. Both positive and negative same-day results now hold.
+The expanded run included 150 expected, matched jobs on reviewable
+positive controls, so blanket suppression would not pass. Cases also
+cover unknown and future events, mismatched and duplicate identities,
+missing dates, loss, conflicting results, and a resolving later check.
+These are repeated controlled case variants, not 918 independent
+clinical observations or real-farm reliability estimates.

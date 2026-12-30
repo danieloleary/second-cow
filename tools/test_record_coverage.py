@@ -114,6 +114,10 @@ class TestCoverage(unittest.TestCase):
                             self.event("2026-02-15", "PREG", "not pregnant")])
         self.assert_held()
 
+    def test_same_day_service_and_negative_check_holds(self):
+        self.events.append(self.event("2026-01-01", "PREG", "not pregnant"))
+        self.assert_held()
+
     def test_dry_off_negative_check_hold(self):
         self.events.extend([self.event("2026-02-15", "PREG", "not pregnant"),
                             self.event("2026-09-01", "DRY")])

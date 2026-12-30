@@ -88,11 +88,11 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
             values = {detail for kind, detail in entries if kind == "pregnancy_check"}
             last_check = when
             result = next(iter(values)) if len(values) == 1 else ""
+            if last_service == when:
+                lifecycle.add("Pregnancy check and service on the same day; their order is unknown.")
             if len(values) != 1:
                 lifecycle.add("Conflicting pregnancy check results on the same day.")
             elif result == "pregnant":
-                if last_service == when:
-                    lifecycle.add("Positive check and service on the same day; their order is unknown.")
                 positive_check = when
                 if last_service and when > last_service:
                     subsequent_service = False

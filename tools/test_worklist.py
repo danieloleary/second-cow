@@ -33,7 +33,7 @@ class TestWorklist(unittest.TestCase):
 
     def test_check_due_on_day_45(self):
         self.add(90, "BRED")
-        self.add(45, "PREG", "not pregnant")
+        self.add(46, "PREG", "not pregnant")
         self.add(45, "Insemination")
         self.add(-1, "PREG", "pregnant")
         self.assertNotIn("Clover", self.sheet(TODAY - timedelta(days=1)))
