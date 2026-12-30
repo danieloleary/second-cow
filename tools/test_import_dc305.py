@@ -69,7 +69,7 @@ class TestImport(unittest.TestCase):
 
     def test_rows_set_aside_keep_all_fields(self):
         report = self.run_reports("dc305_unmapped")
-        for line in ("Rows needing review: 5", "Cow rows retained with blank ID: 1",
+        for line in ("Rows needing review: 5", "Cow rows retained needing identity or date review: 1",
                      "Event rows with blank ID: 1", "Unknown event word CHECK: 1",
                      "Unknown event word KETONE: 2"):
             self.assertIn(line, report.splitlines())

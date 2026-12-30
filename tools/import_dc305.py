@@ -50,14 +50,14 @@ def import_reports(cow_file, event_file, item_file, folder):
             raise ValueError("Choose another folder to keep the original reports.")
     vocab = load_vocabulary()
     cows, events, aside = [], [], []
-    skipped = missing = 0
+    cow_holds = missing = 0
     unknown = Counter()
-    for index, row in enumerate(read_csv(cow_file), start=2):
+    for index, row in enumerate(read_csv(cow_file, ("id", "bdat", "ardat")), start=2):
         number = row["id"]
         if number.startswith("Total:"):
             continue
-        if not number:
-            skipped += 1
+        if not number or not parse_date(row["bdat"]) or (row["ardat"] and not parse_date(row["ardat"])):
+            cow_holds += 1
         left = iso(row["ardat"])
         cows.append((number, iso(row["bdat"]), row.get("bname", ""),
                      "exited" if left else "in_herd", left, index))
@@ -101,8 +101,10 @@ def import_reports(cow_file, event_file, item_file, folder):
             events.append((row["id"], iso(row["bdat"]), iso(row["date"]),
                            word, detail, row["remark"], row["r"], reader.line_num))
 
-    items = [(row["name"], row["description"]) for row in read_csv(item_file)]
+    items = [(row["name"], row["description"]) for row in read_csv(item_file, ("name", "description"))]
     folder.mkdir(parents=True, exist_ok=True)
+    if any((folder / name).exists() for name in ("cows.csv", "events.csv", "items.csv", "unmapped.csv")):
+        raise ValueError("Choose a new output folder; an export already exists here.")
     write_csv(folder / "cows.csv",
               ["barn_number", "birth_date", "name", "status", "exit_date", "source_row"], cows)
     write_csv(folder / "events.csv",
@@ -113,9 +115,9 @@ def import_reports(cow_file, event_file, item_file, folder):
     print(f"Cows written: {len(cows)}")
     print(f"Events written: {len(events)}")
     print(f"Items written: {len(items)}")
-    print(f"Rows needing review: {skipped + len(aside)}")
-    if skipped:
-        print(f"Cow rows retained with blank ID: {skipped}")
+    print(f"Rows needing review: {cow_holds + len(aside)}")
+    if cow_holds:
+        print(f"Cow rows retained needing identity or date review: {cow_holds}")
     if missing:
         print(f"Event rows with blank ID: {missing}")
     for word, count in sorted(unknown.items()):

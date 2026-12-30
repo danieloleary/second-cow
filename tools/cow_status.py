@@ -111,7 +111,7 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
     if dry_off is not None and last_service is not None and dry_off >= last_service:
         if last_check is None or last_check > dry_off or result != "pregnant":
             lifecycle.add("Dry-off and pregnancy evidence do not reconcile.")
-    if last_check and last_service and last_check > last_service and result not in ("not pregnant", "pregnant"):
+    if last_check and (last_service is None or last_check >= last_service) and result not in ("not pregnant", "pregnant"):
         lifecycle.add("Pregnancy check has no recognized result.")
     reasons = sorted(set(review_reasons) | lifecycle)
     if cow is None:

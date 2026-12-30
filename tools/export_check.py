@@ -282,7 +282,7 @@ def check(cows: list[dict[str, str]], events: list[dict[str, str]],
             findings.append(
                 f"Checked on the same day she was served: {cow_label(key, names)} "
                 f"was served on {last_service}, and a pregnancy check is recorded "
-                f"on {last_service} as well. That check covers the earlier breeding. "
+                f"on {last_service} as well. The order of same-day events is not established. "
                 f"She still needs a check after this latest service."
             )
         elif not possible_check_without_date and not any(
