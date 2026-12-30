@@ -1,0 +1,7 @@
+record_id,animal_token,record_kind,record_date,intended_departure,intended_destination,observed_location,detail
+doc-A,SYNTH-A,cvi_issued,2026-06-01,2026-06-06,Invented Farm West,,synthetic document record only
+permit-A,SYNTH-A,permit_issued,2026-06-02,2026-06-06,Invented Farm West,,synthetic permit record only
+doc-B,SYNTH-B,cvi_issued,2026-06-01,2026-06-06,Invented Farm West,,synthetic document record only
+arrival-B,SYNTH-B,receiving_observation,2026-06-07,,,Invented Farm West,receiving record identifies animal
+doc-C,SYNTH-C,cvi_issued,2026-06-01,2026-06-06,Invented Farm West,,synthetic document record only
+arrival-C,SYNTH-C,receiving_observation,2026-07-02,,,Invented Farm West,observation after cutoff
