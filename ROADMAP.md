@@ -49,6 +49,6 @@ single cell by pull request.
 
 ## Bring your own agent
 
-We'll publish an example farmers and builders can run and adapt.
-It will show how an agent uses the vocabulary and evidence rules
-to turn a cow file and its events into a morning list.
+Your agent can [read one cow's record](examples/agent-adapter-example.md),
+check the three files or get the morning worklist. The
+[adapter](tools/agent_adapter.py) gives each answer as JSON.

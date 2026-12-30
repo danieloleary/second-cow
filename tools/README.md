@@ -127,6 +127,28 @@ python3 worklist.py cows.csv events.csv items.csv 2026-12-28
 The [crew sheet](../examples/worklist-example.md) lists pregnancy
 checks, hoof rechecks and dry-offs due by that morning.
 
+## Read the answers as JSON
+
+Give your agent the same three files. For Lily Plum (cow 1003),
+include her birth date so the number picks out the right cow.
+
+```
+python3 agent_adapter.py check cows.csv events.csv items.csv
+python3 agent_adapter.py status cows.csv events.csv items.csv 2026-12-28 --cow 1003 2018-12-01
+python3 agent_adapter.py worklist cows.csv events.csv items.csv 2026-12-28
+```
+
+In Python, import `check`, `cow_status` and `worklist` from
+`agent_adapter`. Pass the three paths first. For the worklist,
+add the date. For [one cow](../examples/agent-adapter-example.md),
+add her barn number, birth date and the morning you want, in that order.
+
+Each call returns a dictionary. Read `clean`, `counts` and `findings`
+for the checker. Each finding keeps the checker's words and count.
+The worklist groups cows by job with the due date for each cow.
+If a file cannot be read, the answer has an `error` field and the
+command exits with code 2.
+
 ## Check all the examples
 
 ```
