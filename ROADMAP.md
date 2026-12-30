@@ -68,6 +68,10 @@ The farmer path is [the portable skill](docs/use-second-cow-with-ai.md), not a n
 
 For engineers, the [portable herd history](docs/portable-history.md) and optional deterministic checker remain independent verification tools. No MCP server required; add an adapter only if a real integration needs it.
 
+## Farm data dictionary
+
+[Practical definitions](ontology/farm-data-dictionary.md) and [semantic layer](ontology/semantic-layer.md) are the first farmer-facing measurement dictionary. Next: verify source-specific vendor profiles with versioned definitions and real authorized examples, add coverage for more metrics, and test unit/method/grain/time comparability. Do not change runtime ontology mappings until independently verified.
+
 ## Institutional standards
 
 Use the [standards crosswalk](ontology/standards-crosswalk.md) before

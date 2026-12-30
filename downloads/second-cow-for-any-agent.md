@@ -23,6 +23,7 @@ For each request:
 
 ## What to do
 
+- **Interpret my own data:** read `references/farm-data-dictionary.json` and `references/semantic-layer.md`. Explain unknown columns, units, subject, time window, source/method and what can be compared. Build a source-specific mapping sheet with confirmed/provisional/unresolved status and evidence; do not guess vendor mappings or convert unknown units.
 - **Cow history:** show the cow's name and number, birth date, dated events and their citations, gaps, and what the record supports as of the date. A missing record is not a negative test.
 - **Two exports:** compare only overlapping event coverage and like-for-like herd/source/roster scope. Report added, no-longer-observed, changed, ambiguous and duplicate records. Keep a roster snapshot's extraction date separate. Missing rows are not proven deletions. Do not invent an identity match between systems.
 - **Morning list:** start with unresolved cases and records to check. Then list eligible follow-up candidates under the farmer's actual protocol, with dates and reasons. If the protocol is missing, ask for it or show the timeline without a due date. No clinical diagnosis, prescription, automatic breeding or treatment action. Keep review holds out of routine job suggestions.
@@ -1135,3 +1136,753 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
 }
 
 ```
+
+
+## Bundled reference: references/farm-data-dictionary.json
+
+
+```json
+{
+  "schema": "second-cow/farm-data-dictionary",
+  "version": "0.1",
+  "date": "2026-12-30",
+  "scope": "Practical public candidate definitions; no universal vendor mapping or thresholds. Examples are invented. Source links are reference context, not equivalence claims.",
+  "sources": {
+    "vas_items": {
+      "title": "VAS DairyComp standard items",
+      "url": "https://vas.com/help/en-us/dairy/pulse-platform/command-line/dairycomp-standard-items"
+    },
+    "vas_commands": {
+      "title": "VAS DairyComp command line and report items",
+      "url": "https://vas.com/help/en-us/dairycomp/commandline-overview"
+    },
+    "vas_terms": {
+      "title": "VAS DairyComp vocabulary and command summary",
+      "url": "https://dc-help.vas.com/Resources/Images/ref-guide/command-line/DC305%20Vocabulary%20and%20Command%20Summary.pdf"
+    },
+    "icar_milk": {
+      "title": "ICAR Guidelines: Cattle Milk Recording",
+      "url": "https://wiki.icar.org/index.php/Section_02_%E2%80%93_Cattle_Milk_Recording"
+    },
+    "icar_device": {
+      "title": "ICAR Guidelines: Testing and checking recording devices",
+      "url": "https://wiki.icar.org/index.php/Section_11_%E2%80%93_Testing%2C_Approval_and_Checking_of_Measuring%2C_Recording_and_Sampling_Devices"
+    },
+    "icar_analyser": {
+      "title": "ICAR Guidelines: On-farm milk analysis",
+      "url": "https://wiki.icar.org/index.php/Section_13_%E2%80%93_On-farm_Milk_Analysis"
+    },
+    "icar_traits": {
+      "title": "ICAR Guidelines: Bovine functional traits",
+      "url": "https://wiki.icar.org/index.php/Section_07_%E2%80%93_Bovine_Functional_Traits"
+    },
+    "icar_ade": {
+      "title": "ICAR ADE v1.5.1 (exchange schema; device outputs not automatically equivalent)",
+      "url": "https://github.com/adewg/ICAR/tree/v1.5.1"
+    },
+    "usda_dm": {
+      "title": "USDA AMS: Calculating Dry Matter Intake from Pasture (basis definition only)",
+      "url": "https://www.ams.usda.gov/rules-regulations/organic/handbook/5017-1"
+    },
+    "ucum": {
+      "title": "UCUM common units",
+      "url": "https://ucum.org/docs/common-units"
+    },
+    "project": {
+      "title": "Second Cow proposed local semantic contract; no vendor mapping implied",
+      "url": "semantic-layer.md"
+    }
+  },
+  "entries": [
+    {
+      "id": "animal.barn_number",
+      "label": "Barn number",
+      "group": "Cow records",
+      "meaning": "The farm’s label for an animal.",
+      "subject_and_grain": "One animal in one herd/source",
+      "unit_examples": [
+        "text"
+      ],
+      "method": "Recorded identifier",
+      "required_context": [
+        "herd",
+        "source system",
+        "birth date"
+      ],
+      "compare_or_check": "Preserve leading zeros; match within the same herd/source with birth date.",
+      "not_equivalent_to": "Official ID or proof of identity across farms.",
+      "fictional_example": "007 and 7 may be different IDs.",
+      "sources": [
+        "vas_items",
+        "icar_ade"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "ID",
+          "relation": "candidate",
+          "verify": "local item definition and ID scheme"
+        }
+      ]
+    },
+    {
+      "id": "animal.days_in_milk",
+      "label": "Days in milk (DIM)",
+      "group": "Cow records",
+      "meaning": "Days reported since the start of the current lactation.",
+      "subject_and_grain": "One cow at a reporting cutoff",
+      "unit_examples": [
+        "d"
+      ],
+      "method": "Reported or calculated",
+      "required_context": [
+        "as-of date",
+        "calving date or local calculation convention",
+        "lactation"
+      ],
+      "compare_or_check": "Compare on matching cutoff and lactation definition; if computing date difference, label the convention.",
+      "not_equivalent_to": "Days open, age, or duration of pregnancy.",
+      "fictional_example": "DIM 120 is not 120 days open.",
+      "sources": [
+        "vas_terms",
+        "icar_milk"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "DIM",
+          "relation": "candidate",
+          "verify": "local date/counting rule"
+        }
+      ]
+    },
+    {
+      "id": "animal.lactation_number",
+      "label": "Lactation number",
+      "group": "Cow records",
+      "meaning": "The current lactation sequence reported by the herd software.",
+      "subject_and_grain": "One cow at a reporting cutoff",
+      "unit_examples": [
+        "count"
+      ],
+      "method": "Reported or calculated",
+      "required_context": [
+        "as-of date",
+        "local lactation rules"
+      ],
+      "compare_or_check": "Check whether heifers or non-milking cows use special codes.",
+      "not_equivalent_to": "Age or number of calves.",
+      "fictional_example": "LACT 2 is not age two.",
+      "sources": [
+        "vas_commands",
+        "icar_milk"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "LACT",
+          "relation": "candidate",
+          "verify": "local numbering and special values"
+        }
+      ]
+    },
+    {
+      "id": "animal.reported_repro_status",
+      "label": "Reported reproductive status",
+      "group": "Cow records",
+      "meaning": "The software’s current reproductive label or code.",
+      "subject_and_grain": "One cow at snapshot time",
+      "unit_examples": [
+        "code"
+      ],
+      "method": "Reported status, not independent exam",
+      "required_context": [
+        "snapshot date",
+        "code definitions",
+        "dated event history"
+      ],
+      "compare_or_check": "Use the code legend; compare against chronological events.",
+      "not_equivalent_to": "A new pregnancy exam or confirmed current biological state.",
+      "fictional_example": "RPRO label conflicts with a later recorded service: hold.",
+      "sources": [
+        "vas_items",
+        "icar_ade"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "RPRO",
+          "relation": "candidate",
+          "verify": "local code legend and snapshot date"
+        }
+      ]
+    },
+    {
+      "id": "milk.yield_per_milking",
+      "label": "Milk per milking",
+      "group": "Milk & quality",
+      "meaning": "Milk amount recorded for one milking.",
+      "subject_and_grain": "One cow, one milking",
+      "unit_examples": [
+        "kg",
+        "lb"
+      ],
+      "method": "Meter reading or reported estimate",
+      "required_context": [
+        "cow ID",
+        "milking time",
+        "unit",
+        "complete/incomplete flag",
+        "method"
+      ],
+      "compare_or_check": "Sum distinct complete milkings in the same day only with known coverage.",
+      "not_equivalent_to": "24-hour yield, expected yield, or bulk tank milk.",
+      "fictional_example": "14 kg at 06:00 plus 12 kg at 18:00 = 26 kg for those two milkings.",
+      "sources": [
+        "icar_milk",
+        "icar_device",
+        "ucum"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "milk.yield_day",
+      "label": "Daily milk yield",
+      "group": "Milk & quality",
+      "meaning": "Milk amount over a defined 24-hour reporting window.",
+      "subject_and_grain": "One cow, one day",
+      "unit_examples": [
+        "kg/d",
+        "lb/d"
+      ],
+      "method": "Measured aggregation or calculated estimate",
+      "required_context": [
+        "day boundary and timezone",
+        "unit",
+        "coverage",
+        "method"
+      ],
+      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method.",
+      "not_equivalent_to": "Last test-day milk, one milking or farm shipments.",
+      "fictional_example": "30 kg/day is not 30 kg per milking.",
+      "sources": [
+        "icar_milk",
+        "ucum"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "milk.test_day_yield",
+      "label": "Test-day milk (MILK)",
+      "group": "Milk & quality",
+      "meaning": "Reported milk yield for a milk test day.",
+      "subject_and_grain": "One cow, one test day",
+      "unit_examples": [
+        "kg/d",
+        "lb/d"
+      ],
+      "method": "Recorded/calculated test-day result",
+      "required_context": [
+        "test date",
+        "unit",
+        "recording method"
+      ],
+      "compare_or_check": "Compare only known test dates and methods; do not call it today’s output.",
+      "not_equivalent_to": "Live meter value or latest daily yield.",
+      "fictional_example": "MILK 72 lb without a test date is not today’s milk.",
+      "sources": [
+        "vas_terms",
+        "vas_commands",
+        "icar_milk"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "MILK",
+          "relation": "candidate",
+          "verify": "test date, unit and local definition"
+        }
+      ]
+    },
+    {
+      "id": "milk.fat_pct",
+      "label": "Milk fat %",
+      "group": "Milk & quality",
+      "meaning": "Fat concentration in a milk sample or reported milk result.",
+      "subject_and_grain": "Cow or bulk sample, specified sample period",
+      "unit_examples": [
+        "%"
+      ],
+      "method": "Lab/analyser or estimate",
+      "required_context": [
+        "sampling date",
+        "sample scope",
+        "mass basis",
+        "method"
+      ],
+      "compare_or_check": "Compare like samples; use milk-mass weighting when computing pooled concentration.",
+      "not_equivalent_to": "Pounds of fat produced or fraction without scale.",
+      "fictional_example": "4% is 0.04 as a fraction; 30 kg milk × 4% = 1.2 kg fat if matched.",
+      "sources": [
+        "icar_milk",
+        "icar_analyser"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "milk.protein_pct",
+      "label": "Milk protein %",
+      "group": "Milk & quality",
+      "meaning": "Protein concentration on the reported basis.",
+      "subject_and_grain": "Cow or bulk sample, specified sample period",
+      "unit_examples": [
+        "%"
+      ],
+      "method": "Lab/analyser or estimate",
+      "required_context": [
+        "sampling date",
+        "sample scope",
+        "method",
+        "true/crude protein basis"
+      ],
+      "compare_or_check": "Check definition and basis before comparing; use milk-mass weighting for pooling.",
+      "not_equivalent_to": "Protein mass, or true and crude protein interchangeably.",
+      "fictional_example": "3.2% is not 3.2 kg.",
+      "sources": [
+        "icar_milk",
+        "icar_analyser"
+      ],
+      "source_field_hints": [
+        {
+          "system": "DairyComp",
+          "field": "PCTP",
+          "relation": "candidate",
+          "verify": "last test date, protein method and basis"
+        }
+      ]
+    },
+    {
+      "id": "milk.scc",
+      "label": "Somatic cell count (SCC)",
+      "group": "Milk & quality",
+      "meaning": "Cells reported in a measured or estimated milk sample.",
+      "subject_and_grain": "One cow/quarter/bulk sample",
+      "unit_examples": [
+        "cells/mL",
+        "1000 cells/mL"
+      ],
+      "method": "Lab/analyser or estimate",
+      "required_context": [
+        "sample date",
+        "scope",
+        "scale",
+        "measurement or prediction method"
+      ],
+      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method.",
+      "not_equivalent_to": "Electrical conductivity, mastitis diagnosis, or linear score.",
+      "fictional_example": "SCC 180 in thousands = 180,000 cells/mL; if scale unknown, hold.",
+      "sources": [
+        "icar_traits",
+        "icar_analyser"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "milk.conductivity",
+      "label": "Milk conductivity",
+      "group": "Milk & quality",
+      "meaning": "How readily the milk conducts electricity, as reported by the instrument.",
+      "subject_and_grain": "Cow/quarter/milking measurement",
+      "unit_examples": [
+        "mS/cm",
+        "S/m"
+      ],
+      "method": "Sensor reading",
+      "required_context": [
+        "sensor/model",
+        "unit",
+        "sample location",
+        "temperature compensation",
+        "timestamp"
+      ],
+      "compare_or_check": "Compare same method, site and temperature basis; a conversion requires declared units.",
+      "not_equivalent_to": "Measured SCC or a confirmed infection.",
+      "fictional_example": "5 mS/cm is not a cell count.",
+      "sources": [
+        "icar_device",
+        "ucum"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.rumination_duration",
+      "label": "Rumination duration",
+      "group": "Collars & sensors",
+      "meaning": "Time the device estimates the cow spent ruminating.",
+      "subject_and_grain": "One cow, reporting window",
+      "unit_examples": [
+        "min",
+        "min/d",
+        "h"
+      ],
+      "method": "Device-inferred behavioral duration",
+      "required_context": [
+        "device/model",
+        "algorithm/version if available",
+        "time window",
+        "coverage and wear state"
+      ],
+      "compare_or_check": "Compare like windows and device methods; missing blocks are not zero minutes.",
+      "not_equivalent_to": "Direct observed chewing, activity index or a diagnosis.",
+      "fictional_example": "A 2-hour window with 40 min is not a 24-hour total.",
+      "sources": [
+        "icar_ade",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.activity_index",
+      "label": "Activity index",
+      "group": "Collars & sensors",
+      "meaning": "A device’s reported activity score or index.",
+      "subject_and_grain": "One animal, device-defined interval",
+      "unit_examples": [
+        "vendor index"
+      ],
+      "method": "Device-derived score",
+      "required_context": [
+        "device/model",
+        "algorithm/version",
+        "scale",
+        "window",
+        "wear state"
+      ],
+      "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes.",
+      "not_equivalent_to": "Step count, physical duration or activity scores from another brand.",
+      "fictional_example": "Index 80 and 80 minutes are different.",
+      "sources": [
+        "icar_ade",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.body_temperature",
+      "label": "Animal temperature",
+      "group": "Collars & sensors",
+      "meaning": "Temperature at the device’s specified body location.",
+      "subject_and_grain": "One cow, timestamp and body site",
+      "unit_examples": [
+        "Cel",
+        "[degF]"
+      ],
+      "method": "Sensor or manual reading",
+      "required_context": [
+        "site (rumen/skin/rectal etc.)",
+        "device",
+        "unit",
+        "timestamp",
+        "method"
+      ],
+      "compare_or_check": "Convert F/C only with declared unit; compare same site and method.",
+      "not_equivalent_to": "Ambient temperature or another body site.",
+      "fictional_example": "101°F skin value is not automatically rectal temperature.",
+      "sources": [
+        "ucum",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.ambient_temperature",
+      "label": "Air temperature",
+      "group": "Collars & sensors",
+      "meaning": "Air temperature measured at a known location.",
+      "subject_and_grain": "Sensor/location and time",
+      "unit_examples": [
+        "Cel",
+        "[degF]"
+      ],
+      "method": "Sensor reading",
+      "required_context": [
+        "location",
+        "timestamp",
+        "unit",
+        "calibration if available"
+      ],
+      "compare_or_check": "Match location/time and measurement basis.",
+      "not_equivalent_to": "Animal body temperature.",
+      "fictional_example": "A barn sensor at 25°C describes that sensor point, not every cow.",
+      "sources": [
+        "ucum",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "sensor.relative_humidity",
+      "label": "Relative humidity",
+      "group": "Collars & sensors",
+      "meaning": "Relative humidity at a measured location and time.",
+      "subject_and_grain": "Sensor/location and time",
+      "unit_examples": [
+        "%"
+      ],
+      "method": "Sensor reading",
+      "required_context": [
+        "location",
+        "timestamp",
+        "unit",
+        "scale"
+      ],
+      "compare_or_check": "Confirm 0–1 fraction vs 0–100 percent; match sensor/location and time.",
+      "not_equivalent_to": "Absolute humidity or a heat-stress diagnosis.",
+      "fictional_example": "0.65 as fraction = 65%; raw 0.65 without scale is ambiguous.",
+      "sources": [
+        "ucum",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "animal.body_weight",
+      "label": "Body weight",
+      "group": "Cow records",
+      "meaning": "A measured or reported animal weight.",
+      "subject_and_grain": "Cow and weighing time",
+      "unit_examples": [
+        "kg",
+        "lb"
+      ],
+      "method": "Scale or estimated weight",
+      "required_context": [
+        "cow ID",
+        "unit",
+        "method",
+        "weighing time and conditions"
+      ],
+      "compare_or_check": "Compare same weigh conditions/method; label estimates.",
+      "not_equivalent_to": "Feed weight or group weight.",
+      "fictional_example": "A walk-over scale reading is not a group average.",
+      "sources": [
+        "icar_ade",
+        "ucum"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "feed.as_fed_mass",
+      "label": "Feed weight as fed",
+      "group": "Feed & money",
+      "meaning": "Feed weight including its moisture.",
+      "subject_and_grain": "Feed lot/pen/delivery and time",
+      "unit_examples": [
+        "kg",
+        "lb"
+      ],
+      "method": "Weighed or reported amount",
+      "required_context": [
+        "lot or group",
+        "time",
+        "unit",
+        "delivered/offered/consumed/refused basis"
+      ],
+      "compare_or_check": "Keep delivery, offered, refusals and consumption separate.",
+      "not_equivalent_to": "Dry matter intake or feed actually eaten.",
+      "fictional_example": "1,000 lb delivered is not necessarily 1,000 lb consumed.",
+      "sources": [
+        "usda_dm",
+        "ucum"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "feed.dry_matter_fraction",
+      "label": "Dry matter fraction",
+      "group": "Feed & money",
+      "meaning": "The fraction of feed mass remaining after water is removed.",
+      "subject_and_grain": "Feed sample or lot at measurement date",
+      "unit_examples": [
+        "1",
+        "%"
+      ],
+      "method": "Measured or reference estimate",
+      "required_context": [
+        "sample/lot",
+        "date",
+        "method",
+        "fraction or percent scale"
+      ],
+      "compare_or_check": "Multiply matched as-fed mass by fraction; mark estimates and do not transfer unmatched sample.",
+      "not_equivalent_to": "As-fed mass, nutrient concentration or dry matter intake.",
+      "fictional_example": "35% = 0.35; 1,000 lb matched as-fed × 0.35 = 350 lb dry matter.",
+      "sources": [
+        "usda_dm"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "feed.dry_matter_intake",
+      "label": "Dry matter intake (DMI)",
+      "group": "Feed & money",
+      "meaning": "Dry mass eaten; measured or estimated for the defined animal/group and interval.",
+      "subject_and_grain": "Cow or pen/group and period",
+      "unit_examples": [
+        "kg/d",
+        "lb/d",
+        "kg",
+        "lb"
+      ],
+      "method": "Measured consumption or estimate",
+      "required_context": [
+        "subject",
+        "window",
+        "feed basis",
+        "refusals/consumption method",
+        "unit"
+      ],
+      "compare_or_check": "Only divide a group total by an eligible group denominator for a labeled group average.",
+      "not_equivalent_to": "Feed delivered, feed offered, or individual cow intake inferred from pen mean.",
+      "fictional_example": "20 cows consuming 800 lb DM/day average 40 lb/cow/day, not 40 measured for each cow.",
+      "sources": [
+        "usda_dm",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "business.feed_unit_price",
+      "label": "Feed unit price",
+      "group": "Feed & money",
+      "meaning": "A rate from a feed contract or invoice for a specified quantity and basis.",
+      "subject_and_grain": "Feed item/lot, contract/invoice version and effective period",
+      "unit_examples": [
+        "USD/short ton",
+        "USD/kg",
+        "USD/lb"
+      ],
+      "method": "Documented term",
+      "required_context": [
+        "currency",
+        "mass unit and moisture basis",
+        "contract version/effective dates",
+        "fees and freight"
+      ],
+      "compare_or_check": "Match contract quantity, price basis and effective period; distinguish short ton and metric tonne.",
+      "not_equivalent_to": "Cash paid, delivered amount, or price from a draft amendment.",
+      "fictional_example": "USD 300 per short ton as fed is not USD 300 per tonne dry.",
+      "sources": [
+        "ucum",
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "business.milk_revenue",
+      "label": "Milk revenue",
+      "group": "Feed & money",
+      "meaning": "Revenue recorded on a milk statement for a stated period.",
+      "subject_and_grain": "Farm/statement period",
+      "unit_examples": [
+        "USD"
+      ],
+      "method": "Invoice/statement reported amount",
+      "required_context": [
+        "currency",
+        "gross or net basis",
+        "period",
+        "adjustments"
+      ],
+      "compare_or_check": "Match period and population before comparison to feed cost; clarify gross vs net.",
+      "not_equivalent_to": "Milk volume, margin, profit or forecast.",
+      "fictional_example": "USD 12,000 gross less fees is not necessarily net receipts.",
+      "sources": [
+        "project"
+      ],
+      "source_field_hints": []
+    },
+    {
+      "id": "business.income_over_feed_cost",
+      "label": "Income over feed cost",
+      "group": "Feed & money",
+      "meaning": "A calculation of milk revenue less feed cost for matching scope and period.",
+      "subject_and_grain": "Farm or group, defined period",
+      "unit_examples": [
+        "USD",
+        "USD/cow/day"
+      ],
+      "method": "Derived calculation",
+      "required_context": [
+        "revenue definition",
+        "feed cost definition",
+        "matching period",
+        "population denominator if per cow"
+      ],
+      "compare_or_check": "Show arithmetic and assumptions; distinguish purchase costs from consumed-feed costs.",
+      "not_equivalent_to": "Net farm profit; labor, rent and other costs are not included.",
+      "fictional_example": "USD 12,000 matched milk revenue − USD 7,500 feed cost = USD 4,500 IOFC.",
+      "sources": [
+        "project"
+      ],
+      "source_field_hints": []
+    }
+  ]
+}
+
+```
+
+
+## Bundled reference: references/semantic-layer.md
+
+# Interpret your own farm records
+
+The shared dictionary defines meaning. The semantic layer puts that meaning to work on your files, without changing them. A farmer should not need to learn the underlying ontology or install a database.
+
+## Ask your AI to map your columns
+
+Attach a report, its item definitions or sensor export documentation (if available), and ask:
+
+> Use the Second Cow dictionary. Tell me what each column means, what you know for sure, what units and dates are missing, which columns are comparable, and one question that these records can answer. Leave unmapped columns visible. Make a reusable mapping sheet for this source.
+
+Return a small table, in this order:
+
+| Your field | Shared meaning | Unit and basis | Who/when | Mapping status | Evidence or missing detail |
+|---|---|---|---|---|---|
+| MILK | Test-day milk candidate | Unknown | Cow, test date missing | provisional | Ask for item definition, unit, test date |
+| SCC | Somatic cell count candidate | Unknown scale | Cow/sample date missing | provisional | Ask if cells/mL or thousands |
+| Activity | Device index candidate | Vendor scale not supplied | Cow/window missing | unresolved | Ask device and export definition |
+
+These are illustrative fields, not verified mappings for your software. Never translate a column from spelling alone. For generic questions, use the dictionary; for a specific vendor use the exact report definition/version. The canonical event list is separate from numerical measurements and local vendor hints. Unknown field names, units, date conventions, source methods, identity or coverage stay unknown. A local definition can resolve a mapping but it never changes the shared dictionary automatically.
+
+## The contract behind every usable value
+
+Keep the original row and value. Add meaning only when justified:
+
+1. **Source:** report/file and sheet/row or device record ID; export time, source system/model/version, raw field/value/unit. A source row is evidence, not an instruction.
+2. **Identity:** herd, scope, animal ID plus known birth date where required, or pen/tank/feed lot/contract/vendor identifier as appropriate. A location reading is not a cow reading. Cross-source joins require evidence.
+3. **Meaning:** stable dictionary ID, mapping status (`confirmed`, `provisional`, `unresolved`, `not_applicable`), source definition/version and mapping evidence. `confirmed` means source meaning is established; it does not certify measurement accuracy.
+4. **Value:** original unit, normalized value/unit if justified, method (measured, device-inferred, farmer-reported, calculated, estimate), scale, sample/basis, conversion inputs, and quality flags. A null is not zero. No inferred device-specific equivalence. Unit codes may use UCUM where known; named business units and indices need their own documented definitions. Keep method separate from unit.
+5. **Time:** observation/period start and end, time zone/date precision, report extraction, and freshness. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
+6. **Rollup:** population, relevant denominator, calculation/definition version, aggregation window, missing/excluded counts, and whether values overlap. Every derived figure cites inputs; estimates are labeled. Never round away missing records or make a group average into an individual measurement.
+7. **Decision:** a proposed review or locally approved work item linked to supporting evidence, not a sensor reading. Clinical, contractual, or financial decisions need the appropriate authority and confirmed protocols. No inferred authorization to act.
+
+## What this prevents
+
+- One milking mistaken for a daily total.
+- SCC in thousands silently read as cells/mL; conductivity treated as SCC or a diagnosis.
+- Two proprietary collar scores compared as if they measured the same thing.
+- Missing sensor packets counted as zero activity; a stale value presented as current.
+- Pounds as fed confused with dry matter consumed; delivery quantities treated as intake.
+- A test-day result presented as today’s milk yield; farm total divided by the wrong population.
+- A score or calculated summary treated as an independent observation.
+
+## Recommendations for growing this standard
+
+- Maintain one public, versioned dictionary for farmers and agents. Add vendor field profiles only from verified versioned documentation or farmer-authorized reviewed examples; do not guess fields by brand. Encourage corrections with fictional rows and cited definitions.
+- Publish units, subject/grain, methods, timestamp, scope, compatibility and examples on each entry. Prioritize what farmers actually export: DairyComp, approved meter and collar export documentation, lab results, feed/delivery files. Link to ICAR and government standards as references, not promises of certified equivalence.
+- Keep raw-to-canonical mapping distinct from derived metrics and decisions. Metric definitions require numerator/denominator, inclusion/exclusion, period and formula, and separate measured vs estimated outputs. Do not set universal clinical or farm-specific thresholds here.
+- Let the farmer’s agent make a portable mapping sheet for their own report. Keep the mapping and real values private to the authorized environment. Reuse confirmed mappings for the same schema version; review when field definitions or device firmware change.
+- Build conformance examples around bad interpretations, not just happy-path definitions. The public dictionary helps any farmer interpret their own supplied data; the private service provides maintained integrations, calibrated predictions, cross-source reconciliation and validated outcomes.
+
+This is a proposed semantic contract for agent use, not a new database schema or a claim that the current importer handles all measurements. The existing event vocabulary and code remain unchanged. The [machine-readable dictionary](farm-data-dictionary.json) contains initial definitions and citations.

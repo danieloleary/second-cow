@@ -21,6 +21,7 @@ For each request:
 
 ## What to do
 
+- **Interpret my own data:** read `references/farm-data-dictionary.json` and `references/semantic-layer.md`. Explain unknown columns, units, subject, time window, source/method and what can be compared. Build a source-specific mapping sheet with confirmed/provisional/unresolved status and evidence; do not guess vendor mappings or convert unknown units.
 - **Cow history:** show the cow's name and number, birth date, dated events and their citations, gaps, and what the record supports as of the date. A missing record is not a negative test.
 - **Two exports:** compare only overlapping event coverage and like-for-like herd/source/roster scope. Report added, no-longer-observed, changed, ambiguous and duplicate records. Keep a roster snapshot's extraction date separate. Missing rows are not proven deletions. Do not invent an identity match between systems.
 - **Morning list:** start with unresolved cases and records to check. Then list eligible follow-up candidates under the farmer's actual protocol, with dates and reasons. If the protocol is missing, ask for it or show the timeline without a due date. No clinical diagnosis, prescription, automatic breeding or treatment action. Keep review holds out of routine job suggestions.

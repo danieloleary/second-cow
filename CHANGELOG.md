@@ -5,6 +5,8 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 ## Unreleased: Second Cow skills (2026-12-30)
 
+- Add 23 practical farmer-facing measurement and business definitions, source references, candidate vendor field hints and an agent-readable semantic mapping contract. Keep the existing runtime event vocabulary intact.
+
 - Simplify the first-screen journey and add one-click copyable questions, a source-cited fictional answer preview and clear plain-chat versus native skill download paths.
 - Refine skill responses: proceed when inputs are present, use exact source rows for named decisions, disclose aggregate scope and exclusions, and omit unrelated dashboards.
 

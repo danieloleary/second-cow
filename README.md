@@ -30,6 +30,7 @@ Our free tools are for workflows a farmer can do with their own records and AI. 
 
 The dictionary is public. The software that models the herd stays private.
 
+- [Farm data dictionary](ontology/farm-data-dictionary.md) and [interpret your data](ontology/semantic-layer.md) help map your columns and sensor values.
 - [ontology/](ontology/) defines cow events and the ways to name a cow.
 - [spec/](spec/) lays out the files a farm can export from its herd software.
 - [examples/](examples/) shows a morning brief, a snapshot and the
