@@ -1144,9 +1144,9 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
 ```json
 {
   "schema": "second-cow/farm-data-dictionary",
-  "version": "0.1",
+  "version": "0.2",
   "date": "2026-12-30",
-  "scope": "Practical public candidate definitions; no universal vendor mapping or thresholds. Examples are invented. Source links are reference context, not equivalence claims.",
+  "scope": "Farmer-facing view of shared concepts, reconciled to existing project definitions. These display IDs are not storage field IDs or automatic vendor mappings. Examples are invented; no private thresholds, model parameters, or farm records included.",
   "sources": {
     "vas_items": {
       "title": "VAS DairyComp standard items",
@@ -1271,7 +1271,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "local lactation rules"
       ],
       "compare_or_check": "Check whether heifers or non-milking cows use special codes.",
-      "not_equivalent_to": "Age or number of calves.",
+      "not_equivalent_to": "Age, number of calves, or number of completed lactations.",
       "fictional_example": "LACT 2 is not age two.",
       "sources": [
         "vas_commands",
@@ -1362,7 +1362,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "coverage",
         "method"
       ],
-      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method.",
+      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window.",
       "not_equivalent_to": "Last test-day milk, one milking or farm shipments.",
       "fictional_example": "30 kg/day is not 30 kg per milking.",
       "sources": [
@@ -1421,7 +1421,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "method"
       ],
       "compare_or_check": "Compare like samples; use milk-mass weighting when computing pooled concentration.",
-      "not_equivalent_to": "Pounds of fat produced or fraction without scale.",
+      "not_equivalent_to": "Fat yield (mass per test day or lactation), or fraction without scale.",
       "fictional_example": "4% is 0.04 as a fraction; 30 kg milk × 4% = 1.2 kg fat if matched.",
       "sources": [
         "icar_milk",
@@ -1446,7 +1446,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "true/crude protein basis"
       ],
       "compare_or_check": "Check definition and basis before comparing; use milk-mass weighting for pooling.",
-      "not_equivalent_to": "Protein mass, or true and crude protein interchangeably.",
+      "not_equivalent_to": "Protein mass or lactation yield, or true and crude protein interchangeably.",
       "fictional_example": "3.2% is not 3.2 kg.",
       "sources": [
         "icar_milk",
@@ -1478,7 +1478,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "scale",
         "measurement or prediction method"
       ],
-      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method.",
+      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count.",
       "not_equivalent_to": "Electrical conductivity, mastitis diagnosis, or linear score.",
       "fictional_example": "SCC 180 in thousands = 180,000 cells/mL; if scale unknown, hold.",
       "sources": [
@@ -1525,7 +1525,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "min/d",
         "h"
       ],
-      "method": "Device-inferred behavioral duration",
+      "method": "Device-reported duration derived from sensing; method and calibration determine how it is classified.",
       "required_context": [
         "device/model",
         "algorithm/version if available",
@@ -1533,7 +1533,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "coverage and wear state"
       ],
       "compare_or_check": "Compare like windows and device methods; missing blocks are not zero minutes.",
-      "not_equivalent_to": "Direct observed chewing, activity index or a diagnosis.",
+      "not_equivalent_to": "Direct observed chewing, activity index, deviation from baseline, or a diagnosis.",
       "fictional_example": "A 2-hour window with 40 min is not a 24-hour total.",
       "sources": [
         "icar_ade",
@@ -1545,10 +1545,11 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
       "id": "sensor.activity_index",
       "label": "Activity index",
       "group": "Collars & sensors",
-      "meaning": "A device’s reported activity score or index.",
+      "meaning": "A source-specific activity count, score or index; the name alone does not establish the measured quantity.",
       "subject_and_grain": "One animal, device-defined interval",
       "unit_examples": [
-        "vendor index"
+        "counts/day (only if declared)",
+        "vendor index (document scale)"
       ],
       "method": "Device-derived score",
       "required_context": [
@@ -1559,7 +1560,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "wear state"
       ],
       "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes.",
-      "not_equivalent_to": "Step count, physical duration or activity scores from another brand.",
+      "not_equivalent_to": "Step count, activity duration, or another vendor scale without demonstrated equivalence.",
       "fictional_example": "Index 80 and 80 minutes are different.",
       "sources": [
         "icar_ade",
@@ -1585,7 +1586,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "timestamp",
         "method"
       ],
-      "compare_or_check": "Convert F/C only with declared unit; compare same site and method.",
+      "compare_or_check": "Convert F/C only with declared unit; compare same site and method. Reticular, rumen, ear and skin measurements must keep their individual sites.",
       "not_equivalent_to": "Ambient temperature or another body site.",
       "fictional_example": "101°F skin value is not automatically rectal temperature.",
       "sources": [
@@ -1655,7 +1656,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "kg",
         "lb"
       ],
-      "method": "Scale or estimated weight",
+      "method": "Scale measurement or separate camera/model estimate; never treat both as the same method.",
       "required_context": [
         "cow ID",
         "unit",
@@ -1769,7 +1770,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "contract version/effective dates",
         "fees and freight"
       ],
-      "compare_or_check": "Match contract quantity, price basis and effective period; distinguish short ton and metric tonne.",
+      "compare_or_check": "Match contract quantity, price basis and effective period; distinguish short ton and metric tonne. An ingredient usage report cost total is not a unit rate.",
       "not_equivalent_to": "Cash paid, delivered amount, or price from a draft amendment.",
       "fictional_example": "USD 300 per short ton as fed is not USD 300 per tonne dry.",
       "sources": [
@@ -1794,7 +1795,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "period",
         "adjustments"
       ],
-      "compare_or_check": "Match period and population before comparison to feed cost; clarify gross vs net.",
+      "compare_or_check": "Match period and population before comparison to feed cost; clarify gross vs net. A price rate multiplied by a shipment quantity is calculated revenue, not proof of payment.",
       "not_equivalent_to": "Milk volume, margin, profit or forecast.",
       "fictional_example": "USD 12,000 gross less fees is not necessarily net receipts.",
       "sources": [
@@ -1806,7 +1807,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
       "id": "business.income_over_feed_cost",
       "label": "Income over feed cost",
       "group": "Feed & money",
-      "meaning": "A calculation of milk revenue less feed cost for matching scope and period.",
+      "meaning": "Milk revenue less feed cost for the same scope and period; the management KPI divides that difference by cow-days in the period.",
       "subject_and_grain": "Farm or group, defined period",
       "unit_examples": [
         "USD",
@@ -1814,14 +1815,14 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
       ],
       "method": "Derived calculation",
       "required_context": [
-        "revenue definition",
-        "feed cost definition",
+        "milk revenue and feed cost definitions",
         "matching period",
-        "population denominator if per cow"
+        "eligible cow-days for per-cow-day KPI",
+        "actual versus reference/estimated inputs"
       ],
-      "compare_or_check": "Show arithmetic and assumptions; distinguish purchase costs from consumed-feed costs.",
+      "compare_or_check": "Label the total difference and the per-cow-day KPI separately. Divide by known cow-days only; all derived values are calculations, not sensor measurements. Never use reference prices as actual farm payments.",
       "not_equivalent_to": "Net farm profit; labor, rent and other costs are not included.",
-      "fictional_example": "USD 12,000 matched milk revenue − USD 7,500 feed cost = USD 4,500 IOFC.",
+      "fictional_example": "USD 12,000 matched milk revenue − USD 7,500 feed cost = USD 4,500 for the period; with 1,000 eligible cow-days, USD 4.50/cow/day calculated IOFC.",
       "sources": [
         "project"
       ],
@@ -1837,7 +1838,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
 
 # Interpret your own farm records
 
-The shared dictionary defines meaning. The semantic layer puts that meaning to work on your files, without changing them. A farmer should not need to learn the underlying ontology or install a database.
+The shared dictionary defines meaning; farmer-facing IDs are presentation concepts, not new storage IDs. Source fields may map to more than one interpretation depending on grain and method. The semantic layer puts that meaning to work on your files, without changing them. A farmer should not need to learn the underlying ontology or install a database.
 
 ## Ask your AI to map your columns
 
@@ -1863,8 +1864,8 @@ Keep the original row and value. Add meaning only when justified:
 2. **Identity:** herd, scope, animal ID plus known birth date where required, or pen/tank/feed lot/contract/vendor identifier as appropriate. A location reading is not a cow reading. Cross-source joins require evidence.
 3. **Meaning:** stable dictionary ID, mapping status (`confirmed`, `provisional`, `unresolved`, `not_applicable`), source definition/version and mapping evidence. `confirmed` means source meaning is established; it does not certify measurement accuracy.
 4. **Value:** original unit, normalized value/unit if justified, method (measured, device-inferred, farmer-reported, calculated, estimate), scale, sample/basis, conversion inputs, and quality flags. A null is not zero. No inferred device-specific equivalence. Unit codes may use UCUM where known; named business units and indices need their own documented definitions. Keep method separate from unit.
-5. **Time:** observation/period start and end, time zone/date precision, report extraction, and freshness. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
-6. **Rollup:** population, relevant denominator, calculation/definition version, aggregation window, missing/excluded counts, and whether values overlap. Every derived figure cites inputs; estimates are labeled. Never round away missing records or make a group average into an individual measurement.
+5. **Time:** observation/period start and end, time zone/date precision and source century convention for two-digit years, report extraction, and freshness. Never silently backfill missing blocks or copy a prior value into a new day. Retain last known value with date if helpful.
+6. **Rollup:** population, relevant denominator, calculation/definition version, aggregation window, missing/excluded counts, and whether values overlap. Every derived figure cites inputs; calculations are explicitly typed as derived/estimate, even when their source observations are measured. Document the calculation and input classes. Never round away missing records or make a group average into an individual measurement.
 7. **Decision:** a proposed review or locally approved work item linked to supporting evidence, not a sensor reading. Clinical, contractual, or financial decisions need the appropriate authority and confirmed protocols. No inferred authorization to act.
 
 ## What this prevents
@@ -1880,7 +1881,7 @@ Keep the original row and value. Add meaning only when justified:
 ## Recommendations for growing this standard
 
 - Maintain one public, versioned dictionary for farmers and agents. Add vendor field profiles only from verified versioned documentation or farmer-authorized reviewed examples; do not guess fields by brand. Encourage corrections with fictional rows and cited definitions.
-- Publish units, subject/grain, methods, timestamp, scope, compatibility and examples on each entry. Prioritize what farmers actually export: DairyComp, approved meter and collar export documentation, lab results, feed/delivery files. Link to ICAR and government standards as references, not promises of certified equivalence.
+- Reuse the existing project dictionaries, source schemas, field mappings and metric definitions before adding any concept. Publish units, subject/grain, methods, timestamp, scope, compatibility and examples on each entry. Prioritize what farmers actually export: DairyComp, approved meter and collar export documentation, lab results, feed/delivery files. Link to ICAR and government standards as references, not promises of certified equivalence.
 - Keep raw-to-canonical mapping distinct from derived metrics and decisions. Metric definitions require numerator/denominator, inclusion/exclusion, period and formula, and separate measured vs estimated outputs. Do not set universal clinical or farm-specific thresholds here.
 - Let the farmer’s agent make a portable mapping sheet for their own report. Keep the mapping and real values private to the authorized environment. Reuse confirmed mappings for the same schema version; review when field definitions or device firmware change.
 - Build conformance examples around bad interpretations, not just happy-path definitions. The public dictionary helps any farmer interpret their own supplied data; the private service provides maintained integrations, calibrated predictions, cross-source reconciliation and validated outcomes.

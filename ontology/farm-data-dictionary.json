@@ -1,8 +1,8 @@
 {
   "schema": "second-cow/farm-data-dictionary",
-  "version": "0.1",
+  "version": "0.2",
   "date": "2026-12-30",
-  "scope": "Practical public candidate definitions; no universal vendor mapping or thresholds. Examples are invented. Source links are reference context, not equivalence claims.",
+  "scope": "Farmer-facing view of shared concepts, reconciled to existing project definitions. These display IDs are not storage field IDs or automatic vendor mappings. Examples are invented; no private thresholds, model parameters, or farm records included.",
   "sources": {
     "vas_items": {
       "title": "VAS DairyComp standard items",
@@ -127,7 +127,7 @@
         "local lactation rules"
       ],
       "compare_or_check": "Check whether heifers or non-milking cows use special codes.",
-      "not_equivalent_to": "Age or number of calves.",
+      "not_equivalent_to": "Age, number of calves, or number of completed lactations.",
       "fictional_example": "LACT 2 is not age two.",
       "sources": [
         "vas_commands",
@@ -218,7 +218,7 @@
         "coverage",
         "method"
       ],
-      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method.",
+      "compare_or_check": "Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window.",
       "not_equivalent_to": "Last test-day milk, one milking or farm shipments.",
       "fictional_example": "30 kg/day is not 30 kg per milking.",
       "sources": [
@@ -277,7 +277,7 @@
         "method"
       ],
       "compare_or_check": "Compare like samples; use milk-mass weighting when computing pooled concentration.",
-      "not_equivalent_to": "Pounds of fat produced or fraction without scale.",
+      "not_equivalent_to": "Fat yield (mass per test day or lactation), or fraction without scale.",
       "fictional_example": "4% is 0.04 as a fraction; 30 kg milk × 4% = 1.2 kg fat if matched.",
       "sources": [
         "icar_milk",
@@ -302,7 +302,7 @@
         "true/crude protein basis"
       ],
       "compare_or_check": "Check definition and basis before comparing; use milk-mass weighting for pooling.",
-      "not_equivalent_to": "Protein mass, or true and crude protein interchangeably.",
+      "not_equivalent_to": "Protein mass or lactation yield, or true and crude protein interchangeably.",
       "fictional_example": "3.2% is not 3.2 kg.",
       "sources": [
         "icar_milk",
@@ -334,7 +334,7 @@
         "scale",
         "measurement or prediction method"
       ],
-      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method.",
+      "compare_or_check": "Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count.",
       "not_equivalent_to": "Electrical conductivity, mastitis diagnosis, or linear score.",
       "fictional_example": "SCC 180 in thousands = 180,000 cells/mL; if scale unknown, hold.",
       "sources": [
@@ -381,7 +381,7 @@
         "min/d",
         "h"
       ],
-      "method": "Device-inferred behavioral duration",
+      "method": "Device-reported duration derived from sensing; method and calibration determine how it is classified.",
       "required_context": [
         "device/model",
         "algorithm/version if available",
@@ -389,7 +389,7 @@
         "coverage and wear state"
       ],
       "compare_or_check": "Compare like windows and device methods; missing blocks are not zero minutes.",
-      "not_equivalent_to": "Direct observed chewing, activity index or a diagnosis.",
+      "not_equivalent_to": "Direct observed chewing, activity index, deviation from baseline, or a diagnosis.",
       "fictional_example": "A 2-hour window with 40 min is not a 24-hour total.",
       "sources": [
         "icar_ade",
@@ -401,10 +401,11 @@
       "id": "sensor.activity_index",
       "label": "Activity index",
       "group": "Collars & sensors",
-      "meaning": "A device’s reported activity score or index.",
+      "meaning": "A source-specific activity count, score or index; the name alone does not establish the measured quantity.",
       "subject_and_grain": "One animal, device-defined interval",
       "unit_examples": [
-        "vendor index"
+        "counts/day (only if declared)",
+        "vendor index (document scale)"
       ],
       "method": "Device-derived score",
       "required_context": [
@@ -415,7 +416,7 @@
         "wear state"
       ],
       "compare_or_check": "Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes.",
-      "not_equivalent_to": "Step count, physical duration or activity scores from another brand.",
+      "not_equivalent_to": "Step count, activity duration, or another vendor scale without demonstrated equivalence.",
       "fictional_example": "Index 80 and 80 minutes are different.",
       "sources": [
         "icar_ade",
@@ -441,7 +442,7 @@
         "timestamp",
         "method"
       ],
-      "compare_or_check": "Convert F/C only with declared unit; compare same site and method.",
+      "compare_or_check": "Convert F/C only with declared unit; compare same site and method. Reticular, rumen, ear and skin measurements must keep their individual sites.",
       "not_equivalent_to": "Ambient temperature or another body site.",
       "fictional_example": "101°F skin value is not automatically rectal temperature.",
       "sources": [
@@ -511,7 +512,7 @@
         "kg",
         "lb"
       ],
-      "method": "Scale or estimated weight",
+      "method": "Scale measurement or separate camera/model estimate; never treat both as the same method.",
       "required_context": [
         "cow ID",
         "unit",
@@ -625,7 +626,7 @@
         "contract version/effective dates",
         "fees and freight"
       ],
-      "compare_or_check": "Match contract quantity, price basis and effective period; distinguish short ton and metric tonne.",
+      "compare_or_check": "Match contract quantity, price basis and effective period; distinguish short ton and metric tonne. An ingredient usage report cost total is not a unit rate.",
       "not_equivalent_to": "Cash paid, delivered amount, or price from a draft amendment.",
       "fictional_example": "USD 300 per short ton as fed is not USD 300 per tonne dry.",
       "sources": [
@@ -650,7 +651,7 @@
         "period",
         "adjustments"
       ],
-      "compare_or_check": "Match period and population before comparison to feed cost; clarify gross vs net.",
+      "compare_or_check": "Match period and population before comparison to feed cost; clarify gross vs net. A price rate multiplied by a shipment quantity is calculated revenue, not proof of payment.",
       "not_equivalent_to": "Milk volume, margin, profit or forecast.",
       "fictional_example": "USD 12,000 gross less fees is not necessarily net receipts.",
       "sources": [
@@ -662,7 +663,7 @@
       "id": "business.income_over_feed_cost",
       "label": "Income over feed cost",
       "group": "Feed & money",
-      "meaning": "A calculation of milk revenue less feed cost for matching scope and period.",
+      "meaning": "Milk revenue less feed cost for the same scope and period; the management KPI divides that difference by cow-days in the period.",
       "subject_and_grain": "Farm or group, defined period",
       "unit_examples": [
         "USD",
@@ -670,14 +671,14 @@
       ],
       "method": "Derived calculation",
       "required_context": [
-        "revenue definition",
-        "feed cost definition",
+        "milk revenue and feed cost definitions",
         "matching period",
-        "population denominator if per cow"
+        "eligible cow-days for per-cow-day KPI",
+        "actual versus reference/estimated inputs"
       ],
-      "compare_or_check": "Show arithmetic and assumptions; distinguish purchase costs from consumed-feed costs.",
+      "compare_or_check": "Label the total difference and the per-cow-day KPI separately. Divide by known cow-days only; all derived values are calculations, not sensor measurements. Never use reference prices as actual farm payments.",
       "not_equivalent_to": "Net farm profit; labor, rent and other costs are not included.",
-      "fictional_example": "USD 12,000 matched milk revenue − USD 7,500 feed cost = USD 4,500 IOFC.",
+      "fictional_example": "USD 12,000 matched milk revenue − USD 7,500 feed cost = USD 4,500 for the period; with 1,000 eligible cow-days, USD 4.50/cow/day calculated IOFC.",
       "sources": [
         "project"
       ],

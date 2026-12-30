@@ -2,7 +2,7 @@
 
 Find a term you see in your records, learn what it means, and find out what else you need to trust it. The examples are fictional, and not farm recommendations. [Machine-readable dictionary](farm-data-dictionary.json) · [How to interpret your own export](semantic-layer.md).
 
-Vendor field names below are candidates, not automatic mappings. Confirm your farm’s item definitions, units and dates.
+This is a farmer-facing view of shared concepts, not a new engine schema. Vendor field names are candidates, not automatic mappings. Confirm your farm’s item definitions, units and dates.
 
 ## Cow records
 
@@ -10,7 +10,7 @@ Vendor field names below are candidates, not automatic mappings. Confirm your fa
 |---|---|---|---|
 | Barn number | The farm’s label for an animal. | Preserve leading zeros; match within the same herd/source with birth date. | Official ID or proof of identity across farms. |
 | Days in milk (DIM) | Days reported since the start of the current lactation. | Compare on matching cutoff and lactation definition; if computing date difference, label the convention. | Days open, age, or duration of pregnancy. |
-| Lactation number | The current lactation sequence reported by the herd software. | Check whether heifers or non-milking cows use special codes. | Age or number of calves. |
+| Lactation number | The current lactation sequence reported by the herd software. | Check whether heifers or non-milking cows use special codes. | Age, number of calves, or number of completed lactations. |
 | Reported reproductive status | The software’s current reproductive label or code. | Use the code legend; compare against chronological events. | A new pregnancy exam or confirmed current biological state. |
 | Body weight | A measured or reported animal weight. | Compare same weigh conditions/method; label estimates. | Feed weight or group weight. |
 
@@ -19,20 +19,20 @@ Vendor field names below are candidates, not automatic mappings. Confirm your fa
 | Term | What it means | What to check | Do not confuse with |
 |---|---|---|---|
 | Milk per milking | Milk amount recorded for one milking. | Sum distinct complete milkings in the same day only with known coverage. | 24-hour yield, expected yield, or bulk tank milk. |
-| Daily milk yield | Milk amount over a defined 24-hour reporting window. | Compare like windows; disclose missing milkings and calculation method. | Last test-day milk, one milking or farm shipments. |
+| Daily milk yield | Milk amount over a defined 24-hour reporting window. | Compare like windows; disclose missing milkings and calculation method. A value named MILK or milk_yield is not necessarily daily; distinguish record type and time window. | Last test-day milk, one milking or farm shipments. |
 | Test-day milk (MILK) | Reported milk yield for a milk test day. | Compare only known test dates and methods; do not call it today’s output. | Live meter value or latest daily yield. |
-| Milk fat % | Fat concentration in a milk sample or reported milk result. | Compare like samples; use milk-mass weighting when computing pooled concentration. | Pounds of fat produced or fraction without scale. |
-| Milk protein % | Protein concentration on the reported basis. | Check definition and basis before comparing; use milk-mass weighting for pooling. | Protein mass, or true and crude protein interchangeably. |
-| Somatic cell count (SCC) | Cells reported in a measured or estimated milk sample. | Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. | Electrical conductivity, mastitis diagnosis, or linear score. |
+| Milk fat % | Fat concentration in a milk sample or reported milk result. | Compare like samples; use milk-mass weighting when computing pooled concentration. | Fat yield (mass per test day or lactation), or fraction without scale. |
+| Milk protein % | Protein concentration on the reported basis. | Check definition and basis before comparing; use milk-mass weighting for pooling. | Protein mass or lactation yield, or true and crude protein interchangeably. |
+| Somatic cell count (SCC) | Cells reported in a measured or estimated milk sample. | Multiply by 1,000 only when source explicitly reports thousands; compare same sample scope and method. Keep composite, quarter and bulk sample scopes separate; a linear/log score is a transformed value, not a count. | Electrical conductivity, mastitis diagnosis, or linear score. |
 | Milk conductivity | How readily the milk conducts electricity, as reported by the instrument. | Compare same method, site and temperature basis; a conversion requires declared units. | Measured SCC or a confirmed infection. |
 
 ## Collars & sensors
 
 | Term | What it means | What to check | Do not confuse with |
 |---|---|---|---|
-| Rumination duration | Time the device estimates the cow spent ruminating. | Compare like windows and device methods; missing blocks are not zero minutes. | Direct observed chewing, activity index or a diagnosis. |
-| Activity index | A device’s reported activity score or index. | Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes. | Step count, physical duration or activity scores from another brand. |
-| Animal temperature | Temperature at the device’s specified body location. | Convert F/C only with declared unit; compare same site and method. | Ambient temperature or another body site. |
+| Rumination duration | Time the device estimates the cow spent ruminating. | Compare like windows and device methods; missing blocks are not zero minutes. | Direct observed chewing, activity index, deviation from baseline, or a diagnosis. |
+| Activity index | A source-specific activity count, score or index; the name alone does not establish the measured quantity. | Compare only the documented scale and compatible device/version; do not convert unknown scores to minutes. | Step count, activity duration, or another vendor scale without demonstrated equivalence. |
+| Animal temperature | Temperature at the device’s specified body location. | Convert F/C only with declared unit; compare same site and method. Reticular, rumen, ear and skin measurements must keep their individual sites. | Ambient temperature or another body site. |
 | Air temperature | Air temperature measured at a known location. | Match location/time and measurement basis. | Animal body temperature. |
 | Relative humidity | Relative humidity at a measured location and time. | Confirm 0–1 fraction vs 0–100 percent; match sensor/location and time. | Absolute humidity or a heat-stress diagnosis. |
 
@@ -43,9 +43,9 @@ Vendor field names below are candidates, not automatic mappings. Confirm your fa
 | Feed weight as fed | Feed weight including its moisture. | Keep delivery, offered, refusals and consumption separate. | Dry matter intake or feed actually eaten. |
 | Dry matter fraction | The fraction of feed mass remaining after water is removed. | Multiply matched as-fed mass by fraction; mark estimates and do not transfer unmatched sample. | As-fed mass, nutrient concentration or dry matter intake. |
 | Dry matter intake (DMI) | Dry mass eaten; measured or estimated for the defined animal/group and interval. | Only divide a group total by an eligible group denominator for a labeled group average. | Feed delivered, feed offered, or individual cow intake inferred from pen mean. |
-| Feed unit price | A rate from a feed contract or invoice for a specified quantity and basis. | Match contract quantity, price basis and effective period; distinguish short ton and metric tonne. | Cash paid, delivered amount, or price from a draft amendment. |
-| Milk revenue | Revenue recorded on a milk statement for a stated period. | Match period and population before comparison to feed cost; clarify gross vs net. | Milk volume, margin, profit or forecast. |
-| Income over feed cost | A calculation of milk revenue less feed cost for matching scope and period. | Show arithmetic and assumptions; distinguish purchase costs from consumed-feed costs. | Net farm profit; labor, rent and other costs are not included. |
+| Feed unit price | A rate from a feed contract or invoice for a specified quantity and basis. | Match contract quantity, price basis and effective period; distinguish short ton and metric tonne. An ingredient usage report cost total is not a unit rate. | Cash paid, delivered amount, or price from a draft amendment. |
+| Milk revenue | Revenue recorded on a milk statement for a stated period. | Match period and population before comparison to feed cost; clarify gross vs net. A price rate multiplied by a shipment quantity is calculated revenue, not proof of payment. | Milk volume, margin, profit or forecast. |
+| Income over feed cost | Milk revenue less feed cost for the same scope and period; the management KPI divides that difference by cow-days in the period. | Label the total difference and the per-cow-day KPI separately. Divide by known cow-days only; all derived values are calculations, not sensor measurements. Never use reference prices as actual farm payments. | Net farm profit; labor, rent and other costs are not included. |
 
 ## References
 
