@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://danieloleary.github.io/second-cow/sitemap.xml

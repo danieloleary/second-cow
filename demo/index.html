@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Second Cow reference brain, running in your browser. Drop in your herd export, or use the example herd, and get the morning brief. Files stay on this device.">
 <title>Second Cow | The open brain demo</title>
+<link rel="canonical" href="https://danieloleary.github.io/second-cow/demo/">
+<meta property="og:title" content="Second Cow: the open brain demo">
+<meta property="og:description" content="Drop in your herd export and get the morning brief, right in your browser. Your files never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danieloleary.github.io/second-cow/demo/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Second Cow Reference Brain","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"An open reference brain that reads a dairy herd export and writes the morning brief: checked open cows, waiting checks, hoof rechecks, and repeat breeders.","license":"https://opensource.org/licenses/MIT"}</script>
 <style>
 :root{ --barn-green:#1B5D33; --green-deep:#0B301D; --marigold:#F6940B; --barn-red:#B84127; --cream:#FBEED2; --ink:#0B301D; --cream-2:#FFF8E9; --green-soft:#E4EDDF; }
 *{box-sizing:border-box}
@@ -61,6 +67,7 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
 a:focus-visible,button:focus-visible,.drop:focus-visible,.navitem:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sidebar a:focus-visible,.sidebar button:focus-visible{outline-color:var(--cream)}
 a:hover{text-decoration:underline}
+@media print{ .sidebar,#load,#anywhere,.cta,.printbtn,footer{display:none!important} .shell{display:block} main{max-width:none;padding:0} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc} }
 @media (max-width:720px){
   .shell{flex-direction:column}
   .sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 10px;gap:4px}
@@ -96,7 +103,7 @@ a:hover{text-decoration:underline}
 <main>
 <p class="eyebrow">Live demo</p>
 <h1>Your morning brief, from your own records.</h1>
-<p class="lede">This page is the simple brain, running here in your browser. Drop in the three files your herd software already exports, or start with the example herd. You get the morning brief: what is checked open, what is waiting, what needs a hoof look, in cow names.</p>
+<p class="lede">The simple brain, running in your browser. The example herd is already loaded below. Drop in your own export and the brief becomes yours: checked open, waiting, hoof rechecks, repeat breeders, in cow names.</p>
 
 <div class="card" id="load">
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose your export files">
@@ -112,7 +119,7 @@ a:hover{text-decoration:underline}
 
 <section id="brief" hidden aria-live="polite"></section>
 
-<div class="card">
+<div class="card" id="anywhere">
 <h2><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Run it anywhere</h2>
 <p>The same brain is one small file with no dependencies. It runs on this page, from the command line, in your own cloud, or inside your own app. The code is open, MIT licensed, like the rest of this repo. A remixable Lovable version is next.</p>
 <p style="margin-top:12px"><a class="btn btn-file" href="brain.js"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Get brain.js</a></p>
@@ -185,8 +192,13 @@ a:hover{text-decoration:underline}
     } else if (r.checkedOpen.length) {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' + r.checkedOpen.length +
         ' cows</p><p>Checked open after their last breeding. None is more than 150 days past calving, so no money estimate is printed.</p></div>';
+    } else {
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">0 cows</p><p>No cow in this record was checked open after her last breeding. Nothing is costing you here today.</p></div>';
     }
 
+    if (!r.waiting.length) {
+      html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p class="num">0 cows</p><p>Every bred cow in this record has had her check. Nothing is waiting.</p></div>';
+    }
     if (r.waiting.length) {
       html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p><span class="num">' + r.overdue.length +
         " overdue</span></p><p>" + r.waiting.length + " cows are waiting. " + r.overdue.length +
@@ -194,17 +206,27 @@ a:hover{text-decoration:underline}
       var top = r.waiting.slice(0, 5);
       html += "<table><tr><th>Cow</th><th>Last bred</th></tr>";
       top.forEach(function (c) {
-        html += "<tr><td>" + esc(c.name ? c.name + " " : "") + "#" + esc(c.num) + "</td><td>" +
+        var story = "Bred " + c.services + (c.services === 1 ? " time" : " times") + " since calving";
+        story += c.daysSinceCalving != null ? " · " + c.daysSinceCalving + " days since calving" : "";
+        story += " · no pregnancy check since her last breeding";
+        html += '<tr class="wrow" tabindex="0" role="button" aria-label="See her story" style="cursor:pointer"><td>' +
+          esc(c.name ? c.name + " " : "") + "#" + esc(c.num) + "</td><td>" +
           esc(fmtDate(c.lastService)) + "</td></tr>";
+        html += '<tr class="wdetail" hidden><td colspan="2" class="detail">' + esc(story) + "</td></tr>";
       });
-      html += "</table></div>";
+      html += '</table><p class="detail">Tap a cow to see her story.</p></div>';
     }
 
     html += '<div class="row">';
+    function nameChips(list) {
+      if (!list.length) return "";
+      var shown = list.slice(0, 12).map(function (c) { return esc(c.name ? c.name + " " : "") + "#" + esc(c.num); }).join(" · ");
+      return '<p class="detail">' + shown + (list.length > 12 ? " · and " + (list.length - 12) + " more" : "") + "</p>";
+    }
     html += '<div class="card"><h2>' + ICON.hoof + 'Hoof rechecks</h2><p class="num">' + r.hoofRechecks.length +
-      ' cows</p><p>Put them first on the next trim list. Each had a lesion at both of her last two checks.</p></div>';
+      ' cows</p><p>Put them first on the next trim list. Each had a lesion at both of her last two checks.</p>' + nameChips(r.hoofRechecks) + '</div>';
     html += '<div class="card"><h2>' + ICON.repeat + 'Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
-      ' cows</p><p>Review their breeding records. Each has been bred at least three times since calving. None has a positive check since her last breeding.</p></div>';
+      ' cows</p><p>Review their breeding records. Each has been bred at least three times since calving. None has a positive check since her last breeding.</p>' + nameChips(r.repeatBreeders) + '</div>';
     html += "</div>";
 
     var notes = [];
@@ -222,7 +244,7 @@ a:hover{text-decoration:underline}
       (notes.length ? notes.map(function (n) { return "<p>" + n + "</p>"; }).join("")
                     : "<p>Nothing was left unmapped or unread. Every row in your files was used.</p>") + "</div>";
 
-    html += '<p><a class="cta" href="../examples/snapshot.html">See the herd snapshot ' + ICON.arrow + "</a></p>";
+    html += '<p><a class="cta" href="../examples/snapshot.html">See the herd snapshot ' + ICON.arrow + '</a> <button class="btn btn-file printbtn" type="button" id="printBtn">Print this brief</button></p>';
     briefEl.innerHTML = html;
     briefEl.hidden = false;
     briefEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -256,13 +278,27 @@ a:hover{text-decoration:underline}
       }
       return getVocab().then(function (vocab) {
         var r = runBrain(found.cows, found.events, vocab);
-        statusEl.textContent = "Your brief is below. Read entirely on this device.";
+        statusEl.textContent = autoMode
+          ? "This is the example herd: 295 cows, 8,631 events. Drop your own files above and the brief becomes yours."
+          : "Your brief is below. Read entirely on this device.";
         render(r);
       });
     }).catch(function () {
       statusEl.textContent = "Something in those files could not be read. The standard export is three CSV files: cows, events, and items.";
     });
   }
+
+  briefEl.addEventListener("click", function (e) {
+    var tr = e.target.closest ? e.target.closest(".wrow") : null;
+    if (tr && tr.nextElementSibling) tr.nextElementSibling.hidden = !tr.nextElementSibling.hidden;
+    if (e.target.id === "printBtn") window.print();
+  });
+  briefEl.addEventListener("keydown", function (e) {
+    var tr = e.target.closest ? e.target.closest(".wrow") : null;
+    if (tr && (e.key === "Enter" || e.key === " ") && tr.nextElementSibling) {
+      e.preventDefault(); tr.nextElementSibling.hidden = !tr.nextElementSibling.hidden;
+    }
+  });
 
   var drop = document.getElementById("drop");
   var picker = document.getElementById("picker");
@@ -278,14 +314,16 @@ a:hover{text-decoration:underline}
   });
   drop.addEventListener("drop", function (e) {
     var files = Array.prototype.slice.call(e.dataTransfer.files || []);
-    if (files.length) run(files);
+    if (files.length) { autoMode = false; run(files); }
   });
+  loadExample();
   picker.addEventListener("change", function () {
     var files = Array.prototype.slice.call(picker.files || []);
-    if (files.length) run(files);
+    if (files.length) { autoMode = false; run(files); }
     picker.value = "";
   });
 
+  var autoMode = true;
   function loadExample() {
     statusEl.textContent = "Loading the example herd...";
     var base = "../examples/simulated-farm/";

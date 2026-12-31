@@ -32,6 +32,8 @@ const cases = [
   ["nothing unmapped in the example herd",
     Object.keys(r.notes.unmapped).length === 0 && r.notes.unreadableDates === 0 &&
     r.notes.orphanEvents === 0 && r.notes.missingBirthDates === 0 && r.notes.duplicateKeys === 0],
+  ["waiting cows carry their story (services, days since calving)",
+    r.waiting.every((c) => typeof c.services === "number" && typeof c.daysSinceCalving === "number")],
   ["first waiting cow is Bonnie Joy #1238, last bred Oct 16",
     r.waiting[0].name === "Bonnie Joy" && r.waiting[0].num === "1238" &&
     brain.isoOf(r.waiting[0].lastService) === "2026-10-16"],
