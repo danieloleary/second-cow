@@ -53,7 +53,8 @@ There is no time window in the standing rule: her last two checks,
 whenever they were.
 
 **Repeat breeders.** Bred three or more times since calving, with no
-positive pregnancy check since her last breeding.
+positive pregnancy check since her last breeding. For a cow with no
+calving on record, count her services from the start of her record.
 
 The lists overlap. A cow can be checked open and a repeat breeder at
 once. State the overlap; never add the lists together.
