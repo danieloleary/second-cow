@@ -258,7 +258,9 @@ function runBrain(cowRows, eventRows, vocab) {
       out.checkedOpen.push(label);
       if (s.daysSinceCalving != null && s.daysSinceCalving > 150) out.checkedOpenMoney.push(label);
     } else if (s.state === "waiting_on_check") {
-      const wait = { ...label, lastService: s.lastService };
+      const wait = { ...label, lastService: s.lastService,
+                     services: s.services, daysSinceCalving: s.daysSinceCalving,
+                     lastCheck: s.lastCheck };
       out.waiting.push(wait);
       const days = asOf - s.lastService;
       if (days > 45) out.overdue.push(wait);
