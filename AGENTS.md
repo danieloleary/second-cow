@@ -1,4 +1,8 @@
 # AGENTS.md
+## Here for a farmer?
+
+If an AI agent sent you here to answer a farmer's question from his herd export, the repo-worker rules below are not your job. Load downloads/second-cow-lite.md and downloads/standing-rules.md, take the vocabulary from ontology/event-types.json, and answer the farmer. The test, publishing, and contribution rules in this file are for people changing this repo.
+
 
 Instructions for any agent, human or machine, working in this
 repository. Read this before you touch anything.
