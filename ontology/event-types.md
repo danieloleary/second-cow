@@ -11,7 +11,7 @@ case and any whitespace at either end. Look up the spelling in the table.
 If there's no match, mark it unmapped and list it in every report
 that uses the record. Never guess the closest match.
 
-[The JSON file](event-types.json) defines 30 canonical types and 74
+[The JSON file](event-types.json) defines 30 canonical types and 75
 accepted spellings. If this page disagrees with the JSON, follow
 the JSON and fix the page in the same change.
 
@@ -41,7 +41,7 @@ The file contains one object.
 | `service` | The record shows she was bred by artificial insemination or natural service. | `ai_service`, `bred`, `breeding`, `insemination`, `service` |
 | `hoof_inspection` | Someone examined her hooves and may have recorded a lesion. | `hoof_exam`, `hoof_inspection` |
 | `calving` | She calved and started a new lactation. | `calving`, `fresh` |
-| `pregnancy_check` | A pregnancy exam was recorded. Only a clear result can support pregnant or checked open. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
+| `pregnancy_check` | A pregnancy exam was recorded. Only a clear result can support pregnant or checked open. | `ok not pregnant`, `open`, `pd (+)`, `preg`, `preg check`, `preg_check`, `pregnancy_check`, `pregnancy_diagnosis` |
 | `exit` | She left the herd through sale, culling or other removal. | `cull`, `exit`, `removal`, `sold` |
 | `diagnosis` | The recorded diagnosis has no more specific type in this table. | `diagnosis` |
 | `heat` | The record shows she was in heat (estrus), whether or not she was bred. | `estrus`, `heat`, `oestrus` |
