@@ -1,5 +1,7 @@
 # Second Cow
 
+A cow can be code. A sales rep works forty accounts. A farmer works four hundred cows, each one a deal moving or quietly dying, and her record is scattered across systems that do not talk to each other, in words no two of them share. Dairy is one of the backbone businesses of the world, and the overlap between dairy science and AI is tiny. Second Cow bridges it: a shared, open layer for herd data, and agents that read it.
+
 Use the AI you already have to understand the herd records you already export. Get a short, source-backed answer, not another dashboard.
 
 1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
@@ -26,7 +28,7 @@ A farmer's record is the farmer's. It never appears here, in any form.
 
 ## What lives here
 
-Our free tools are for workflows a farmer can do with their own records and AI. Use them without a Second Cow subscription. Separately, Second Cow is developing a maintained intelligence service for the dairy business: herd predictions, feed costs, contracts, document intelligence, business follow-up and verified outcomes. The free tools do not require that service.
+Our free tools are for workflows a farmer can do with their own records and AI. Use them without a Second Cow subscription. Separately, a paid service is in the works for the rest of the farm business: feed costs, contracts, paperwork, and follow-ups. The free tools do not require it.
 
 The dictionary is public. The software that models the herd stays private.
 
