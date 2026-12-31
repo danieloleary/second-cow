@@ -3,7 +3,7 @@
 Use the AI you already have to understand the herd records you already export. Get a short, source-backed answer, not another dashboard.
 
 1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
-2. Attach your authorized report or [fictional example workbook](downloads/second-cow-example-herd.xlsx).
+2. Attach your authorized report or [example workbook](downloads/second-cow-example-herd.xlsx).
 3. Ask: “Use Second Cow. What needs my attention today? Show the source rows and separate uncertain records.”
 
 No need to install Python or a separate app. See the [setup guide](docs/use-second-cow-with-ai.md) for platform and data handling details.
@@ -44,7 +44,7 @@ The dictionary is public. The software that models the herd stays private.
 
 Download the [example herd workbook](downloads/second-cow-example-herd.xlsx) and attach it with the skill. It contains 295 invented animal records, 8,631 dated event rows and 11 item definitions. Not a real farm.
 
-Ask: “Which cows warrant a review today? Separate overdue checks from checks due today and cite the records.” The [December 28 example](examples/simulated-farm/brief.md) has 10 checked-open cows, 45 waiting on a check, five overdue and two due on the date, 20 hoof rechecks and 25 repeat breeders. These are software-derived results from fictional records, not measured farm outcomes. The older $683 example was a different illustration and is not the downloadable herd.
+Ask: “Which cows warrant a review today? Separate overdue checks from checks due today and cite the records.” The [December 28 example](examples/simulated-farm/brief.md) has 10 checked-open cows, 45 waiting on a check, five overdue and two due on the date, 20 hoof rechecks and 25 repeat breeders.
 
 ## Developer verification (optional)
 
@@ -87,7 +87,7 @@ and [version history](VERSION_HISTORY.md) for changes and limitations.
 
 Farmers, read the [vocabulary](ontology/event-types.md) and send us
 a difficult cow. Make her up and tell us where our definitions break.
-Read [how to contribute a synthetic case](docs/contribute-data.md).
+Read [how to contribute an example case](docs/contribute-data.md).
 Do not send actual herd records through this repository.
 Builders, run the checker and claim a piece of the [roadmap](ROADMAP.md)
 by pull request. Agents, start with [AGENTS.md](AGENTS.md).
