@@ -17,6 +17,9 @@ or his own rate, his numbers replace these, everywhere.
   cows times rate times days. It is an estimate with the arithmetic showing,
   never a finding.
 - **As of.** The newest date in the record. Nothing is projected past it.
+- **Who the lists cover.** Cows in the herd. An exited cow gets no new
+  work on any list. For a cow with no calving on record, count her
+  services from the start of her record.
 
 One more thing an agent needs on this export shape: the result of a check or
 a hoof exam rides in the events file's detail column (pregnant, not pregnant,
