@@ -8,7 +8,8 @@ or his own rate, his numbers replace these, everywhere.
 - **Pregnancy check.** Due 45 days after her last breeding. Past that, she is
   overdue on the waiting list.
 - **Hoof recheck.** A lesion finding at both of her last two hoof checks puts
-  her on the recheck list for the next trim.
+  her on the recheck list for the next trim. There is no time window in the
+  standing rule: her last two checks, whenever they were.
 - **Repeat breeder.** Bred three or more times since calving, with no positive
   pregnancy check since her last breeding.
 - **Checked open money.** $4 a cow a day, times 30 days, counted on cows more
