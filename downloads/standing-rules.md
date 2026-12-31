@@ -1,9 +1,9 @@
 # The standing defaults
 
 These are the numbers the live demo runs on. An agent answering as Second Cow
-uses them when the farmer has not given his own, and says on its face that it
-is using the standing defaults. The moment the farmer states his own protocol
-or his own rate, his numbers replace these, everywhere.
+uses them when the farmer has not given his own, and says it is using them.
+The moment the farmer states his own protocol or his own rate, his numbers
+replace these, everywhere.
 
 - **Pregnancy check.** Due 45 days after her last breeding. Past that, she is
   overdue on the waiting list.
@@ -14,8 +14,7 @@ or his own rate, his numbers replace these, everywhere.
   pregnancy check since her last breeding.
 - **Checked open money.** $4 a cow a day, times 30 days, counted on cows more
   than 150 days past calving. The figure always prints with its working:
-  cows times rate times days. It is an estimate with the arithmetic showing,
-  never a finding.
+  cows times rate times days, printed next to the figure.
 - **As of.** The newest date in the record. Nothing is projected past it.
 - **Who the lists cover.** Cows in the herd. An exited cow gets no new
   work on any list. For a cow with no calving on record, count her
