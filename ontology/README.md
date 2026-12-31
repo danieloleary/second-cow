@@ -12,7 +12,7 @@ same terms again.
 
 - [Event types](event-types.md) covers 30 events, including breeding,
   pregnancy checks, calving, dry-off and exit. Herd programs use
-  74 spellings for them. [The JSON file](event-types.json) is the
+  75 spellings for them. [The JSON file](event-types.json) is the
   source of truth.
 - [Identity schemes](identity-schemes.md) covers 14 ways to identify
   a cow and when you can use each to match records.

@@ -69,13 +69,14 @@ reconcile and 1 when the checker finds something to review.
 
 ## Known gap
 
-The vocabulary reads "preg_check" and "PD (+)" as pregnancy checks.
-It still does not know "Preg Check" with a space. If your item
-list defines it, the checker reports it as unmapped. If it could be
-a check after her last service, the checker holds back the
+The vocabulary reads "preg_check" and "PD (+)" as pregnancy checks,
+and since 0.4 it knows "Preg Check" with a space too. It still does
+not know "Preg Test". If your item list defines a spelling the
+vocabulary does not know, the checker reports it as unmapped. If it
+could be a check after her last service, the checker holds back the
 "Served and never checked" warning.
-If your system uses "Preg Check", propose the spelling in a pull
-request.
+If your system uses a spelling the vocabulary does not know, propose
+it in a pull request.
 
 ## Clean a private copy (not for public sharing)
 

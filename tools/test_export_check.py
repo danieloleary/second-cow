@@ -88,17 +88,17 @@ class TestSimulatedRows(unittest.TestCase):
         self.service = {"barn_number": "31", "birth_date": "2021-04-15",
                         "date": "2026-03-01", "event_type": "service"}
         self.check_row = dict(self.service, date="2026-04-10", event_type="preg_check")
-        self.items = [{"code": code} for code in ("service", "preg_check", "Preg Check")]
+        self.items = [{"code": code} for code in ("service", "preg_check", "Preg Test")]
 
     def findings(self, cows, events):
         return export_check.check(cows, events, self.items, self.vocab)
 
     def test_unmapped_spelling(self):
-        possible = dict(self.check_row, event_type="Preg Check")
+        possible = dict(self.check_row, event_type="Preg Test")
         findings = self.findings([self.cow], [self.service, possible])
         self.assertEqual(len(findings), 1)
         self.assertIn("unmapped", findings[0])
-        self.assertIn('"Preg Check"', findings[0])
+        self.assertIn('"Preg Test"', findings[0])
         self.assertNotIn("Served and never checked", findings[0])
 
     def test_dates(self):
@@ -150,9 +150,9 @@ class TestSimulatedRows(unittest.TestCase):
 
 
 class TestVocabulary(unittest.TestCase):
-    def test_vocabulary_carries_30_types_and_74_spellings(self):
+    def test_vocabulary_carries_30_types_and_75_spellings(self):
         vocab = export_check.load_vocabulary()
-        self.assertEqual(len(vocab), 74)
+        self.assertEqual(len(vocab), 75)
         self.assertEqual(vocab["insemination"], "service")
         self.assertEqual(vocab["change group"], "pen_move")
         self.assertEqual(vocab["pd (+)"], "pregnancy_check")

@@ -154,11 +154,11 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
 ```json
 {
   "name": "second-cow-event-vocabulary",
-  "version": "0.3",
-  "date": "2026-12-29",
+  "version": "0.4",
+  "date": "2026-12-31",
   "note": "Canonical event types for dairy herd records, with every accepted source spelling. Matching is case-insensitive and ignores surrounding whitespace. A spelling that is not in this file is not forced into a type: it stays visibly unmapped, and a reader must say so rather than report a false absence.",
   "canonical_count": 30,
-  "spelling_count": 74,
+  "spelling_count": 75,
   "event_types": [
     {
       "canonical": "service",
@@ -199,6 +199,7 @@ For a larger fictional workbook, the sample cost illustration is conditional, no
         "open",
         "pd (+)",
         "preg",
+        "preg check",
         "preg_check",
         "pregnancy_check",
         "pregnancy_diagnosis"
