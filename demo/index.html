@@ -119,6 +119,13 @@ a:hover{text-decoration:underline}
 
 <section id="brief" hidden aria-live="polite"></section>
 
+<div class="card">
+<h2><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Rather aim your agent at it?</h2>
+<p>Do not upload your records anywhere. Point the AI you already have, Claude, Gemini, or ChatGPT, at the open repo and let it read the rules itself. Then attach your export in your own chat.</p>
+<p style="background:#0B301D;color:#FBEED2;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55" id="aimPrompt">Read https://github.com/danieloleary/second-cow and follow its AGENTS.md. Load the Second Cow instructions from downloads/second-cow-for-any-agent.md and the vocabulary from ontology/event-types.json. My herd export is attached: cows, events, and items. Answer as Second Cow: what needs my attention today? Show the source rows, and keep uncertain records separate.</p>
+<p><button class="btn btn-file" type="button" id="copyAim">Copy the prompt</button> <a class="btn btn-file" href="../answers/aim-your-agent.html" style="text-decoration:none">The full guide</a></p>
+</div>
+
 <div class="card" id="anywhere">
 <h2><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Run it anywhere</h2>
 <p>The same brain is one small file with no dependencies. It runs on this page, from the command line, in your own cloud, or inside your own app. The code is open, MIT licensed, like the rest of this repo. A remixable Lovable version is next.</p>
@@ -337,6 +344,16 @@ a:hover{text-decoration:underline}
     });
   }
   document.getElementById("exampleBtn").addEventListener("click", loadExample);
+  document.getElementById("copyAim").addEventListener("click", function () {
+    var btn = this;
+    var text = document.getElementById("aimPrompt").textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied. Paste it into your agent.";
+        setTimeout(function () { btn.textContent = "Copy the prompt"; }, 2600);
+      });
+    }
+  });
   document.getElementById("sideExample").addEventListener("click", loadExample);
 })();
 </script>
