@@ -6,17 +6,22 @@
 <meta name="description" content="The Second Cow reference brain, running in your browser. Drop in your herd export, or use the example herd, and get the morning brief. Files stay on this device.">
 <title>Second Cow | The open brain demo</title>
 <style>
-:root{ --barn-green:#1B5D33; --marigold:#F6940B; --barn-red:#B84127; --cream:#FBEED2; --ink:#0B301D; --cream-2:#FFF8E9; --green-soft:#E4EDDF; }
+:root{ --barn-green:#1B5D33; --green-deep:#0B301D; --marigold:#F6940B; --barn-red:#B84127; --cream:#FBEED2; --ink:#0B301D; --cream-2:#FFF8E9; --green-soft:#E4EDDF; }
 *{box-sizing:border-box}
 body{margin:0;font-variant-numeric:tabular-nums;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
-header{background:var(--barn-green);color:var(--cream)}
-.bar{max-width:880px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:10px}
-.bar .brand{font-weight:700;font-size:19px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit}
-.bar nav{margin-left:auto;display:flex;gap:20px}
-.bar nav a{white-space:nowrap;color:var(--cream);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
-a:focus-visible,button:focus-visible,.drop:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.bar a:focus-visible{outline-color:var(--cream)}
-a:hover{text-decoration:underline}
+.shell{display:flex;min-height:100vh}
+/* ---- sidebar, SaaS style ---- */
+.sidebar{width:236px;flex:0 0 236px;background:var(--barn-green);color:var(--cream);position:sticky;top:0;height:100vh;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{font-weight:700;font-size:20px;color:#fff;text-decoration:none;padding:4px 10px 14px;display:block}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:rgba(251,238,210,.75);margin-top:2px}
+.navitem{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border-radius:8px;color:var(--cream);text-decoration:none;font-size:15px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;width:100%}
+.navitem svg{flex:0 0 20px}
+.navitem:hover{background:rgba(251,238,210,.12);text-decoration:none}
+.navitem.active{background:rgba(251,238,210,.18);color:#fff;font-weight:700}
+.navlabel{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(251,238,210,.6);padding:14px 10px 4px}
+.sidefoot{margin-top:auto;font-size:12.5px;color:rgba(251,238,210,.65);padding:10px}
+/* ---- main ---- */
+.mainwrap{flex:1;min-width:0}
 main{max-width:880px;margin:0 auto;padding:28px 20px 8px}
 h1{font-size:34px;line-height:1.15;margin:6px 0 10px}
 p{margin:8px 0;font-size:16.5px}
@@ -24,41 +29,83 @@ p{margin:8px 0;font-size:16.5px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--barn-green);margin:0}
 .card{background:var(--cream-2);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(11,48,29,.12)}
 .card p{margin:4px 0}
-.card h2{margin:0 0 6px;font-size:18px;color:var(--barn-green)}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--barn-green);display:flex;align-items:center;gap:9px}
 .num{font-size:30px;font-weight:700;color:var(--barn-green);white-space:nowrap}
 .detail{font-size:15px}
 .date{font-size:15px}
+.ic{color:var(--barn-green);flex:0 0 auto}
+.moneycard{background:var(--barn-green);color:var(--cream)}
+.moneycard h2{color:#fff}
+.moneycard .num{color:#fff}
+.moneycard .ic{color:var(--marigold)}
 .drop{border:2px dashed rgba(27,93,51,.45);border-radius:12px;padding:26px 18px;text-align:center;cursor:pointer;background:var(--cream)}
 .drop:hover{background:#fdf3da}
 .drop .big{font-size:19px;font-weight:700;color:var(--barn-green)}
-.btn{border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.drop .ic{margin-bottom:6px}
+.btn{border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:9px}
 .btn-marigold{background:var(--marigold);color:var(--ink)}
-.cta{background:var(--barn-red);color:#fff;border-radius:8px;padding:12px 20px;text-decoration:none;font-weight:700;display:inline-block;margin-top:8px}
+.btn-file{background:var(--green-soft);color:var(--green-deep);text-decoration:none}
+.cta{background:var(--barn-red);color:#fff;border-radius:8px;padding:12px 20px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:9px;margin-top:8px}
 .row{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin:14px 0}
 .row .card{flex:1 1 240px;margin:0}
 table{border-collapse:collapse;width:100%;font-size:15.5px}
 td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--green-soft)}
 th{color:var(--barn-green)}
 .status{font-size:15px;min-height:24px}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.chip{display:flex;align-items:center;gap:11px;background:var(--green-soft);border-radius:10px;padding:9px 13px;font-size:15px}
+.chip .ic{color:var(--barn-green)}
+.chip .fname{font-weight:700;word-break:break-all}
+.chip .fmeta{margin-left:auto;color:#41584a;font-size:13.5px;white-space:nowrap}
 footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;color:#41584a}
-@media (max-width:600px){ h1{font-size:28px} .bar nav{gap:12px} .bar nav a{font-size:13.5px} .bar .brand{font-size:17px} .bar{padding:0 14px} .cta{width:100%;text-align:center} .btn{width:100%} }
-@media (max-width:375px){ .bar,.bar nav{gap:6px} .bar{padding:0 6px} .bar nav a{font-size:12px} .bar .brand{font-size:15px} }
+a:focus-visible,button:focus-visible,.drop:focus-visible,.navitem:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sidebar a:focus-visible,.sidebar button:focus-visible{outline-color:var(--cream)}
+a:hover{text-decoration:underline}
+@media (max-width:720px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 10px;gap:4px}
+  .brand{padding:4px 8px;font-size:18px}
+  .brand small{display:none}
+  .navlabel,.sidefoot{display:none}
+  .navitem{width:auto;min-height:40px;padding:6px 9px;font-size:14px}
+  .navitem .txt{display:none}
+  .navitem .txt.keep{display:inline}
+  h1{font-size:28px}
+  .cta{width:100%;justify-content:center}
+  .btn{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="../index.html">Second Cow</a><nav aria-label="Main navigation"><a href="../ontology/event-types.md">Vocabulary</a><a href="../spec/farm-export.md">The spec</a><a href="../tools/README.md">The checker</a></nav></div></header>
-<main>
-<p class="eyebrow">The open reference brain · live demo</p>
-<h1>Your morning brief, from your own records.</h1>
-<p class="lede">This page is the simple brain from the spec, running here in your browser. Drop in the three files your herd software already exports, or start with the example herd. You get the morning brief: what is checked open, what is waiting, what needs a hoof look, in cow names.</p>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="../index.html">Second Cow<small>The open reference brain</small></a>
+  <a class="navitem active" href="#top"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg><span class="txt keep">Morning brief</span></a>
+  <a class="navitem" href="#load"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><span class="txt">Load records</span></a>
+  <button class="navitem" id="sideExample" type="button"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span class="txt">Example herd</span></button>
+  <p class="navlabel">The shared layer</p>
+  <a class="navitem" href="../ontology/event-types.md"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span class="txt">Vocabulary</span></a>
+  <a class="navitem" href="../spec/farm-export.md"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg><span class="txt">The spec</span></a>
+  <a class="navitem" href="../tools/README.md"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span class="txt">The checker</span></a>
+  <p class="navlabel">Run it anywhere</p>
+  <a class="navitem" href="brain.js"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span class="txt">Get brain.js</span></a>
+  <p class="sidefoot">Files stay on this device. Nothing is uploaded.</p>
+</aside>
 
-<div class="card">
+<div class="mainwrap" id="top">
+<main>
+<p class="eyebrow">Live demo</p>
+<h1>Your morning brief, from your own records.</h1>
+<p class="lede">This page is the simple brain, running here in your browser. Drop in the three files your herd software already exports, or start with the example herd. You get the morning brief: what is checked open, what is waiting, what needs a hoof look, in cow names.</p>
+
+<div class="card" id="load">
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose your export files">
+<svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
 <p class="big">Drop your three export files</p>
 <p class="detail">The cows file, the events file, and the items file, as CSV. The brain reads the headers and sorts out which is which.</p>
-<p class="detail"><strong>Files stay on this device. Nothing is uploaded.</strong> The brain runs here, not on a server.</p>
 </div>
-<p style="margin-top:14px"><button class="btn btn-marigold" id="exampleBtn" type="button">Use the example herd</button></p>
+<div class="chips" id="chips"></div>
+<p style="margin-top:14px"><button class="btn btn-marigold" id="exampleBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>Use the example herd</button></p>
 <p class="status" id="status" role="status"></p>
 <input type="file" id="picker" accept=".csv,text/csv" multiple hidden>
 </div>
@@ -66,18 +113,31 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
 <section id="brief" hidden aria-live="polite"></section>
 
 <div class="card">
-<h2>Run it anywhere</h2>
-<p>The same brain is one small file, <a href="brain.js">brain.js</a>, with no dependencies. It runs on this page, from the command line, in your own cloud, or inside your own app. The code is open, MIT licensed, like the rest of this repo. A remixable Lovable version is next.</p>
+<h2><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>Run it anywhere</h2>
+<p>The same brain is one small file with no dependencies. It runs on this page, from the command line, in your own cloud, or inside your own app. The code is open, MIT licensed, like the rest of this repo. A remixable Lovable version is next.</p>
+<p style="margin-top:12px"><a class="btn btn-file" href="brain.js"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Get brain.js</a></p>
 <p>What it never does: no fitted rates, no simulation, no memory between runs, no writing back into your system. It reads the record and says what the record says. The engine that learns stays ours.</p>
 </div>
 </main>
 <footer><p>Second Cow is a project of O'Leary Good, LLC. The ontology and tools are offered for anyone to use, copy, and build on.</p></footer>
+</div>
+</div>
 
 <script src="brain.js"></script>
 <script>
 (function () {
+  var ICON = {
+    check: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    clock: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    hoof: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a6 6 0 0 0 12 0V3"/><path d="M4 3h4"/><path d="M16 3h4"/><path d="M6 21h.01"/><path d="M18 21h.01"/></svg>',
+    repeat: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+    note: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+    file: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+    arrow: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+  };
   var statusEl = document.getElementById("status");
   var briefEl = document.getElementById("brief");
+  var chipsEl = document.getElementById("chips");
   var vocabPromise = null;
 
   function getVocab() {
@@ -118,17 +178,17 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
       ", the newest date in your files</p>";
 
     if (r.checkedOpenMoney.length) {
-      html += '<div class="card"><h2>Checked open</h2><p class="num">' +
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' +
         money(r.moneyPerMonth) + ' a month</p><p>Estimated for ' + r.checkedOpenMoney.length +
         " cows. The estimate covers cows who were checked open after their last breeding and are more than 150 days past calving.</p>" +
         '<p class="detail">' + r.checkedOpenMoney.length + " cows &times; $4 a day &times; 30 days</p></div>";
     } else if (r.checkedOpen.length) {
-      html += '<div class="card"><h2>Checked open</h2><p class="num">' + r.checkedOpen.length +
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' + r.checkedOpen.length +
         ' cows</p><p>Checked open after their last breeding. None is more than 150 days past calving, so no money estimate is printed.</p></div>';
     }
 
     if (r.waiting.length) {
-      html += '<div class="card"><h2>Waiting on a check</h2><p><span class="num">' + r.overdue.length +
+      html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p><span class="num">' + r.overdue.length +
         " overdue</span></p><p>" + r.waiting.length + " cows are waiting. " + r.overdue.length +
         " are overdue and " + r.dueToday.length + " more are due today under the 45-day interval. If your farm checks on a different day, use yours.</p>";
       var top = r.waiting.slice(0, 5);
@@ -141,9 +201,9 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
     }
 
     html += '<div class="row">';
-    html += '<div class="card"><h2>Hoof rechecks</h2><p class="num">' + r.hoofRechecks.length +
+    html += '<div class="card"><h2>' + ICON.hoof + 'Hoof rechecks</h2><p class="num">' + r.hoofRechecks.length +
       ' cows</p><p>Put them first on the next trim list. Each had a lesion at both of her last two checks.</p></div>';
-    html += '<div class="card"><h2>Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
+    html += '<div class="card"><h2>' + ICON.repeat + 'Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
       ' cows</p><p>Review their breeding records. Each has been bred at least three times since calving. None has a positive check since her last breeding.</p></div>';
     html += "</div>";
 
@@ -158,14 +218,11 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
     if (r.notes.missingBirthDates) notes.push(r.notes.missingBirthDates + " cows had no birth date, so no animal key could be formed for them.");
     if (r.notes.duplicateKeys) notes.push(r.notes.duplicateKeys + " cow rows repeated a barn number and birth date already seen; the first row was kept.");
     if (r.reviewRequired) notes.push(r.reviewRequired + " cows were held back for review: their records conflict, and this brain will not guess. They are on no list above.");
-    if (notes.length) {
-      html += '<div class="card"><h2>From the record, said plainly</h2>' +
-        notes.map(function (n) { return "<p>" + n + "</p>"; }).join("") + "</div>";
-    } else {
-      html += '<div class="card"><h2>From the record, said plainly</h2><p>Nothing was left unmapped or unread. Every row in your files was used.</p></div>';
-    }
+    html += '<div class="card"><h2>' + ICON.note + 'From the record, said plainly</h2>' +
+      (notes.length ? notes.map(function (n) { return "<p>" + n + "</p>"; }).join("")
+                    : "<p>Nothing was left unmapped or unread. Every row in your files was used.</p>") + "</div>";
 
-    html += '<p><a class="cta" href="../examples/snapshot.html">See the herd snapshot</a></p>';
+    html += '<p><a class="cta" href="../examples/snapshot.html">See the herd snapshot ' + ICON.arrow + "</a></p>";
     briefEl.innerHTML = html;
     briefEl.hidden = false;
     briefEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -173,15 +230,22 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
 
   function run(files) {
     var found = {};
-    var names = [];
+    var chips = [];
     var reads = files.map(function (f) {
       return f.text().then(function (t) {
         var rows = parseCsv(t);
         var kind = kindOf(rows);
-        if (kind && !found[kind]) { found[kind] = rows; names.push(f.name + " (" + kind + ")"); }
+        if (kind && !found[kind]) {
+          found[kind] = rows;
+          chips.push({ name: f.name, kind: kind, rows: rows.length });
+        }
       });
     });
     return Promise.all(reads).then(function () {
+      chipsEl.innerHTML = chips.map(function (c) {
+        return '<div class="chip">' + ICON.file + '<span class="fname">' + esc(c.name) +
+          '</span><span class="fmeta">' + esc(c.kind) + " · " + c.rows.toLocaleString("en-US") + " rows</span></div>";
+      }).join("");
       if (!found.cows || !found.events) {
         var missing = [];
         if (!found.cows) missing.push("the cows file");
@@ -192,8 +256,7 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
       }
       return getVocab().then(function (vocab) {
         var r = runBrain(found.cows, found.events, vocab);
-        statusEl.textContent = "Read " + names.join(", ") + ". " +
-          found.cows.length + " cow rows, " + found.events.length + " event rows.";
+        statusEl.textContent = "Your brief is below. Read entirely on this device.";
         render(r);
       });
     }).catch(function () {
@@ -223,7 +286,7 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
     picker.value = "";
   });
 
-  document.getElementById("exampleBtn").addEventListener("click", function () {
+  function loadExample() {
     statusEl.textContent = "Loading the example herd...";
     var base = "../examples/simulated-farm/";
     Promise.all(["cows.csv", "events.csv", "items.csv"].map(function (name) {
@@ -234,7 +297,9 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
     })).then(run).catch(function () {
       statusEl.textContent = "The example herd could not be loaded from this page. It lives in examples/simulated-farm in the repo.";
     });
-  });
+  }
+  document.getElementById("exampleBtn").addEventListener("click", loadExample);
+  document.getElementById("sideExample").addEventListener("click", loadExample);
 })();
 </script>
 </body>
