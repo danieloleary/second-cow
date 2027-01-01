@@ -171,6 +171,9 @@ function cowStatus(cow, events, vocab, asOf) {
     if (entries.filter(([k]) => k === "hoof_inspection").length > 1) {
       review.add("She had more than one hoof exam that day. Which came first?");
     }
+    if (entries.filter(([k]) => k === "service").length > 1) {
+      review.add("Multiple services recorded on the same day; verify before counting.");
+    }
   }
 
   if (subsequentService) review.add("She was bred after a positive preg check. Is she still pregnant?");

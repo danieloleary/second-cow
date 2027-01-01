@@ -60,6 +60,24 @@ cases.push(["one of each set-aside reason in the synthetic record",
   tiny.notes.unreadableDates === 1 && tiny.notes.orphanEvents === 1 &&
   tiny.notes.missingBirthDates === 1 && tiny.notes.duplicateKeys === 1]);
 
+// The duplicate-services conformance herd (tools/conformance/
+// 04-duplicate-services): June carries two identical service rows
+// on 2026-03-01 and a positive check on 2026-04-10. cow_status.py
+// holds her for review on the duplicate; the brain, its port, must
+// agree (CODEBASE-AUTOPSY-001 finding 5).
+const june = { barn_number: "31", birth_date: "2021-04-15", name: "June",
+               status: "in_herd", exit_date: "" };
+const juneEvents = [
+  { ...june, date: "2026-03-01", event_type: "service", detail: "AI" },
+  { ...june, date: "2026-03-01", event_type: "service", detail: "AI" },
+  { ...june, date: "2026-04-10", event_type: "preg_check", detail: "pregnant" },
+];
+const juneStatus = brain.cowStatus(june, juneEvents, vocab, brain.parseDate("2026-04-15"));
+cases.push(["duplicate services hold June for review, as cow_status.py holds her",
+  juneStatus.state === "review_required" &&
+  juneStatus.reviewReasons.includes(
+    "Multiple services recorded on the same day; verify before counting.")]);
+
 let failed = 0;
 for (const [name, ok] of cases) {
   console.log(`${ok ? "ok" : "FAIL"} - ${name}`);
