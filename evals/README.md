@@ -10,7 +10,7 @@ from the repo root and do the live checks below.
 node evals/run_evals.js
 ```
 
-The runner checks the demo against the simulated herd and three
+The runner checks the demo against the simulated herd and seven
 invented records. It checks that each refusal has all four fields.
 It prints a checklist and exits with code 1 if any check fails.
 
