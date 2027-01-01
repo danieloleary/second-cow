@@ -35,6 +35,8 @@ p{margin:8px 0;font-size:16.5px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--barn-green);margin:0}
 .card{background:var(--cream-2);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(11,48,29,.12)}
 .card p{margin:4px 0}
+.readout h3{margin:10px 0 0;font-size:16px}
+.readout .detail{padding-left:16px;overflow-wrap:anywhere}
 .card h2{margin:0 0 6px;font-size:18px;color:var(--barn-green);display:flex;align-items:center;gap:9px}
 .num{font-size:30px;font-weight:700;color:var(--barn-green);white-space:nowrap}
 .detail{font-size:15px}
@@ -191,6 +193,47 @@ a:hover{text-decoration:underline}
     html += '<p class="date">Morning brief · as of ' + esc(fmtDate(r.asOf)) +
       ", the newest date in your files</p>";
 
+    var counts = r.readout;
+    var notes = r.notes;
+    function count(n, noun) {
+      return n.toLocaleString("en-US") + " " + noun + (n === 1 ? "" : "s");
+    }
+    function readLine(total, used, noun) {
+      return "<p>" + count(total, noun) + " read" +
+        (used === total ? "" : ", " + used.toLocaleString("en-US") + " used") + ".</p>";
+    }
+
+    html += '<div class="card readout"><h2>' + ICON.note + 'What the brain read</h2><h3>Read</h3>';
+    if (counts.cowsRead || counts.eventsRead) {
+      html += readLine(counts.cowsRead, counts.cowsKept, "cow");
+      html += readLine(counts.eventsRead, counts.eventsUsed, "event");
+    } else {
+      html += "<p>No cows or events were read.</p>";
+    }
+
+    var aside = "";
+    if (counts.unmappedRows) {
+      aside += "<p>" + count(counts.unmappedRows, "row") + " had an event spelling the brain did not recognize.</p>";
+      Object.keys(notes.unmapped).sort().forEach(function (code) {
+        aside += '<p class="detail">&ldquo;' + esc(code) + "&rdquo; (" + count(notes.unmapped[code], "row") + ").</p>";
+      });
+    }
+    if (notes.unreadableDates) aside += "<p>" + count(notes.unreadableDates, "event date") + " could not be read.</p>";
+    if (notes.orphanEvents) aside += "<p>" + count(notes.orphanEvents, "event") + " named a cow who is not in the cows file.</p>";
+    if (notes.missingBirthDates) aside += "<p>" + count(notes.missingBirthDates, "cow") + " had no birth date.</p>";
+    if (notes.duplicateKeys) aside += "<p>" + count(notes.duplicateKeys, "cow row") + " repeated a barn number and birth date already seen. The first row was kept.</p>";
+    html += "<h3>Set aside</h3>" + (aside || "<p>Nothing was set aside.</p>");
+
+    html += "<h3>Needs review</h3><p>";
+    if (r.reviewRequired) {
+      html += count(r.reviewRequired, "cow") + (r.reviewRequired === 1
+        ? " was held back for review. She is on no list above."
+        : " were held back for review. They are on no list above.");
+    } else {
+      html += "No cows need review.";
+    }
+    html += "</p></div>";
+
     if (r.checkedOpenMoney.length) {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' +
         money(r.moneyPerMonth) + ' a month</p><p>Estimated for ' + r.checkedOpenMoney.length +
@@ -235,21 +278,6 @@ a:hover{text-decoration:underline}
     html += '<div class="card"><h2>' + ICON.repeat + 'Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
       ' cows</p><p>Review their breeding records. Each has been bred at least three times since calving. None has a positive check since her last breeding.</p>' + nameChips(r.repeatBreeders) + '</div>';
     html += "</div>";
-
-    var notes = [];
-    var un = Object.keys(r.notes.unmapped).sort();
-    un.forEach(function (code) {
-      notes.push("Event spelling left unmapped: &ldquo;" + esc(code) + "&rdquo; (" +
-        r.notes.unmapped[code] + " rows). It is reported, not dropped, and never guessed.");
-    });
-    if (r.notes.unreadableDates) notes.push(r.notes.unreadableDates + " event rows had dates this brain could not read.");
-    if (r.notes.orphanEvents) notes.push(r.notes.orphanEvents + " event rows named a cow who is not in the cows file.");
-    if (r.notes.missingBirthDates) notes.push(r.notes.missingBirthDates + " cows had no birth date, so no animal key could be formed for them.");
-    if (r.notes.duplicateKeys) notes.push(r.notes.duplicateKeys + " cow rows repeated a barn number and birth date already seen; the first row was kept.");
-    if (r.reviewRequired) notes.push(r.reviewRequired + " cows were held back for review: their records conflict, and this brain will not guess. They are on no list above.");
-    html += '<div class="card"><h2>' + ICON.note + 'From the record</h2>' +
-      (notes.length ? notes.map(function (n) { return "<p>" + n + "</p>"; }).join("")
-                    : "<p>Nothing was left unmapped or unread. Every row in your files was used.</p>") + "</div>";
 
     html += '<p><a class="cta" href="../examples/snapshot.html">See the herd snapshot ' + ICON.arrow + '</a> <button class="btn btn-file printbtn" type="button" id="printBtn">Print this brief</button></p>';
     briefEl.innerHTML = html;
