@@ -271,6 +271,13 @@ function runBrain(cowRows, eventRows, vocab) {
   }
   out.waiting.sort((a, b) => a.lastService - b.lastService);
   out.moneyPerMonth = out.checkedOpenMoney.length * 4 * 30;
+  out.readout = {
+    cowsRead: cowRows.length,
+    eventsRead: eventRows.length,
+    cowsKept: cows.size,
+    eventsUsed: eventRows.length - notes.orphanEvents,
+    unmappedRows: Object.values(notes.unmapped).reduce((sum, count) => sum + count, 0),
+  };
   return out;
 }
 

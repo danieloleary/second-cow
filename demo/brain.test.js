@@ -37,11 +37,33 @@ const cases = [
   ["first waiting cow is Bonnie Joy #1238, last bred Oct 16",
     r.waiting[0].name === "Bonnie Joy" && r.waiting[0].num === "1238" &&
     brain.isoOf(r.waiting[0].lastService) === "2026-10-16"],
+  ["295 cows read", r.readout.cowsRead === 295],
+  ["8,631 events read", r.readout.eventsRead === 8631],
+  ["295 cows kept", r.readout.cowsKept === 295],
+  ["8,631 events used", r.readout.eventsUsed === 8631],
+  ["0 unmapped rows", r.readout.unmappedRows === 0],
 ];
+
+// Synthetic record with one row for each reason to set a row aside.
+const cow = { barn_number: "1", birth_date: "2022-01-01" };
+const event = { ...cow, date: "2026-01-01", event_type: "service" };
+const tiny = brain.runBrain(
+  [cow, { ...cow, birth_date: "" }, { ...cow }],
+  [{ ...event, event_type: "unknown" }, { ...event, date: "unreadable" },
+   { ...event, barn_number: "2" }],
+  vocab
+);
+cases.push(["one of each set-aside reason in the synthetic record",
+  tiny.readout.cowsRead === 3 && tiny.readout.cowsKept === 1 &&
+  tiny.readout.eventsRead === 3 && tiny.readout.eventsUsed === 2 &&
+  tiny.readout.unmappedRows === 1 && tiny.notes.unmapped.unknown === 1 &&
+  tiny.notes.unreadableDates === 1 && tiny.notes.orphanEvents === 1 &&
+  tiny.notes.missingBirthDates === 1 && tiny.notes.duplicateKeys === 1]);
+
 let failed = 0;
 for (const [name, ok] of cases) {
   console.log(`${ok ? "ok" : "FAIL"} - ${name}`);
   if (!ok) failed++;
 }
 if (failed) { console.error(`${failed} case(s) failed`); process.exit(1); }
-console.log(`${cases.length} cases, all agree with the published brief.`);
+console.log(`${cases.length} cases, all passed.`);
