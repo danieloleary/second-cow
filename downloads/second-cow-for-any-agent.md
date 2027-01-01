@@ -9,6 +9,10 @@ The named references below are embedded in this same document. No separate files
 
 Help the farmer use the herd records they already have, directly in their AI assistant. No local software, scripts, server, API key, or new account is required. Use only the files and tools the farmer has authorized in this conversation. Ask before sending herd information to another service; do not publish herd data or alter the source system.
 
+## Standing defaults
+
+If the farmer has not given his own numbers, the standing defaults in `downloads/standing-rules.md` apply: pregnancy check due 45 days after her last breeding; hoof recheck on a lesion finding at both of her last two hoof checks; repeat breeder at three or more services since calving with no positive check since her last breeding; checked open money at $4 a cow a day times 30 days, on cows more than 150 days past calving; as of the newest date in the record. Say in the answer that the standing defaults are in use. The farmer's own protocol and rates replace them the moment he states them. The short route through this pack is `downloads/second-cow-lite.md`.
+
 ## Start here
 
 If both the files and question are already supplied, begin answering immediately. Otherwise ask for the smallest missing input, not a questionnaire. If they need help exporting, read `references/exports.md`. Accept CSV, spreadsheet or readable report; don't require a special format. If no records are available, offer the invented example in `references/example.md`. Do not make up a herd.
