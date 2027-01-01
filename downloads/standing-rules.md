@@ -5,8 +5,8 @@ uses them when the farmer has not given his own, and says it is using them.
 The moment the farmer states his own protocol or his own rate, his numbers
 replace these, everywhere.
 
-- **Pregnancy check.** Due 45 days after her last breeding. Past that, she is
-  overdue on the waiting list.
+- **Pregnancy check.** Due 45 days after her last breeding. On the 45th day she is
+  due today. Past that, she is overdue on the waiting list.
 - **Hoof recheck.** A lesion finding at both of her last two hoof checks puts
   her on the recheck list for the next trim. There is no time window in the
   standing rule: her last two checks, whenever they were.

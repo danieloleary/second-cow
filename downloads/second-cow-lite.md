@@ -41,7 +41,7 @@ next to the figure.
 
 **Waiting on a check.** Bred, with no pregnancy check recorded after her
 last breeding. Due 45 days after that breeding under the standing
-defaults; past due is overdue. Longest waiting first.
+defaults. On the 45th day she is due today; past due is overdue. Longest waiting first.
 
 **Hoof rechecks.** A lesion finding at both of her last two hoof checks.
 No time window: her last two checks, whenever they were.
