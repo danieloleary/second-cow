@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const brain = require("../demo/brain.js");
-const { farm, figures, overlap, uncertain, refusals } = require("./cases.js");
+const { farm, figures, overlap, openHoof, waitingRepeat, uncertain, refusals } = require("./cases.js");
 
 let total = 0;
 let failed = 0;
@@ -42,13 +42,18 @@ for (const [name, actual, expected] of checks) {
 }
 check("Nothing set aside", () => assert.deepEqual(herd.notes, figures.notes));
 
-check(`Checked open and repeat breeders share ${overlap.both} cows, ${overlap.distinct} different cows in all`, () => {
-  const open = new Set(herd.checkedOpen.map(cow => cow.key));
-  const repeat = new Set(herd.repeatBreeders.map(cow => cow.key));
-  const both = [...open].filter(key => repeat.has(key)).length;
-  const distinct = new Set([...open, ...repeat]).size;
-  assert.deepEqual({ both, distinct }, overlap);
-});
+function checkOverlap(name, first, second, expected) {
+  check(`${name} share ${expected.both} cows, ${expected.distinct} different cows in all`, () => {
+    const a = new Set(first.map(cow => cow.key));
+    const b = new Set(second.map(cow => cow.key));
+    const both = [...a].filter(key => b.has(key)).length;
+    const distinct = new Set([...a, ...b]).size;
+    assert.deepEqual({ both, distinct }, expected);
+  });
+}
+checkOverlap("Checked open and repeat breeders", herd.checkedOpen, herd.repeatBreeders, overlap);
+checkOverlap("Checked open and hoof rechecks", herd.checkedOpen, herd.hoofRechecks, openHoof);
+checkOverlap("Waiting and repeat breeders", herd.waiting, herd.repeatBreeders, waitingRepeat);
 
 for (const test of uncertain) {
   check(test.name, () => {
