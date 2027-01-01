@@ -1,0 +1,42 @@
+name: CI
+
+# CODEBASE-AUTOPSY-001 finding 2: until this workflow, every suite in
+# this repo ran only when a lane or a human ran it locally, and a red
+# suite could sit unnoticed (the private repo's RTR-520 is the proof
+# of the cost). These are the suites that exist today, in the repo's
+# own shapes. If a suite grows a tier that cannot run here, scope it
+# out in this file with the gap named, never silently.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  demo-and-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Demo brain tests
+        run: node demo/brain.test.js
+      - name: Demo adversarial tests
+        run: node demo/adversarial.test.js
+      - name: Demo network policy tests
+        run: node demo/network.test.js
+      - name: Evals
+        run: node evals/run_evals.js
+
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tool tests
+        working-directory: tools
+        run: python -m unittest discover -s . -p "test_*.py"
+      - name: Conformance cases
+        run: python tools/conformance/run_conformance.py
