@@ -120,7 +120,7 @@ function cowStatus(cow, events, vocab, asOf) {
   let exited = left != null && left <= asOf;
   if (cow && left == null && ["exited", "sold", "culled", "dead"]
       .includes(String(cow.status || "").toLowerCase())) {
-    review.add("Cow is marked exited but the exit date is unknown.");
+    review.add("Her record says she left the herd. Check the exit date.");
   }
   let calving = null, lastService = null, lastCheck = null;
   let dryOff = null, loss = null, positiveCheck = null;
@@ -134,7 +134,7 @@ function cowStatus(cow, events, vocab, asOf) {
           kinds.has("dry_off") || kinds.has("abortion") || kinds.has("pregnancy_loss"))) ||
         ((kinds.has("abortion") || kinds.has("pregnancy_loss")) &&
           (kinds.has("service") || kinds.has("pregnancy_check") || kinds.has("dry_off")))) {
-      review.add("Conflicting lifecycle events on the same day.");
+      review.add("Her records disagree on the same date.");
     }
     if (kinds.has("calving")) {
       calving = when; services = 0;
@@ -150,7 +150,7 @@ function cowStatus(cow, events, vocab, asOf) {
       else if (kind === "abortion" || kind === "pregnancy_loss") {
         loss = when; positiveCheck = null; subsequentService = false;
       } else if (kind === "do_not_breed") {
-        review.add("Do-not-breed decision recorded; confirm current plan.");
+        review.add("She’s marked do not breed. Is that still the plan?");
       }
     }
     if (kinds.has("pregnancy_check")) {
@@ -158,9 +158,9 @@ function cowStatus(cow, events, vocab, asOf) {
       lastCheck = when;
       result = values.size === 1 ? [...values][0] : "";
       if (lastService === when) {
-        review.add("Pregnancy check and service on the same day; their order is unknown.");
+        review.add("She was bred and checked on the same day. Which came first?");
       }
-      if (values.size !== 1) review.add("Conflicting pregnancy check results on the same day.");
+      if (values.size !== 1) review.add("Her pregnancy checks disagree on the same date.");
       else if (result === "pregnant") {
         positiveCheck = when;
         if (lastService != null && when > lastService) subsequentService = false;
@@ -169,22 +169,22 @@ function cowStatus(cow, events, vocab, asOf) {
       }
     }
     if (entries.filter(([k]) => k === "hoof_inspection").length > 1) {
-      review.add("Multiple hoof exams on the same day; chronology is unresolved.");
+      review.add("She had more than one hoof exam that day. Which came first?");
     }
   }
 
-  if (subsequentService) review.add("Service after a positive check without resolving evidence.");
+  if (subsequentService) review.add("She was bred after a positive preg check. Is she still pregnant?");
   if (loss != null && (lastService == null || loss >= lastService)) {
-    review.add("Pregnancy loss recorded; resolve the current reproductive status.");
+    review.add("Pregnancy loss on record. Check where she stands now.");
   }
   if (dryOff != null && lastService != null && dryOff >= lastService) {
     if (lastCheck == null || lastCheck > dryOff || result !== "pregnant") {
-      review.add("Dry-off and pregnancy evidence do not reconcile.");
+      review.add("Her dry-off date and pregnancy record don’t line up.");
     }
   }
   if (lastCheck != null && (lastService == null || lastCheck >= lastService) &&
       result !== "not pregnant" && result !== "pregnant") {
-    review.add("Pregnancy check has no recognized result.");
+    review.add("Pregnancy result unclear. Check the record.");
   }
 
   let state;

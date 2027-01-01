@@ -1,36 +1,32 @@
 # Second Cow
 
-A cow can be code. A sales rep works forty accounts. A farmer works four hundred cows, each one a deal moving or quietly dying, and her record is scattered across systems that do not talk to each other, in words no two of them share. Dairy is one of the backbone businesses of the world, and the overlap between dairy science and AI is tiny. Second Cow bridges it: a shared, open layer for herd data, and agents that read it.
+The vet’s pulling in. Which cows are due for a preg check?
 
-Use the AI you already have to understand the herd records you already export. Get a short, source-backed answer, not another dashboard.
+Second Cow gives your AI the herd dictionary and rules to show you who’s due and the rows behind each answer.
 
 1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
-2. Attach your authorized report or [example workbook](downloads/second-cow-example-herd.xlsx).
+2. Attach a report you have permission to use or the [example workbook](downloads/second-cow-example-herd.xlsx).
 3. Ask: “Use Second Cow. What needs my attention today? Show the source rows and separate uncertain records.”
 
-No need to install Python or a separate app. See the [setup guide](docs/use-second-cow-with-ai.md) for platform and data handling details.
+No extra app needed. See the [setup guide](docs/use-second-cow-with-ai.md) for file and privacy settings.
+
+## Borrow our herd
+
+The [example workbook](downloads/second-cow-example-herd.xlsx) has 295 invented animal records, 8,631 dated event rows and 11 item definitions.
+
+In the [December 28 example](examples/simulated-farm/brief.md), 10 cows checked open and 45 were waiting on a check. Of those waiting, five were overdue and two were due that day. The list also had 20 hoof rechecks and 25 repeat breeders.
 
 ## One record per cow
 
-Her milk weights are in the parlor software. Her breedings are in
-the herd software. The vet has the pregnancy check in a notebook.
-You saw her this morning. How much of that can you see in one place?
-
-Keep the software you trust. Second Cow's agents read the files it
-already exports, join the records by cow and hand you a short
-morning list. Which cows are actually open? Who's due for a check?
-What would it cost to wait another month to breed her?
+A sales rep has forty accounts. You’ve got four hundred cows. Pick one.
+Second Cow joins her milk weights, breedings and preg checks in one place.
 
 In 2025 the US averaged 9.50 million milk cows and counted 23,609
 licensed dairy herds ([USDA Milk Production, February 20, 2026](https://esmis.nal.usda.gov/sites/default/release-files/795784/mkpr0226.pdf)).
 
-A farmer's record is the farmer's. It never appears here, in any form.
+## What’s free?
 
-## What lives here
-
-Our free tools are for workflows a farmer can do with their own records and AI. Use them without a Second Cow subscription. Separately, a paid service is in the works for the rest of the farm business: feed costs, contracts, paperwork, and follow-ups. The free tools do not require it.
-
-The dictionary is public. The software that models the herd stays private.
+The dictionary and tools are free. The herd model stays private. We’re working on a paid service for feed costs, contracts, paperwork and follow-ups.
 
 - [Farm data dictionary](ontology/farm-data-dictionary.md) and [interpret your data](ontology/semantic-layer.md) help map your columns and sensor values.
 - [ontology/](ontology/) defines cow events and the ways to name a cow.
@@ -40,61 +36,46 @@ The dictionary is public. The software that models the herd stays private.
 - [tools/](tools/) has a DairyComp 305 importer, a checker, a cleaner,
   cow status functions and a morning worklist. All run on your computer.
 - [docs/](docs/) explains how we check our numbers.
-- [ROADMAP.md](ROADMAP.md) shows what's coming and where you can pitch in.
 
-## Try it on an invented herd
+## Want to test the checker?
 
-Download the [example herd workbook](downloads/second-cow-example-herd.xlsx) and attach it with the skill. It contains 295 invented animal records, 8,631 dated event rows and 11 item definitions. Not a real farm.
-
-Ask: “Which cows warrant a review today? Separate overdue checks from checks due today and cite the records.” The [December 28 example](examples/simulated-farm/brief.md) has 10 checked-open cows, 45 waiting on a check, five overdue and two due on the date, 20 hoof rechecks and 25 repeat breeders.
-
-## Developer verification (optional)
-
-You need Python 3 and nothing else. From the `tools/` folder, run
-the checker on the small herd whose files agree.
+From `tools/`, use Python 3 to check the herd whose files agree.
 
 ```
 python3 export_check.py fixtures/herd_ok/cows.csv fixtures/herd_ok/events.csv fixtures/herd_ok/items.csv
 ```
 
-Then run it on the herd with one planted error of each kind, and
-read what it finds.
+Now try the herd with one planted error of each kind.
 
 ```
 python3 export_check.py fixtures/herd_bad/cows.csv fixtures/herd_bad/events.csv fixtures/herd_bad/items.csv
 ```
 
-Then try your own three export files. The columns it
-expects are listed in [`tools/README.md`](tools/README.md). It
-changes nothing and sends nothing anywhere.
+Check the [required columns](tools/README.md) before trying your own three files. The checker never changes or sends them.
 
-## Local workflow: from export to crew sheet
+## Make a crew sheet on your computer
 
-From the repository root, try the included made-up farm:
+Run these commands from the repository root to try the example herd.
 
 ```sh
 python3 tools/certify.py
 python3 tools/worklist.py examples/simulated-farm/cows.csv examples/simulated-farm/events.csv examples/simulated-farm/items.csv 2026-12-28
 ```
 
-See the [import/export runbook](docs/import-export-runbook.md) for the
-three DairyComp reports, exact commands, review holds and expected
-results. Unknown events and unresolved identities are withheld from
-job lists, not interpreted as absence. Confirm your farm's protocols
-before acting on any default schedule. Use the [portable herd history](docs/portable-history.md)
-for two documented local exports and machine-readable changes. Read the [changelog](CHANGELOG.md)
-and [version history](VERSION_HISTORY.md) for changes and limitations.
+The crew sheet skips events it can’t read or match to a cow. Check the schedule against your farm’s protocols.
 
-## Come build it
+- [Import/export runbook](docs/import-export-runbook.md) for the three DairyComp reports, commands and review holds.
+- [Portable herd history](docs/portable-history.md) for two local exports and a record of changes.
+- [Changelog](CHANGELOG.md) and [version history](VERSION_HISTORY.md).
 
-Farmers, read the [vocabulary](ontology/event-types.md) and send us
-a difficult cow. Make her up and tell us where our definitions break.
-Read [how to contribute an example case](docs/contribute-data.md).
-Do not send actual herd records through this repository.
-Builders, run the checker and claim a piece of the [roadmap](ROADMAP.md)
-by pull request. Agents, start with [AGENTS.md](AGENTS.md).
+## Can you stump the checker?
+
+Make up a cow who breaks our [definitions](ontology/event-types.md).
+[Send us her story](docs/contribute-data.md). Keep real herd records at home.
+
+Builders, pick a job from the [roadmap](ROADMAP.md). Agents, start with [AGENTS.md](AGENTS.md).
 
 ## License
 
-MIT for code. The ontology is offered for anyone to use, copy, and build on.
+MIT for code. Anyone can use, copy and build on the herd vocabulary.
 

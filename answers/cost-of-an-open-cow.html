@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;font-variant-numeric:tabular-nums}
 header{background:var(--barn-green);color:var(--cream)}
-.bar{max-width:880px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:10px}
+.bar{max-width:880px;margin:0 auto;padding:0 20px;min-height:56px;flex-wrap:wrap;display:flex;align-items:center;gap:10px}
 .bar .brand{font-weight:700;font-size:19px;white-space:nowrap;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .bar nav{margin-left:auto;display:flex;gap:20px}
 .bar nav a{color:var(--cream);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
@@ -34,14 +34,14 @@ footer{max-width:880px;margin:0 auto;padding:18px 20px 34px;font-size:13.5px;col
 <header><div class="bar"><a class="brand" href="../index.html">Second Cow</a><nav aria-label="Main navigation"><a href="../demo/">Live demo</a><a href="index.html">Answers</a><a href="../ontology/event-types.md">Vocabulary</a></nav></div></header>
 <main>
 <h1>How much does an open cow cost?</h1>
-<p class="answer">Figure it the way the demo does: cows checked open, times $4 a day, times 30 days. Ten cows is $1,200 a month. Use your own rate if yours differs.</p>
-<h2>The rule</h2>
-<p>An open cow still eats and still takes a stall, and every day open pushes her next calf a day later. Farms figure the daily cost their own way. The figure used across this site is $4 a cow a day, printed wherever it is used, next to the count it came from.</p>
-<h2>The worked example</h2>
-<p>The example herd has 10 cows checked open, each more than 150 days past calving. 10 cows times $4 a day times 30 days is $1,200 a month. Change any of the three numbers and the answer changes with it. That is the point of showing the working.</p>
-<h2>The trap</h2>
-<p>The expensive mistake is counting cows who are only probably open. Served and never checked is a vet list, not a cost. <a href="checked-open-cow.html">What checked open means</a>.</p>
-<p><a class="cta" href="../demo/">Try it on the live demo</a></p>
+<p class="answer">Ten cows checked open at $4 a day for 30 days come to an estimated $1,200 a month.</p>
+<h2>Which cows count?</h2>
+<p>The demo counts only cows that checked open and are more than 150 days past calving. In the example herd, that’s 10 cows.</p>
+<p><strong>10 cows × $4 a day × 30 days = $1,200 a month</strong></p>
+<p>Use your own figures for all three, including the $4 daily rate per cow.</p>
+<h2>Still waiting on a check?</h2>
+<p>Put her on the vet list. Leave her out of the cost estimate. <a href="checked-open-cow.html">What checked open means</a>.</p>
+<p><a class="cta" href="../demo/">See the morning brief</a></p>
 </main>
 <footer><p>Second Cow is a project of O'Leary Good, LLC. <a href="index.html">More answers</a>.</p></footer>
 </body>
