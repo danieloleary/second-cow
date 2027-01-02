@@ -85,6 +85,37 @@ class TestCowStatus(unittest.TestCase):
         self.assertEqual(self.status()["state"], "exited")
 
 
+class TestDuplicateServiceRuling(unittest.TestCase):
+    """Dan's ruling, Jan 2, 2027: "One breeding, one hiccup:
+    count it once and hold the cow for review." June's record is
+    the conformance herd's (04-duplicate-services): two identical
+    service rows on one day and a later positive check. She is
+    held for review on the duplicate, and no count built on the
+    doubled row is attributed to her while she is held."""
+
+    def test_june_counts_once_and_holds(self):
+        cows = [dict(barn_number="31", birth_date="2021-04-15",
+                     name="June", status="in_herd", exit_date="")]
+        events = [
+            dict(barn_number="31", birth_date="2021-04-15",
+                 date="2026-03-01", event_type="service", detail="AI"),
+            dict(barn_number="31", birth_date="2021-04-15",
+                 date="2026-03-01", event_type="service", detail="AI"),
+            dict(barn_number="31", birth_date="2021-04-15",
+                 date="2026-04-10", event_type="preg_check",
+                 detail="pregnant"),
+        ]
+        status = cow_status(cows, events, VOCAB, "31", "2021-04-15",
+                            date(2026, 4, 15))
+        self.assertEqual(status["state"], "review_required")
+        self.assertIn(
+            "Same breeding recorded more than once on one day; "
+            "counted once. Verify the record.",
+            status["review_reasons"])
+        self.assertIsNone(status["services_since_calving"])
+        self.assertFalse(status["repeat_breeder"])
+
+
 class TestSimulatedFarm(unittest.TestCase):
     def test_morning_brief(self):
         cows = read_csv(str(FARM / "cows.csv"))

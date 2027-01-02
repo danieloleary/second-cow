@@ -134,5 +134,5 @@ def assess(cows, events, vocab, as_of=None, items=None, extra_holds=()):
             service_days[(key, when)] += 1
     for (key, _), count in service_days.items():
         if count > 1:
-            gate.holds[key].add("Multiple services recorded on the same day; verify before counting.")
+            gate.holds[key].add("Same breeding recorded more than once on one day; counted once. Verify the record.")
     return gate

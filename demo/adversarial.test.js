@@ -40,25 +40,23 @@ const mixed = brain.runBrain(willowRows("cows.csv"), [...willowRows("events.csv"
 cases.push(["A2 - one unknown spelling leaves Willow Leaf #1017 waiting",
   only(mixed, "waiting") && mixed.notes.unmapped.perg === 1 && mixed.readout.unmappedRows === 1]);
 
-// A3. This case pins the older counting: both service rows count,
-// two services fall short of three, and the later negative leaves
-// her checked open. Since PR #49 the brain instead holds a cow
-// with two services on one day for review ("verify before
-// counting"), so she lands on review, not checked open. Which
-// behaviour is right, counting duplicates (this case, and the
-// export checker's grouping) or holding for review (PR #49), is
-// Dan's definition call and it is still open; two lane records
-// name it his and neither settled it for him. Until he rules, A3
-// stands below as a named known failure: it runs and reports on
-// every run, it is marked rather than skipped or silenced, and
-// if it ever passes again the runner says so, so the mark comes
-// off in the open. Named Jan 2, 2027, CI-FIX-001.
+// A3. Dan's ruling, Jan 2, 2027, in his words: "One breeding,
+// one hiccup: count it once and hold the cow for review."
+// Identical duplicate service rows (same cow, same day, same
+// service) count as ONE service, and the cow is held for review.
+// The export checker's grouping was right, and PR #49's hold is
+// its standing companion. This case stood as a named known
+// failure for a day (CI-FIX-001) while the call was Dan's to
+// make; the ruling landed, so the pin below is the ruling
+// itself, asserted in full: one service counted, review held,
+// all three rows still read.
 const duplicate = [service, service, check];
 const twice = brain.runBrain([cow], duplicate, vocab);
-cases.push(["A3 - two identical service rows count twice on one day",
-  only(twice, "checkedOpen") && twice.readout.eventsUsed === 3 &&
-  brain.cowStatus(cow, duplicate, vocab, twice.asOf).services === 2,
-  "pins counting duplicate same-day services; PR #49 holds the cow for review instead. Dan's definition call, still open."]);
+const twiceStatus = brain.cowStatus(cow, duplicate, vocab, twice.asOf);
+cases.push(["A3 - one breeding recorded twice counts once, and she is held for review",
+  twice.reviewRequired === 1 && twice.checkedOpen.length === 0 &&
+  twice.readout.eventsUsed === 3 &&
+  twiceStatus.services === 1 && twiceStatus.state === "review_required"]);
 
 // A4. The only cow has a different number. Both rows are orphans.
 const missing = brain.runBrain([{ ...cow, barn_number: "902" }], [service, check], vocab);
@@ -78,15 +76,9 @@ cases.push(["U7 - one missing birth date and two orphan events",
   blank.readout.cowsKept === 0 && blank.readout.eventsUsed === 0]);
 
 let failed = 0;
-for (const [name, ok, knownFailure] of cases) {
-  if (knownFailure && ok) {
-    console.log(`ok - ${name} (passes again: its known-failure mark is stale, take it off)`);
-  } else if (knownFailure) {
-    console.log(`KNOWN FAILURE - ${name}\n  ${knownFailure}`);
-  } else {
-    console.log(`${ok ? "ok" : "FAIL"} - ${name}`);
-    if (!ok) failed++;
-  }
+for (const [name, ok] of cases) {
+  console.log(`${ok ? "ok" : "FAIL"} - ${name}`);
+  if (!ok) failed++;
 }
 if (failed) { console.error(`${failed} case(s) failed`); process.exit(1); }
 console.log(`${cases.length} cases, all passed.`);
