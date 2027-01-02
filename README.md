@@ -77,6 +77,9 @@ The crew sheet skips events it can’t read or match to a cow. Check the schedul
 - [Portable herd history](docs/portable-history.md) for two local exports and a record of changes.
 - [Changelog](CHANGELOG.md) and [version history](VERSION_HISTORY.md).
 
+[Full public checks](tools/README.md#full-public-checks) include the
+challenge, coverage floors and the simulated stress run.
+
 ## Can you stump the checker?
 
 Make up a cow who breaks our [definitions](ontology/event-types.md).

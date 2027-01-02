@@ -14,9 +14,10 @@ class ChallengeTest(unittest.TestCase):
         self.gold = run.evaluator(self.data)
 
     def test_reference_and_blank(self):
-        self.assertEqual(run.score(self.data, self.gold, self.gold)["counts"]["overall"]["grounded_correct"], 17)
+        reference = run.score(self.data, self.gold, self.gold)
+        self.assertEqual(reference["counts"]["overall"]["grounded_correct"], len(self.data["tasks"]))
         r = run.score(self.data, self.gold, {"version": "1.0", "answers": {}})
-        self.assertEqual(r["abstentions"], 17)
+        self.assertEqual(r["abstentions"], len(self.data["tasks"]))
         self.assertEqual(r["counts"]["overall"]["grounded_correct"], 0)
 
     def test_correct_answer_with_fake_ref(self):
@@ -40,7 +41,9 @@ class ChallengeTest(unittest.TestCase):
 
     def test_cli_actual_json(self):
         r = subprocess.run([sys.executable, str(run.HERE / "run.py"), "self-test"], capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(r.stdout)["reference_self_check"]["grounded_correct"], 17)
+        reference = json.loads(r.stdout)["reference_self_check"]
+        self.assertEqual(reference["grounded_correct"], len(self.data["tasks"]))
+        self.assertEqual(reference["evidence_complete"], len(self.data["tasks"]))
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "answer.json"
             file.write_text('{"version":"1.0","version":"1.0","answers":{}}')

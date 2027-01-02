@@ -191,3 +191,13 @@ Use `herd_history.py` on local, documented batches. See
 [the portable history guide](../docs/portable-history.md) for exact
 commands, scope declarations, source references and JSON contract.
 This compares observed rows, not inferred edits or deletions.
+
+## Full public checks
+
+Run the commands in [.github/workflows/ci.yml](../.github/workflows/ci.yml)
+from the repository root. The Python coverage check uses coverage.py
+7.13.0 and includes tool subprocesses. Node 22 runs the demo coverage
+check. Each of the nine largest Python readers has its own floor in
+`tools/check_coverage.py`. The demo brain has a 90% line floor.
+Run `python3 challenge/stress.py --batches 50` for the largest
+supported synthetic stress run.

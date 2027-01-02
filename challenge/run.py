@@ -23,6 +23,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
+def reference_file(path):
+    # Keep the citation names and line numbers from the original prompt.
+    if path in ("ontology/event-types.json", "ontology/record-to-status.md"):
+        return ROOT / "docs/archive/challenge-1.0" / Path(path).name
+    return ROOT / path
+
+
 def manifest():
     data = load(HERE / "manifest.json")
     if data["version"] != VERSION or not data["synthetic"]:
@@ -31,7 +38,7 @@ def manifest():
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate task ID")
     for path in data["reference_files"]:
-        file = ROOT / path
+        file = reference_file(path)
         if not file.resolve().is_relative_to(ROOT.resolve()) or not file.is_file():
             raise ValueError(f"invalid reference file: {path}")
         if file.resolve().is_relative_to((HERE / "gold").resolve()):
@@ -47,7 +54,7 @@ def check_ref(ref, data):
         return False
     path, line = ref.rsplit(":", 1)
     return (path in data["reference_files"] and line.isascii() and line.isdecimal()
-            and 1 <= int(line) <= len((ROOT / path).read_text().splitlines())
+            and 1 <= int(line) <= len(reference_file(path).read_text().splitlines())
             and line == str(int(line)))
 
 
@@ -113,7 +120,7 @@ def prompt(data):
     print(json.dumps(data["tasks"], indent=2))
     for path in data["reference_files"]:
         print(f"\nREFERENCE: {path}")
-        for n, line in enumerate((ROOT / path).read_text().splitlines(), 1):
+        for n, line in enumerate(reference_file(path).read_text().splitlines(), 1):
             print(f"{n}: {line}")
 
 

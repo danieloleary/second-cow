@@ -6,7 +6,7 @@ const figures = {
   asOf: "2026-12-28",
   checkedOpen: 10,
   checkedOpenMoney: 10,
-  moneyPerMonth: 1200,
+  moneyPerMonth: 10 * 4 * 30,
   waiting: 45,
   overdue: 5,
   dueToday: 2,

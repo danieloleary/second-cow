@@ -22,7 +22,7 @@ const cases = [
   ["as-of is the newest record date, 2026-12-28", brain.isoOf(r.asOf) === "2026-12-28"],
   ["10 cows checked open", r.checkedOpen.length === 10],
   ["all 10 carry the money estimate", r.checkedOpenMoney.length === 10],
-  ["estimate is $1,200 a month (10 x $4 x 30)", r.moneyPerMonth === 1200],
+  ["estimate is $1,200 a month (10 x $4 x 30)", r.moneyPerMonth === 10 * 4 * 30],
   ["45 cows waiting on a check", r.waiting.length === 45],
   ["5 overdue", r.overdue.length === 5],
   ["2 due today", r.dueToday.length === 2],

@@ -76,3 +76,9 @@ certification runner. The checker already distinguished unreadable
 dates, missing birth dates, duplicates, orphan events and unmapped
 spellings. The fixture suite is synthetic; no actual farm trial is
 claimed.
+
+## Unreleased, January 2, 2027
+
+CI checks the challenge, stress cases, crosswalk and coverage. The
+challenge 1.0 prompt uses the archived copies of its two ontology
+references. The hashes and grading contract stay at 1.0. No release bump.

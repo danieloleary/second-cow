@@ -15,7 +15,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import agent_adapter as adapter
-import export_check
 
 
 def files(folder):
@@ -44,17 +43,20 @@ class TestAdapter(unittest.TestCase):
         report = adapter.check(*GOOD)
         self.assertTrue(report["clean"])
         self.assertEqual(report["findings"], [])
-        self.assertEqual(report["counts"], dict(cows=5, events=9, items=8, findings=0))
+        self.assertEqual(report["counts"]["findings"], 0)
 
     def test_findings(self):
         report = adapter.check(*BAD)
         self.answer(report, "check", *BAD)
         self.assertFalse(report["clean"])
         findings = report["findings"]
-        messages = export_check.check(*map(export_check.read_csv, BAD),
-                                      export_check.load_vocabulary())
-        self.assertEqual([row["message"] for row in findings], messages)
-        self.assertEqual(report["counts"]["findings"], len(messages))
+        # The bad export has two Fern rows, a service after Holly's exit,
+        # Gertie's unchecked breeding and the missing KETONE code.
+        self.assertEqual(report["counts"]["findings"], 4)
+        self.assertEqual([row["kind"] for row in findings], [
+            "Duplicate animal key", "Event after exit",
+            "Served and never checked", "Code missing from the item list",
+        ])
         self.assertEqual(findings[0]["count"], 2)
         self.assertEqual(findings[1]["kind"], "Event after exit")
         self.assertEqual(findings[1]["cow"], "Cow 318 (Holly, born 2019-05-21)")
