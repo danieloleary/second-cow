@@ -122,7 +122,7 @@
 
   function render(r) {
     var html = "";
-    html += '<p class="date md-typescale-body-medium">Morning brief · as of ' + esc(fmtDate(r.asOf)) +
+    html += '<p class="date">Morning brief · as of ' + esc(fmtDate(r.asOf)) +
       ", the newest date in your files</p>";
 
     var counts = r.readout;
@@ -135,7 +135,7 @@
         (used === total ? "" : ", " + used.toLocaleString("en-US") + " used") + ".</p>";
     }
 
-    html += '<div class="card readout"><h2 class="md-typescale-title-large">' + ICON.note + 'Records read</h2>';
+    html += '<div class="card readout"><h2>' + ICON.note + 'Records read</h2>';
     if (counts.cowsRead || counts.eventsRead) {
       html += readLine(counts.cowsRead, counts.cowsKept, "cow");
       html += readLine(counts.eventsRead, counts.eventsUsed, "event");
@@ -147,16 +147,16 @@
     if (counts.unmappedRows) {
       aside += "<p>" + count(counts.unmappedRows, "row") + " used an event name missing from the dictionary.</p>";
       Object.keys(notes.unmapped).sort().forEach(function (code) {
-        aside += '<p class="detail md-typescale-body-medium">&ldquo;' + esc(code) + "&rdquo; (" + count(notes.unmapped[code], "row") + ").</p>";
+        aside += '<p class="detail">&ldquo;' + esc(code) + "&rdquo; (" + count(notes.unmapped[code], "row") + ").</p>";
       });
     }
     if (notes.unreadableDates) aside += "<p>" + count(notes.unreadableDates, "event date") + " could not be read.</p>";
     if (notes.orphanEvents) aside += "<p>" + count(notes.orphanEvents, "event") + " didn’t match a cow.</p>";
     if (notes.missingBirthDates) aside += "<p>" + count(notes.missingBirthDates, "cow") + " had no birth date.</p>";
     if (notes.duplicateKeys) aside += "<p>" + count(notes.duplicateKeys, "cow row") + " repeated a barn number and birth date. We kept the first row.</p>";
-    html += "<h3 class='md-typescale-title-medium'>Set aside</h3>" + (aside || "<p>None.</p>");
+    html += "<h3>Set aside</h3>" + (aside || "<p>None.</p>");
 
-    html += "<h3 class='md-typescale-title-medium'>Records to check</h3><p>";
+    html += "<h3>Records to check</h3><p>";
     if (r.reviewRequired) {
       html += count(r.reviewRequired, "cow") + (r.reviewRequired === 1
         ? " needs a closer look. We left her off the work lists."
@@ -167,22 +167,22 @@
     html += "</p></div>";
 
     if (r.checkedOpenMoney.length) {
-      html += '<div class="card moneycard"><h2 class="md-typescale-title-large">' + ICON.check + 'Checked open</h2><p class="num md-typescale-headline-large">' +
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' +
         money(r.moneyPerMonth) + ' a month</p><p>Estimated for ' + r.checkedOpenMoney.length +
         " cows checked open after their last breeding, more than 150 days past calving.</p>" +
-        '<p class="detail md-typescale-body-medium">' + r.checkedOpenMoney.length + " cows &times; $4 a day &times; 30 days</p></div>";
+        '<p class="detail">' + r.checkedOpenMoney.length + " cows &times; $4 a day &times; 30 days</p></div>";
     } else if (r.checkedOpen.length) {
-      html += '<div class="card moneycard"><h2 class="md-typescale-title-large">' + ICON.check + 'Checked open</h2><p class="num md-typescale-headline-large">' + r.checkedOpen.length +
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' + r.checkedOpen.length +
         ' cows</p><p>They checked open after their last breeding. None qualify for the estimate, which requires more than 150 days past calving.</p></div>';
     } else {
-      html += '<div class="card moneycard"><h2 class="md-typescale-title-large">' + ICON.check + 'Checked open</h2><p class="num md-typescale-headline-large">0 cows</p><p>No cow checked open after her last breeding.</p></div>';
+      html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">0 cows</p><p>No cow checked open after her last breeding.</p></div>';
     }
 
     if (!r.waiting.length) {
-      html += '<div class="card"><h2 class="md-typescale-title-large">' + ICON.clock + 'Waiting on a check</h2><p class="num md-typescale-headline-large">0 cows</p></div>';
+      html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p class="num">0 cows</p></div>';
     }
     if (r.waiting.length) {
-      html += '<div class="card"><h2 class="md-typescale-title-large">' + ICON.clock + 'Waiting on a check</h2><p><span class="num md-typescale-headline-large">' + r.overdue.length +
+      html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p><span class="num">' + r.overdue.length +
         " overdue</span></p><p>" + r.waiting.length + " waiting. " + r.overdue.length +
         " overdue and " + r.dueToday.length + " more due today on a 45-day schedule.</p>";
       var top = r.waiting.slice(0, 5);
@@ -191,28 +191,36 @@
         var story = "Bred " + c.services + (c.services === 1 ? " time" : " times") + " since calving";
         story += c.daysSinceCalving != null ? " · " + c.daysSinceCalving + " days since calving" : "";
         story += " · no pregnancy check since her last breeding";
-        html += '<tr class="wrow" tabindex="0" role="button" aria-label="See her breeding history"><td>' +
+        html += '<tr class="wrow" tabindex="0" role="button" aria-label="See her breeding history" style="cursor:pointer"><td>' +
           esc(c.name ? c.name + " " : "Name missing ") + "#" + esc(c.num) + "</td><td>" +
           esc(fmtDate(c.lastService)) + "</td></tr>";
         html += '<tr class="wdetail" hidden><td colspan="2" class="detail">' + esc(story) + "</td></tr>";
       });
-      html += '</table><p class="detail md-typescale-body-medium">Tap a cow to see why she’s waiting.</p></div>';
+      html += '</table><p class="detail">Tap a cow to see why she’s waiting.</p></div>';
     }
 
     html += '<div class="row">';
     function nameChips(list) {
       if (!list.length) return "";
       var shown = list.slice(0, 12).map(function (c) { return esc(c.name ? c.name + " " : "Name missing ") + "#" + esc(c.num); }).join(" · ");
-      return '<p class="detail md-typescale-body-medium">' + shown + (list.length > 12 ? " · and " + (list.length - 12) + " more" : "") + "</p>";
+      return '<p class="detail">' + shown + (list.length > 12 ? " · and " + (list.length - 12) + " more" : "") + "</p>";
     }
-    html += '<div class="card"><h2 class="md-typescale-title-large">' + ICON.hoof + 'Hoof rechecks</h2><p class="num md-typescale-headline-large">' + r.hoofRechecks.length +
+    html += '<div class="card"><h2>' + ICON.hoof + 'Hoof rechecks</h2><p class="num">' + r.hoofRechecks.length +
       ' cows</p><p>A lesion at each of the last two hoof checks.</p>' + nameChips(r.hoofRechecks) + '</div>';
-    html += '<div class="card"><h2 class="md-typescale-title-large">' + ICON.repeat + 'Repeat breeders</h2><p class="num md-typescale-headline-large">' + r.repeatBreeders.length +
+    html += '<div class="card"><h2>' + ICON.repeat + 'Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
       ' cows</p><p>Bred at least three times since calving, with no positive check since the last breeding.</p>' + nameChips(r.repeatBreeders) + '</div>';
     html += "</div>";
 
     html += '<p><md-filled-button class="cta" href="../examples/snapshot.html">See the example herd snapshot</md-filled-button> <md-filled-tonal-button class="printbtn" id="printBtn">Print this brief</md-filled-tonal-button></p>';
     briefEl.innerHTML = html;
+    for (const [selector, scale] of [
+      ["h2", "title-large"], ["h3", "title-medium"],
+      [".num", "headline-large"], [".detail, .date", "body-medium"]
+    ]) {
+      for (const element of briefEl.querySelectorAll(selector)) {
+        element.classList.add("md-typescale-" + scale);
+      }
+    }
     briefEl.hidden = false;
     briefEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
