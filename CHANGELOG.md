@@ -25,6 +25,11 @@ tests demonstrate software behavior, not real-farm outcomes.
 
 - Event vocabulary 0.4: "Preg Check", the way a person naturally types it, is now an accepted spelling for pregnancy_check (75 accepted spellings, same 30 canonical types). Before this, the checker honestly reported the spelling as unmapped; now it maps. Mirrors updated together: the ontology file, the skill reference copy, and the all-in-one download. The unmapped-spelling test case and examples, which used "Preg Check" as the spelling the vocabulary did not know, now use "Preg Test"; the case's contract is unchanged.
 
+## Unreleased, January 2, 2027
+
+Added the public document index and agent guide. Moved the two
+superseded example notices to the archive. No version bump.
+
 ## Unreleased: Second Cow skills (2026-12-30)
 
 - Dictionary 0.3: add existing lying-duration concept; align milk record types, tank versus test-day SCC, activity scale and dated source convention. Public two-digit slash dates use the DairyComp 50-year pivot rather than the language runtime default.
