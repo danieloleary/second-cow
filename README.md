@@ -77,6 +77,11 @@ The crew sheet skips events it can’t read or match to a cow. Check the schedul
 - [Portable herd history](docs/portable-history.md) for two local exports and a record of changes.
 - [Changelog](CHANGELOG.md) and [version history](VERSION_HISTORY.md).
 
+## Cow status
+
+The [simulated cases](tools/conformance/status.json) pin what the tools
+and demo read from the same records. [Read the rules](ontology/record-to-status.md).
+
 ## Can you stump the checker?
 
 Make up a cow who breaks our [definitions](ontology/event-types.md).

@@ -38,6 +38,10 @@ tell us the result. A line that says `DNB` tells us someone marked the cow
 - **Read forward to the requested date.** Distinguish event date from
   export time. A date-only report does not establish the order of
   conflicting events on the same day. Keep unknown dates unknown.
+- **Duplicate services.** Group service rows by cow and calendar date
+  after matching spellings. Two or more rows on one date put her record
+  on hold, even after a later check. Keep every source row. Withhold
+  counts, dates and jobs until the record is resolved.
 - **Breeding, checks and losses.** Breeding alone supports “served,” not
   “pregnant.” A later negative check can support “checked open.” A
   recorded loss ends the basis for an earlier positive, but isn't a new

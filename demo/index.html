@@ -225,7 +225,7 @@ a:hover{text-decoration:underline}
     if (notes.unreadableDates) aside += "<p>" + count(notes.unreadableDates, "event date") + " could not be read.</p>";
     if (notes.orphanEvents) aside += "<p>" + count(notes.orphanEvents, "event") + " didn’t match a cow.</p>";
     if (notes.missingBirthDates) aside += "<p>" + count(notes.missingBirthDates, "cow") + " had no birth date.</p>";
-    if (notes.duplicateKeys) aside += "<p>" + count(notes.duplicateKeys, "cow row") + " repeated a barn number and birth date. We kept the first row.</p>";
+    if (notes.duplicateKeys) aside += "<p>" + count(notes.duplicateKeys, "cow row") + " repeated a barn number and birth date. Check both rows.</p>";
     html += "<h3>Set aside</h3>" + (aside || "<p>None.</p>");
 
     html += "<h3>Records to check</h3><p>";
@@ -237,6 +237,11 @@ a:hover{text-decoration:underline}
       html += "None.";
     }
     html += "</p></div>";
+
+    r.reviewCows.forEach(function (cow) {
+      html += '<p class="detail">' + esc(cow.name || "Name missing") + " #" + esc(cow.num) +
+        " · " + esc(cow.reasons.join(" ")) + "</p>";
+    });
 
     if (r.checkedOpenMoney.length) {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' +
@@ -316,7 +321,7 @@ a:hover{text-decoration:underline}
         return;
       }
       return getVocab().then(function (vocab) {
-        var r = runBrain(found.cows, found.events, vocab);
+        var r = runBrain(found.cows, found.events, vocab, found.items);
         statusEl.textContent = autoMode
           ? "Example herd · 295 cows · 8,631 events"
           : "Your brief is ready.";

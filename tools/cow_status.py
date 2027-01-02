@@ -72,7 +72,8 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
             if kind == "hoof_inspection":
                 hooves.append(detail == "lesion")
             elif kind == "service":
-                services += 1
+                if last_service != when:
+                    services += 1
                 last_service = when
                 if positive_check is not None and when >= positive_check:
                     subsequent_service = True

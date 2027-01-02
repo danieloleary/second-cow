@@ -22,3 +22,16 @@ look for in backticks.
 
 To close a known gap, fix the checker, remove the gap section and
 run the cases again. Send the fix in a pull request.
+
+## Cow status
+
+[status.json](status.json) is the shared simulated corpus. Run
+`python3 tools/test_status_conformance.py` and `node demo/brain.test.js`.
+The default cow and cutoff apply to every case. A fixture names a
+folder here. Inline events give date, event spelling and optional
+detail for the default cow. Resolve identity before reading the dates.
+
+Compare state, service count, last service, last check, days since
+calving, repeat breeder and hoof flag. Dates are ISO calendar dates.
+A held record has null dates and counts and both flags false. The
+original rows stay available for review.

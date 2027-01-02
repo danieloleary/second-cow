@@ -76,3 +76,10 @@ certification runner. The checker already distinguished unreadable
 dates, missing birth dates, duplicates, orphan events and unmapped
 spellings. The fixture suite is synthetic; no actual farm trial is
 claimed.
+
+## Unreleased, January 2, 2027
+
+Cow status contract 1.0. A duplicate service day holds the cow and
+withholds dates and counts in both readers. The demo names the cows
+held for review. An unmapped event that could change a job holds the
+affected cow. The original rows stay in the record. No release bump.
