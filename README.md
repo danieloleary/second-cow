@@ -1,11 +1,20 @@
 # Second Cow
 
-The vet’s pulling in. Which cows are due for a preg check?
+The vet is pulling in. Which cows are due for a preg check?
 
-Second Cow gives your AI the herd dictionary and rules to show you who’s due and the rows behind each answer.
+Your herd records already know who needs a look this morning. Second Cow gives your AI the herd dictionary and the rules to read them, cow by cow, and hand you the list.
+
+What you get back, from your own files:
+
+- Cows checked open, named, with what their open days cost.
+- Cows waiting on a preg check, the overdue ones first.
+- Repeat breeders, named.
+- Hoof rechecks, named.
+- Dry-offs due, with the date for each cow.
+- Your income over feed cost, when your milk and feed figures are in the files, worked out in your numbers, not anyone else’s.
 
 1. [Download the instructions](downloads/second-cow-for-any-agent.md) for your AI chat, or the [Claude Skill ZIP](downloads/second-cow-skill.zip).
-2. Attach a report you have permission to use or the [example workbook](downloads/second-cow-example-herd.xlsx).
+2. Attach your three files: your cow list, your dated events, and the key to your codes. No files handy? Borrow our herd: the [example workbook](downloads/second-cow-example-herd.xlsx).
 3. Ask: “Use Second Cow. What needs my attention today? Show the source rows and separate uncertain records.”
 
 No extra app needed. See the [setup guide](docs/use-second-cow-with-ai.md) for file and privacy settings.
