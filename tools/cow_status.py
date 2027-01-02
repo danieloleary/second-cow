@@ -68,11 +68,19 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
             result = ""
             positive_check = None
             subsequent_service = False
+        counted_service_details = set()
         for kind, detail in entries:
             if kind == "hoof_inspection":
                 hooves.append(detail == "lesion")
             elif kind == "service":
-                services += 1
+                # Dan's ruling, Jan 2, 2027: "One breeding, one
+                # hiccup: count it once and hold the cow for
+                # review." Identical service rows on one day are
+                # one breeding, counted once. The gate's hold on
+                # the day stands either way (record_coverage).
+                if detail not in counted_service_details:
+                    counted_service_details.add(detail)
+                    services += 1
                 last_service = when
                 if positive_check is not None and when >= positive_check:
                     subsequent_service = True

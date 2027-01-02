@@ -141,10 +141,19 @@ function cowStatus(cow, events, vocab, asOf) {
       lastService = lastCheck = dryOff = loss = null;
       result = ""; positiveCheck = null; subsequentService = false;
     }
+    const countedServices = new Set();
     for (const [kind, detail] of entries) {
       if (kind === "hoof_inspection") hooves.push(detail === "lesion");
       else if (kind === "service") {
-        services += 1; lastService = when;
+        // Dan's ruling, Jan 2, 2027: "One breeding, one hiccup:
+        // count it once and hold the cow for review." Identical
+        // service rows on one day are one breeding, counted once.
+        // The day still holds her for review, below.
+        if (!countedServices.has(detail)) {
+          countedServices.add(detail);
+          services += 1;
+        }
+        lastService = when;
         if (positiveCheck != null && when >= positiveCheck) subsequentService = true;
       } else if (kind === "dry_off") dryOff = when;
       else if (kind === "abortion" || kind === "pregnancy_loss") {
@@ -172,7 +181,7 @@ function cowStatus(cow, events, vocab, asOf) {
       review.add("She had more than one hoof exam that day. Which came first?");
     }
     if (entries.filter(([k]) => k === "service").length > 1) {
-      review.add("Multiple services recorded on the same day; verify before counting.");
+      review.add("Same breeding recorded more than once on one day; counted once. Verify the record.");
     }
   }
 
