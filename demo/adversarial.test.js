@@ -40,13 +40,13 @@ const mixed = brain.runBrain(willowRows("cows.csv"), [...willowRows("events.csv"
 cases.push(["A2 - one unknown spelling leaves Willow Leaf #1017 waiting",
   only(mixed, "waiting") && mixed.notes.unmapped.perg === 1 && mixed.readout.unmappedRows === 1]);
 
-// A3. The brain groups by day and counts both service rows. Two
-// services fall short of three. The later negative leaves her open.
+// A3. Keep both rows for review. The later check cannot clear the duplicate.
 const duplicate = [service, service, check];
 const twice = brain.runBrain([cow], duplicate, vocab);
-cases.push(["A3 - two identical service rows count twice on one day",
-  only(twice, "checkedOpen") && twice.readout.eventsUsed === 3 &&
-  brain.cowStatus(cow, duplicate, vocab, twice.asOf).services === 2]);
+cases.push(["A3 - two identical services hold the cow for review",
+  twice.checkedOpen.length === 0 && twice.repeatBreeders.length === 0 &&
+  twice.readout.eventsUsed === 3 &&
+  brain.cowStatus(cow, duplicate, vocab, twice.asOf).state === "review_required"]);
 
 // A4. The only cow has a different number. Both rows are orphans.
 const missing = brain.runBrain([{ ...cow, barn_number: "902" }], [service, check], vocab);

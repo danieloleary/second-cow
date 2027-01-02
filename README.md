@@ -84,6 +84,11 @@ Make up a cow who breaks our [definitions](ontology/event-types.md).
 
 Builders, pick a job from the [roadmap](ROADMAP.md). Agents, start with [AGENTS.md](AGENTS.md).
 
+## Find a document
+
+The [document index](MAP.md) points to the current guide for each
+topic. [Agent guide](AGENT-GUIDE.md) covers local checks.
+
 ## License
 
 MIT for code. Anyone can use, copy and build on the herd vocabulary.
