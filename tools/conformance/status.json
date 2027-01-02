@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "source": "Simulated cows only. A service row is evidence, not a separate breeding until its date is unique for this cow. Multiple rows on one day hold the cow, including after a later check. A hold releases no dates, counts or jobs.",
+  "cow": {"barn_number": "31", "birth_date": "2021-04-15", "name": "June", "status": "in_herd", "exit_date": "", "data_source": "simulated"},
+  "as_of": "2026-04-15",
+  "cases": [
+    {
+      "name": "June, one service and a later positive",
+      "fixture": "01-valid",
+      "expected": {"state":"pregnant","services":1,"last_service":"2026-03-01","last_check":"2026-04-10","days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "June, duplicate service and later positive",
+      "fixture": "04-duplicate-services",
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "A different birth date for the same number",
+      "fixture": "06-wrong-animal",
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Unknown check spelling",
+      "fixture": "07-unknown-spelling",
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Same day, different spellings, later negative",
+      "events": [["2026-03-01","bred"],["2026-03-01","service"],["2026-04-10","preg","not pregnant"]],
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Same day check and service",
+      "events": [["2026-03-01","service"],["2026-03-01","preg","not pregnant"]],
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Later duplicate outside cutoff",
+      "events": [["2026-03-01","service"],["2026-04-16","service"],["2026-04-16","service"]],
+      "expected": {"state":"waiting_on_check","services":1,"last_service":"2026-03-01","last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Three dates since calving, last two hoof exams found lesions",
+      "events": [["2025-12-31","fresh"],["2026-01-01","bred"],["2026-02-01","service"],["2026-03-01","insemination"],["2026-03-10","hoof_exam","lesion"],["2026-04-01","hoof_exam","lesion"],["2026-04-10","preg"," NOT PREGNANT "]],
+      "expected": {"state":"checked_open","services":3,"last_service":"2026-03-01","last_check":"2026-04-10","days_since_calving":105,"repeat":true,"hoof":true}
+    },
+    {
+      "name": "Calving resets the episode",
+      "events": [["2025-05-01","service"],["2026-02-01","calving"],["2026-04-10","heat"]],
+      "expected": {"state":"not_yet_served","services":0,"last_service":null,"last_check":null,"days_since_calving":73,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Dry after a positive check",
+      "events": [["2025-09-01","service"],["2025-10-15","preg","pregnant"],["2026-04-01","dry"]],
+      "expected": {"state":"dry","services":1,"last_service":"2025-09-01","last_check":"2025-10-15","days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Loss after a positive check",
+      "events": [["2026-01-01","service"],["2026-02-01","preg","pregnant"],["2026-03-01","pregnancy_loss"]],
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "An event name alone gives no result",
+      "events": [["2026-02-01","service"],["2026-03-01","open"]],
+      "expected": {"state":"review_required","services":null,"last_service":null,"last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    },
+    {
+      "name": "Exit ends work",
+      "events": [["2026-01-01","service"],["2026-03-01","exit"]],
+      "expected": {"state":"exited","services":1,"last_service":"2026-01-01","last_check":null,"days_since_calving":null,"repeat":false,"hoof":false}
+    }
+  ]
+}

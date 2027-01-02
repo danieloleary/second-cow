@@ -67,17 +67,15 @@ const uncertain = [
     name: "Unknown event spelling is counted and puts the cow on no list",
     cows: [cow],
     events: [{ ...service, event_type: "inseminatoin" }],
-    expected: { reviewRequired: 0, lists: [], unmapped: { inseminatoin: 1 } },
+    expected: { reviewRequired: 1, lists: [], unmapped: { inseminatoin: 1 } },
   },
   positiveAfterNegative,
   {
-    // One unreadable row sets aside that row only. Her breeding record
-    // is complete, so she stays on the waiting list. Nov 1 to Nov 20 is
-    // 19 days, so she is waiting and not yet due.
-    name: "A set-aside row is not a set-aside cow",
+    // No known meaning for the row after the breeding. It could be a check.
+    name: "An unmapped event after breeding holds this cow for review",
     cows: [cow],
     events: [service, { ...service, date: "2026-11-20", event_type: "inseminatoin" }],
-    expected: { reviewRequired: 0, lists: ["waiting"], unmapped: { inseminatoin: 1 } },
+    expected: { reviewRequired: 1, lists: [], unmapped: { inseminatoin: 1 } },
   },
   {
     // Calving starts a new count. No breeding since then needs a check.

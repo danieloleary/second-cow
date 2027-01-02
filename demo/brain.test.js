@@ -7,6 +7,7 @@
  *     node demo/brain.test.js
  */
 const fs = require("fs");
+const { isDeepStrictEqual } = require("node:util");
 const path = require("path");
 const brain = require("./brain.js");
 
@@ -60,23 +61,32 @@ cases.push(["one of each set-aside reason in the synthetic record",
   tiny.notes.unreadableDates === 1 && tiny.notes.orphanEvents === 1 &&
   tiny.notes.missingBirthDates === 1 && tiny.notes.duplicateKeys === 1]);
 
-// The duplicate-services conformance herd (tools/conformance/
-// 04-duplicate-services): June carries two identical service rows
-// on 2026-03-01 and a positive check on 2026-04-10. cow_status.py
-// holds her for review on the duplicate; the brain, its port, must
-// agree (CODEBASE-AUTOPSY-001 finding 5).
-const june = { barn_number: "31", birth_date: "2021-04-15", name: "June",
-               status: "in_herd", exit_date: "" };
-const juneEvents = [
-  { ...june, date: "2026-03-01", event_type: "service", detail: "AI" },
-  { ...june, date: "2026-03-01", event_type: "service", detail: "AI" },
-  { ...june, date: "2026-04-10", event_type: "preg_check", detail: "pregnant" },
-];
-const juneStatus = brain.cowStatus(june, juneEvents, vocab, brain.parseDate("2026-04-15"));
-cases.push(["duplicate services hold June for review, as cow_status.py holds her",
-  juneStatus.state === "review_required" &&
-  juneStatus.reviewReasons.includes(
-    "Multiple services recorded on the same day; verify before counting.")]);
+// The Python suite reads the same histories and hand-figured answers.
+const folder = path.join(root, "tools", "conformance");
+const corpus = JSON.parse(read(path.join(folder, "status.json")));
+const june = corpus.cow;
+const cutoff = brain.parseDate(corpus.as_of);
+for (const test of corpus.cases) {
+  let rows;
+  if (test.fixture) {
+    const csv = file => brain.parseCsv(read(path.join(folder, test.fixture, file + ".csv")));
+    const result = brain.runBrain(csv("cows"), csv("events"), vocab, csv("items"));
+    const held = result.reviewCows.some(entry => entry.num === june.barn_number);
+    cases.push([test.name + " in herd", held === (test.expected.state === "review_required")]);
+    if (test.fixture === "06-wrong-animal") continue;
+    rows = csv("events").filter(row => row.barn_number === june.barn_number);
+  } else {
+    rows = test.events.map(([date, event_type, detail]) => ({ ...june, date, event_type, detail }));
+  }
+  const s = brain.cowStatus(june, rows, vocab, cutoff);
+  const actual = {
+    state: s.state, services: s.services,
+    last_service: s.lastService == null ? null : brain.isoOf(s.lastService),
+    last_check: s.lastCheck == null ? null : brain.isoOf(s.lastCheck),
+    days_since_calving: s.daysSinceCalving, repeat: s.repeatBreeder, hoof: s.hoofFlag,
+  };
+  cases.push([test.name, isDeepStrictEqual(actual, test.expected)]);
+}
 
 let failed = 0;
 for (const [name, ok] of cases) {

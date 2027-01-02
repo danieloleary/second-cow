@@ -27,8 +27,7 @@ cases.push(["A1 - US dates give one checked-open cow",
   only(dates, "checkedOpen") && dates.notes.unreadableDates === 0]);
 
 // A2. Willow Leaf #1017 calved Oct 6 and was bred once on Dec 16.
-// No later check and two clear hoof exams leave her waiting only.
-// The misspelled check counts once and cannot change her status.
+// The misspelled check could change her status. Hold her for review.
 function willowRows(file) {
   const csv = fs.readFileSync(path.join(__dirname, "..", farm, file), "utf8");
   return brain.parseCsv(csv).filter(row =>
@@ -37,16 +36,16 @@ function willowRows(file) {
 const typo = { barn_number: "1017", birth_date: "2019-04-24", date: "2026-12-28",
                event_type: "perg", detail: "pregnant" };
 const mixed = brain.runBrain(willowRows("cows.csv"), [...willowRows("events.csv"), typo], vocab);
-cases.push(["A2 - one unknown spelling leaves Willow Leaf #1017 waiting",
-  only(mixed, "waiting") && mixed.notes.unmapped.perg === 1 && mixed.readout.unmappedRows === 1]);
+cases.push(["A2 - one unknown spelling holds Willow Leaf #1017",
+  mixed.reviewRequired === 1 && mixed.waiting.length === 0 && mixed.notes.unmapped.perg === 1 && mixed.readout.unmappedRows === 1]);
 
-// A3. The brain groups by day and counts both service rows. Two
-// services fall short of three. The later negative leaves her open.
+// A3. Keep both rows for review. The later check cannot clear the duplicate.
 const duplicate = [service, service, check];
 const twice = brain.runBrain([cow], duplicate, vocab);
-cases.push(["A3 - two identical service rows count twice on one day",
-  only(twice, "checkedOpen") && twice.readout.eventsUsed === 3 &&
-  brain.cowStatus(cow, duplicate, vocab, twice.asOf).services === 2]);
+cases.push(["A3 - two identical services hold the cow for review",
+  twice.checkedOpen.length === 0 && twice.repeatBreeders.length === 0 &&
+  twice.readout.eventsUsed === 3 &&
+  brain.cowStatus(cow, duplicate, vocab, twice.asOf).state === "review_required"]);
 
 // A4. The only cow has a different number. Both rows are orphans.
 const missing = brain.runBrain([{ ...cow, barn_number: "902" }], [service, check], vocab);

@@ -98,12 +98,19 @@ function animalKey(row) {
 
 // Read one cow through the report date, without inventing event
 // order. A port of tools/cow_status.py's _status, same rules.
-function cowStatus(cow, events, vocab, asOf) {
+function cowStatus(cow, events, vocab, asOf, holds = []) {
   const history = [];
+  const evidence = new Set(holds);
+  const birth = cow && parseDate(cow.birth_date);
   for (const row of events) {
     const when = parseDate(row.date);
-    const kind = vocab[String(row.event_type || "").trim().toLowerCase()];
-    if (when != null && when <= asOf && kind) {
+    const code = String(row.event_type || "").trim().toLowerCase();
+    const kind = Object.hasOwn(vocab, code) ? vocab[code] : null;
+    if (when != null && when > asOf) continue;
+    if (when == null) evidence.add("Check the event date.");
+    if (birth != null && when != null && when < birth) evidence.add("An event predates her birth.");
+    if (!kind) evidence.add("Check the event code: " + (row.event_type || "blank"));
+    if (when != null && kind) {
       history.push([when, kind, String(row.detail || "").trim().toLowerCase()]);
     }
   }
@@ -115,7 +122,9 @@ function cowStatus(cow, events, vocab, asOf) {
     days.get(when).push([kind, detail]);
   }
 
-  const review = new Set();
+  if (birth != null && asOf != null && birth > asOf) evidence.add("Check her birth date.");
+  if (cow && cow.exit_date && parseDate(cow.exit_date) == null) evidence.add("Check her exit date.");
+  const review = new Set(evidence);
   let left = cow ? parseDate(cow.exit_date) : null;
   let exited = left != null && left <= asOf;
   if (cow && left == null && ["exited", "sold", "culled", "dead"]
@@ -144,7 +153,8 @@ function cowStatus(cow, events, vocab, asOf) {
     for (const [kind, detail] of entries) {
       if (kind === "hoof_inspection") hooves.push(detail === "lesion");
       else if (kind === "service") {
-        services += 1; lastService = when;
+        if (lastService !== when) services += 1;
+        lastService = when;
         if (positiveCheck != null && when >= positiveCheck) subsequentService = true;
       } else if (kind === "dry_off") dryOff = when;
       else if (kind === "abortion" || kind === "pregnancy_loss") {
@@ -172,7 +182,7 @@ function cowStatus(cow, events, vocab, asOf) {
       review.add("She had more than one hoof exam that day. Which came first?");
     }
     if (entries.filter(([k]) => k === "service").length > 1) {
-      review.add("Multiple services recorded on the same day; verify before counting.");
+      review.add("Check the service rows on " + isoOf(when) + ".");
     }
   }
 
@@ -192,7 +202,10 @@ function cowStatus(cow, events, vocab, asOf) {
 
   let state;
   if (cow == null) state = "no_record";
-  else if (exited && review.size === 0) state = "exited";
+  else if (exited && !evidence.size) {
+    state = "exited";
+    review.clear();
+  }
   else if (review.size) state = "review_required";
   else if (lastService == null) state = "not_yet_served";
   else if (lastCheck == null || lastCheck <= lastService) state = "waiting_on_check";
@@ -200,6 +213,13 @@ function cowStatus(cow, events, vocab, asOf) {
   else if (result === "pregnant") state = (dryOff != null && dryOff >= lastCheck) ? "dry" : "pregnant";
   else state = "review_required";
 
+  if (state === "review_required") {
+    return {
+      state, daysSinceCalving: null, services: null, repeatBreeder: false,
+      lastService: null, lastCheck: null, hoofFlag: false,
+      reviewReasons: [...review].sort(),
+    };
+  }
   return {
     state,
     daysSinceCalving: calving == null ? null : asOf - calving,
@@ -218,7 +238,7 @@ function cowStatus(cow, events, vocab, asOf) {
 // Run the brain over the three export row sets. Returns the counts,
 // the named lists behind them, and the record notes: everything the
 // brain could not read, said out loud instead of dropped.
-function runBrain(cowRows, eventRows, vocab) {
+function runBrain(cowRows, eventRows, vocab, items = null) {
   const notes = { unmapped: {}, unreadableDates: 0, orphanEvents: 0,
                   missingBirthDates: 0, duplicateKeys: 0 };
 
@@ -230,32 +250,67 @@ function runBrain(cowRows, eventRows, vocab) {
   }
 
   const cows = new Map();
+  const byNumber = new Map();
+  const globalHolds = [];
+  const uncertainNumbers = new Set();
   for (const row of cowRows) {
     const { num, birth, key } = animalKey(row);
-    if (birth == null) { notes.missingBirthDates++; continue; }
-    if (cows.has(key)) { notes.duplicateKeys++; continue; }
-    cows.set(key, { row, num, birth });
+    if (!num || birth == null) {
+      notes.missingBirthDates++;
+      if (!num) globalHolds.push("A cow row has no barn number.");
+      else uncertainNumbers.add(num);
+      continue;
+    }
+    if (cows.has(key)) {
+      notes.duplicateKeys++;
+      cows.get(key).holds.push("Two cow rows share this number and birth date.");
+      cows.get(key).duplicate = true;
+      continue;
+    }
+    const entry = { row, num, birth, holds: [] };
+    cows.set(key, entry);
+    if (!byNumber.has(num)) byNumber.set(num, []);
+    byNumber.get(num).push(entry);
   }
 
+  for (const num of uncertainNumbers) {
+    for (const entry of byNumber.get(num) || []) entry.holds.push("Check the birth date on another cow row.");
+  }
+  const codes = items && new Set(items.map(item => String(item.code || "").trim().toLowerCase()));
   const byCow = new Map();
   for (const row of eventRows) {
     const spelling = String(row.event_type || "").trim().toLowerCase();
-    if (spelling && !(spelling in vocab)) {
-      notes.unmapped[spelling] = (notes.unmapped[spelling] || 0) + 1;
+    if (spelling && !Object.hasOwn(vocab, spelling)) {
+      const count = Object.hasOwn(notes.unmapped, spelling) ? notes.unmapped[spelling] : 0;
+      Object.defineProperty(notes.unmapped, spelling, {
+        value: count + 1, enumerable: true, configurable: true,
+      });
     }
-    const { key } = animalKey(row);
-    if (key == null || !cows.has(key)) { notes.orphanEvents++; continue; }
+    const { key, num } = animalKey(row);
+    if (!num) globalHolds.push("An event has no barn number.");
+    if (key == null || !cows.has(key)) {
+      notes.orphanEvents++;
+      for (const entry of byNumber.get(num) || []) entry.holds.push("Check the birth date on an event row.");
+      continue;
+    }
+    if (codes && !codes.has(spelling)) cows.get(key).holds.push("Check the item list for " + spelling);
     if (!byCow.has(key)) byCow.set(key, []);
     byCow.get(key).push(row);
   }
 
   const out = { asOf, checkedOpen: [], checkedOpenMoney: [], waiting: [],
                 overdue: [], dueToday: [], hoofRechecks: [], repeatBreeders: [],
-                reviewRequired: 0, notes };
+                reviewRequired: 0, reviewCows: [], notes };
   for (const [key, entry] of cows) {
-    const s = cowStatus(entry.row, byCow.get(key) || [], vocab, asOf);
+    const holds = globalHolds.concat(entry.holds);
+    const s = cowStatus(entry.row, byCow.get(key) || [], vocab, asOf, holds);
     const label = { name: entry.row.name || "", num: entry.num, key };
-    if (s.state === "review_required") { out.reviewRequired++; continue; }
+    if (s.state === "review_required") {
+      out.reviewRequired++;
+      if (entry.duplicate) label.name = "";
+      out.reviewCows.push({ ...label, reasons: s.reviewReasons });
+      continue;
+    }
     if (s.state === "exited") continue;
     if (s.state === "checked_open") {
       out.checkedOpen.push(label);
