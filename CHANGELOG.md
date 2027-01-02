@@ -68,6 +68,12 @@ tests demonstrate software behavior, not real-farm outcomes.
 - Refine the ontology's evidence contract without adding unverified
   vendor event mappings.
 
+## Unreleased, January 2, 2027
+
+CI checks the challenge, stress cases, crosswalk and coverage. The
+challenge 1.0 prompt uses the archived copies of its two ontology
+references. The hashes and grading contract stay at 1.0. No release bump.
+
 ## Earlier public baseline (2026-12-29)
 
 At commit [8ae8063](https://github.com/danieloleary/second-cow/commit/8ae8063da02b72d5eedfb895d9c3ed8da4265f48),

@@ -33,7 +33,9 @@ answers are counted as abstentions.
 
 ## Evaluation
 
-The [manifest](manifest.json) pins reference hashes. The separate
+The [manifest](manifest.json) pins reference hashes. The two ontology
+references for challenge 1.0 are held in the [archive](../docs/archive/challenge-1.0/).
+The prompt retains the original citation names and line numbers. The separate
 `gold/answers.json` is for the evaluator, not the agent. Do not grant
 the evaluated agent access to the repository, expected checker outputs,
 gold, or scoring implementation: give it only the generated prompt.

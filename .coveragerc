@@ -1,0 +1,5 @@
+[run]
+source = tools, challenge
+patch = subprocess
+parallel = True
+omit = */test_*.py

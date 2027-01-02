@@ -62,6 +62,9 @@ python3 export_check.py fixtures/herd_bad/cows.csv fixtures/herd_bad/events.csv 
 
 Check the [required columns](tools/README.md) before trying your own three files. The checker never changes or sends them.
 
+[Full public checks](tools/README.md#full-public-checks) include the
+challenge, coverage floors and the simulated stress run.
+
 ## Make a crew sheet on your computer
 
 Run these commands from the repository root to try the example herd.

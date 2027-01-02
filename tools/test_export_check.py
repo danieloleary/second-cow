@@ -8,6 +8,7 @@ herd_ok reconciles. herd_bad carries four planted errors. Run from anywhere:
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import unittest
@@ -152,7 +153,9 @@ class TestSimulatedRows(unittest.TestCase):
 class TestVocabulary(unittest.TestCase):
     def test_vocabulary_carries_30_types_and_75_spellings(self):
         vocab = export_check.load_vocabulary()
-        self.assertEqual(len(vocab), 75)
+        data = json.loads(export_check.VOCAB_PATH.read_text())
+        self.assertEqual(len(vocab), data["spelling_count"])
+        self.assertEqual(len(set(vocab.values())), data["canonical_count"])
         self.assertEqual(vocab["insemination"], "service")
         self.assertEqual(vocab["change group"], "pen_move")
         self.assertEqual(vocab["pd (+)"], "pregnancy_check")

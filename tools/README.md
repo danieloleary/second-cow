@@ -185,6 +185,16 @@ not a claim about days open. Overdue means more than 45 days; day 45
 is due but not overdue. The worklist intervals are illustrative
 defaults, not farm-specific advice.
 
+## Full public checks
+
+Run the commands in [.github/workflows/ci.yml](../.github/workflows/ci.yml)
+from the repository root. The Python coverage check uses coverage.py
+7.13.0 and includes tool subprocesses. Node 22 runs the demo coverage
+check. Each of the nine largest Python readers has its own floor in
+`tools/check_coverage.py`. The demo brain has a 90% line floor.
+Run `python3 challenge/stress.py --batches 50` for the largest
+supported synthetic stress run.
+
 ## Compare two exports or read one cow's history
 
 Use `herd_history.py` on local, documented batches. See
