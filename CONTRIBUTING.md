@@ -34,3 +34,11 @@ The machine-readable vocabulary in `ontology/event-types.json` is
 the source of truth for event semantics. If your change touches a
 definition, the JSON and the human page move together, in the same
 pull request.
+
+## Public pages
+
+All pages use `assets/site.css`. The Material Web bundle runs locally.
+To update it, run `npm ci` and `npm run build:site`. Commit the bundle
+with its source and lockfile. Check the home page, a dropped export and
+the sample brief on a phone and desktop. Compare the figures to the
+source rows. Run `node demo/network.test.js` for the fetch policy.

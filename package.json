@@ -1,0 +1,12 @@
+{
+  "name": "second-cow",
+  "private": true,
+  "scripts": {
+    "build:site": "esbuild assets/material-entry.js --bundle --minify --legal-comments=inline --outfile=assets/material.js"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "0.3.0",
+    "@material/web": "2.5.0",
+    "esbuild": "0.25.12"
+  }
+}

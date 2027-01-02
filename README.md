@@ -19,6 +19,9 @@ What you get back, from your own files:
 
 No extra app needed. See the [setup guide](docs/use-second-cow-with-ai.md) for file and privacy settings.
 
+The [demo](demo/) runs in your browser. The [site build](CONTRIBUTING.md#public-pages)
+uses local Material Web components.
+
 ## Borrow our herd
 
 The [example workbook](downloads/second-cow-example-herd.xlsx) has 295 invented animal records, 8,631 dated event rows and 11 item definitions.
