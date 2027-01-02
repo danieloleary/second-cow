@@ -22,9 +22,12 @@ from collections import Counter
 from pathlib import Path
 
 if __package__:
-    from .export_check import load_vocabulary, parse_date, read_csv
+    from .export_check import load_vocabulary, read_ontology, parse_date, read_csv
 else:
-    from export_check import load_vocabulary, parse_date, read_csv
+    from export_check import load_vocabulary, read_ontology, parse_date, read_csv
+
+
+RESULT_WORDS = frozenset(read_ontology()["pregnancy_check_results"].values())
 
 
 def iso(value):
@@ -91,9 +94,8 @@ def import_reports(cow_file, event_file, item_file, folder):
                 aside.append(raw + [", ".join(reasons), reader.line_num])
             # Keep both result fields. If they disagree on an explicit result,
             # leave the result unresolved rather than guess from a farm note.
-            result_words = {"pregnant", "not pregnant"}
             explicit = {value.lower() for value in (row["remark"], row["r"])
-                        if value.lower() in result_words}
+                        if value.lower() in RESULT_WORDS}
             if vocab.get(word.lower()) == "pregnancy_check":
                 detail = next(iter(explicit)) if len(explicit) == 1 else ""
             else:

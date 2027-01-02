@@ -48,10 +48,10 @@ figure.
 last breeding. Due 45 days after that breeding under the standing
 defaults. On the 45th day she is due today; past due is overdue. Longest waiting first.
 
-**Hoof rechecks.** A lesion finding at both of her last two hoof checks.
-No time window: her last two checks, whenever they were.
+**Hoof rechecks.** A lesion finding at both of her last 2 hoof checks.
+No time window: her last 2 checks, whenever they were.
 
-**Repeat breeders.** Bred three or more times since calving, with no
+**Repeat breeders.** Bred 3 or more times since calving, with no
 positive pregnancy check since her last breeding. For a cow with no
 calving on record, count her services from the start of her record.
 

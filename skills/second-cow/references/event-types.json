@@ -1,10 +1,24 @@
 {
   "name": "second-cow-event-vocabulary",
-  "version": "0.4",
-  "date": "2026-12-31",
+  "version": "0.5",
+  "date": "2027-01-02",
   "note": "Canonical event types for dairy herd records, with every accepted source spelling. Matching is case-insensitive and ignores surrounding whitespace. A spelling that is not in this file is not forced into a type: it stays visibly unmapped, and a reader must say so rather than report a false absence.",
   "canonical_count": 30,
   "spelling_count": 75,
+  "pregnancy_check_results": {
+    "positive": "pregnant",
+    "negative": "not pregnant"
+  },
+  "standing_defaults": {
+    "check_days_after_service": 45,
+    "repeat_services": 3,
+    "hoof_checks": 2,
+    "gestation_days": 280,
+    "dry_days": 60,
+    "open_after_calving_days": 150,
+    "open_dollars_per_day": 4,
+    "estimate_days": 30
+  },
   "event_types": [
     {
       "canonical": "service",

@@ -46,6 +46,12 @@ The dictionary and tools are free. The herd model stays private. We’re working
   cow status functions and a morning worklist. All run on your computer.
 - [docs/](docs/) explains how we check our numbers.
 
+## Current rules
+
+[Event vocabulary 0.5](ontology/event-types.json) holds the event
+spellings, pregnancy results and standing defaults. [Read the rules](downloads/standing-rules.md)
+or see the [tool checks](tools/README.md).
+
 ## Want to test the checker?
 
 From `tools/`, use Python 3 to check the herd whose files agree.
