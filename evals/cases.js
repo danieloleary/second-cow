@@ -71,6 +71,15 @@ const uncertain = [
   },
   positiveAfterNegative,
   {
+    // One unreadable row sets aside that row only. Her breeding record
+    // is complete, so she stays on the waiting list. Nov 1 to Nov 20 is
+    // 19 days, so she is waiting and not yet due.
+    name: "A set-aside row is not a set-aside cow",
+    cows: [cow],
+    events: [service, { ...service, date: "2026-11-20", event_type: "inseminatoin" }],
+    expected: { reviewRequired: 0, lists: ["waiting"], unmapped: { inseminatoin: 1 } },
+  },
+  {
     // Calving starts a new count. No breeding since then needs a check.
     name: "Calving clears the earlier breeding with no check",
     cows: [cow],
