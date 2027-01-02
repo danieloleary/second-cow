@@ -105,7 +105,6 @@ function animalKey(row) {
 // Read one cow through the report date, without inventing event
 // order. A port of tools/cow_status.py's _status, same rules.
 function cowStatus(cow, events, vocab, asOf) {
-  const { defaults, results } = vocab[rules];
   const history = [];
   for (const row of events) {
     const when = parseDate(row.date);
@@ -133,6 +132,7 @@ function cowStatus(cow, events, vocab, asOf) {
   let dryOff = null, loss = null, positiveCheck = null;
   let subsequentService = false, result = "", services = 0;
   const hooves = [];
+  const { defaults, results } = vocab[rules];
 
   for (const [when, entries] of days) {
     const kinds = new Set(entries.map(([k]) => k));
@@ -226,10 +226,10 @@ function cowStatus(cow, events, vocab, asOf) {
 // the named lists behind them, and the record notes: everything the
 // brain could not read, said out loud instead of dropped.
 function runBrain(cowRows, eventRows, vocab) {
-  const { defaults } = vocab[rules];
   const notes = { unmapped: {}, unreadableDates: 0, orphanEvents: 0,
                   missingBirthDates: 0, duplicateKeys: 0 };
 
+  const { defaults } = vocab[rules];
   let asOf = null;
   for (const row of eventRows) {
     const d = parseDate(row.date);
