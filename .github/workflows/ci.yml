@@ -7,9 +7,20 @@ name: CI
 # own shapes. If a suite grows a tier that cannot run here, scope it
 # out in this file with the gap named, never silently.
 
+# CI economy (Jan 2, 2027, CI-FIX-001): push runs only on main,
+# and branches run once, on the pull_request event. Until this
+# change the triggers were an unscoped push plus pull_request, so
+# every branch push fired both runs and every failure emailed
+# twice. PR #52 meant to land this dedupe and its trigger change
+# never reached this file; this is that change, finished.
 on:
   push:
+    branches: [main]
   pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   demo-and-evals:
