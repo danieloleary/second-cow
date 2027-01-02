@@ -241,11 +241,11 @@ a:hover{text-decoration:underline}
     if (r.checkedOpenMoney.length) {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' +
         money(r.moneyPerMonth) + ' a month</p><p>Estimated for ' + r.checkedOpenMoney.length +
-        " cows checked open after their last breeding, more than 150 days past calving.</p>" +
-        '<p class="detail">' + r.checkedOpenMoney.length + " cows &times; $4 a day &times; 30 days</p></div>";
+        " cows checked open after their last breeding, more than " + r.defaults.open_after_calving_days + " days past calving.</p>" +
+        '<p class="detail">' + r.checkedOpenMoney.length + " cows &times; $" + r.defaults.open_dollars_per_day + " a day &times; " + r.defaults.estimate_days + " days</p></div>";
     } else if (r.checkedOpen.length) {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">' + r.checkedOpen.length +
-        ' cows</p><p>They checked open after their last breeding. None qualify for the estimate, which requires more than 150 days past calving.</p></div>';
+        ' cows</p><p>They checked open after their last breeding. None qualify for the estimate, which requires more than ' + r.defaults.open_after_calving_days + ' days past calving.</p></div>';
     } else {
       html += '<div class="card moneycard"><h2>' + ICON.check + 'Checked open</h2><p class="num">0 cows</p><p>No cow checked open after her last breeding.</p></div>';
     }
@@ -256,7 +256,7 @@ a:hover{text-decoration:underline}
     if (r.waiting.length) {
       html += '<div class="card"><h2>' + ICON.clock + 'Waiting on a check</h2><p><span class="num">' + r.overdue.length +
         " overdue</span></p><p>" + r.waiting.length + " waiting. " + r.overdue.length +
-        " overdue and " + r.dueToday.length + " more due today on a 45-day schedule.</p>";
+        " overdue and " + r.dueToday.length + " more due today on a " + r.defaults.check_days_after_service + "-day schedule.</p>";
       var top = r.waiting.slice(0, 5);
       html += "<table><tr><th>Cow</th><th>Last bred</th></tr>";
       top.forEach(function (c) {
@@ -278,9 +278,9 @@ a:hover{text-decoration:underline}
       return '<p class="detail">' + shown + (list.length > 12 ? " · and " + (list.length - 12) + " more" : "") + "</p>";
     }
     html += '<div class="card"><h2>' + ICON.hoof + 'Hoof rechecks</h2><p class="num">' + r.hoofRechecks.length +
-      ' cows</p><p>A lesion at each of the last two hoof checks.</p>' + nameChips(r.hoofRechecks) + '</div>';
+      ' cows</p><p>A lesion at each of the last ' + r.defaults.hoof_checks + ' hoof checks.</p>' + nameChips(r.hoofRechecks) + '</div>';
     html += '<div class="card"><h2>' + ICON.repeat + 'Repeat breeders</h2><p class="num">' + r.repeatBreeders.length +
-      ' cows</p><p>Bred at least three times since calving, with no positive check since the last breeding.</p>' + nameChips(r.repeatBreeders) + '</div>';
+      ' cows</p><p>Bred at least ' + r.defaults.repeat_services + ' times since calving, with no positive check since the last breeding.</p>' + nameChips(r.repeatBreeders) + '</div>';
     html += "</div>";
 
     html += '<p><a class="cta" href="../examples/snapshot.html">See the example herd snapshot ' + ICON.arrow + '</a> <button class="btn btn-file printbtn" type="button" id="printBtn">Print this brief</button></p>';

@@ -42,13 +42,20 @@ from pathlib import Path
 VOCAB_PATH = Path(__file__).resolve().parent.parent / "ontology" / "event-types.json"
 
 
+def read_ontology(path=VOCAB_PATH):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def load_vocabulary(path: Path = VOCAB_PATH) -> dict[str, str]:
     """Map every accepted spelling (lowercased) to its canonical type."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_ontology(path)
     mapping: dict[str, str] = {}
     for entry in data["event_types"]:
         for spelling in entry["accepted_spellings"]:
-            mapping[spelling.strip().lower()] = entry["canonical"]
+            key = spelling.strip().lower()
+            if key in mapping:
+                raise ValueError(f"Duplicate event spelling: {key}")
+            mapping[key] = entry["canonical"]
     return mapping
 
 

@@ -12,17 +12,18 @@ from datetime import timedelta
 
 if __package__:
     from .cow_status import reviewed_statuses
-    from .export_check import cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from .export_check import read_ontology, cow_label, load_vocabulary, parse_date, read_csv, read_export
     from .record_coverage import legacy_import_holds
 else:
     from cow_status import reviewed_statuses
-    from export_check import cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from export_check import read_ontology, cow_label, load_vocabulary, parse_date, read_csv, read_export
     from record_coverage import legacy_import_holds
 
-CHECK = 45
+DEFAULTS = read_ontology()["standing_defaults"]
+CHECK = DEFAULTS["check_days_after_service"]
 RECHECK = 14
-GESTATION = 280
-DRY_PERIOD = 60
+GESTATION = DEFAULTS["gestation_days"]
+DRY_PERIOD = DEFAULTS["dry_days"]
 
 
 def due_order(entry):

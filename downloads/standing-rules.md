@@ -7,10 +7,10 @@ replace these, everywhere.
 
 - **Pregnancy check.** Due 45 days after her last breeding. On the 45th day she is
   due today. Past that, she is overdue on the waiting list.
-- **Hoof recheck.** A lesion finding at both of her last two hoof checks puts
+- **Hoof recheck.** A lesion finding at both of her last 2 hoof checks puts
   her on the recheck list for the next trim. There is no time window in the
-  standing rule: her last two checks, whenever they were.
-- **Repeat breeder.** Bred three or more times since calving, with no positive
+  standing rule: her last 2 checks, whenever they were.
+- **Repeat breeder.** Bred 3 or more times since calving, with no positive
   pregnancy check since her last breeding.
 - **Dry-off.** A cow with a confirmed pregnancy is due to dry off 60 days
   before her calving, and her calving is estimated at 280 days after her last

@@ -18,11 +18,17 @@ from datetime import date
 
 # Support both an import from the repository root and a run from tools/.
 if __package__:
-    from .export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from .export_check import read_ontology, animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
     from .record_coverage import assess, legacy_import_holds
 else:
-    from export_check import animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
+    from export_check import read_ontology, animal_key, cow_label, load_vocabulary, parse_date, read_csv, read_export
     from record_coverage import assess, legacy_import_holds
+
+
+ONTOLOGY = read_ontology()
+DEFAULTS = ONTOLOGY["standing_defaults"]
+POSITIVE = ONTOLOGY["pregnancy_check_results"]["positive"]
+NEGATIVE = ONTOLOGY["pregnancy_check_results"]["negative"]
 
 
 def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
@@ -92,11 +98,11 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
                 lifecycle.add("Pregnancy check and service on the same day; their order is unknown.")
             if len(values) != 1:
                 lifecycle.add("Conflicting pregnancy check results on the same day.")
-            elif result == "pregnant":
+            elif result == POSITIVE:
                 positive_check = when
                 if last_service and when > last_service:
                     subsequent_service = False
-            elif result == "not pregnant":
+            elif result == NEGATIVE:
                 # A negative check can resolve an earlier positive, but not
                 # contradictory same-day loss or calving.
                 positive_check = None
@@ -109,9 +115,9 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
     if loss is not None and (last_service is None or loss >= last_service):
         lifecycle.add("Pregnancy loss recorded; resolve the current reproductive status.")
     if dry_off is not None and last_service is not None and dry_off >= last_service:
-        if last_check is None or last_check > dry_off or result != "pregnant":
+        if last_check is None or last_check > dry_off or result != POSITIVE:
             lifecycle.add("Dry-off and pregnancy evidence do not reconcile.")
-    if last_check and (last_service is None or last_check >= last_service) and result not in ("not pregnant", "pregnant"):
+    if last_check and (last_service is None or last_check >= last_service) and result not in (NEGATIVE, POSITIVE):
         lifecycle.add("Pregnancy check has no recognized result.")
     reasons = sorted(set(review_reasons) | lifecycle)
     if cow is None:
@@ -125,9 +131,9 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
         state = "not_yet_served"
     elif last_check is None or last_check <= last_service:
         state = "waiting_on_check"
-    elif result == "not pregnant":
+    elif result == NEGATIVE:
         state = "checked_open"
-    elif result == "pregnant":
+    elif result == POSITIVE:
         state = "dry" if dry_off and dry_off >= last_check else "pregnant"
     else:
         state = "review_required"
@@ -135,10 +141,12 @@ def _status(cow: dict | None, events: list[dict], vocab: dict, as_of: date,
         "state": state,
         "days_since_calving": (as_of - calving).days if calving else None,
         "services_since_calving": services,
-        "repeat_breeder": services >= 3 and state not in ("pregnant", "dry", "exited", "review_required", "no_record"),
+        "repeat_breeder": services >= DEFAULTS["repeat_services"]
+        and state not in ("pregnant", "dry", "exited", "review_required", "no_record"),
         "last_service": last_service,
         "last_check": last_check,
-        "hoof_flag": state != "review_required" and hooves[-2:] == [True, True],
+        "hoof_flag": state != "review_required" and len(hooves) >= DEFAULTS["hoof_checks"]
+        and all(hooves[-DEFAULTS["hoof_checks"]:]),
     }
     if reasons:
         status["review_reasons"] = reasons
@@ -188,7 +196,7 @@ def herd_summary(cows: list[dict], events: list[dict], vocab: dict, as_of: date,
             counts["checked_open"] += 1
         elif state == "waiting_on_check":
             counts["waiting_on_check"] += 1
-            if (as_of - status["last_service"]).days > 45:
+            if (as_of - status["last_service"]).days > DEFAULTS["check_days_after_service"]:
                 counts["overdue"] += 1
         if status["repeat_breeder"]:
             counts["repeat_breeders"] += 1

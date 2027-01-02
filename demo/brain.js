@@ -78,8 +78,14 @@ function parseCsv(text) {
 
 // Build the spelling map from ontology/event-types.json:
 // every accepted spelling (lowercased) points at its canonical type.
+const rules = Symbol("rules");
+
 function loadVocabulary(vocabJson) {
-  const map = {};
+  const map = Object.create(null);
+  map[rules] = {
+    defaults: vocabJson.standing_defaults,
+    results: vocabJson.pregnancy_check_results,
+  };
   for (const entry of vocabJson.event_types) {
     for (const spelling of entry.accepted_spellings) {
       map[String(spelling).trim().toLowerCase()] = entry.canonical;
@@ -126,6 +132,7 @@ function cowStatus(cow, events, vocab, asOf) {
   let dryOff = null, loss = null, positiveCheck = null;
   let subsequentService = false, result = "", services = 0;
   const hooves = [];
+  const { defaults, results } = vocab[rules];
 
   for (const [when, entries] of days) {
     const kinds = new Set(entries.map(([k]) => k));
@@ -161,10 +168,10 @@ function cowStatus(cow, events, vocab, asOf) {
         review.add("She was bred and checked on the same day. Which came first?");
       }
       if (values.size !== 1) review.add("Her pregnancy checks disagree on the same date.");
-      else if (result === "pregnant") {
+      else if (result === results.positive) {
         positiveCheck = when;
         if (lastService != null && when > lastService) subsequentService = false;
-      } else if (result === "not pregnant") {
+      } else if (result === results.negative) {
         positiveCheck = null; subsequentService = false;
       }
     }
@@ -181,12 +188,12 @@ function cowStatus(cow, events, vocab, asOf) {
     review.add("Pregnancy loss on record. Check where she stands now.");
   }
   if (dryOff != null && lastService != null && dryOff >= lastService) {
-    if (lastCheck == null || lastCheck > dryOff || result !== "pregnant") {
+    if (lastCheck == null || lastCheck > dryOff || result !== results.positive) {
       review.add("Her dry-off date and pregnancy record don’t line up.");
     }
   }
   if (lastCheck != null && (lastService == null || lastCheck >= lastService) &&
-      result !== "not pregnant" && result !== "pregnant") {
+      result !== results.negative && result !== results.positive) {
     review.add("Pregnancy result unclear. Check the record.");
   }
 
@@ -196,19 +203,19 @@ function cowStatus(cow, events, vocab, asOf) {
   else if (review.size) state = "review_required";
   else if (lastService == null) state = "not_yet_served";
   else if (lastCheck == null || lastCheck <= lastService) state = "waiting_on_check";
-  else if (result === "not pregnant") state = "checked_open";
-  else if (result === "pregnant") state = (dryOff != null && dryOff >= lastCheck) ? "dry" : "pregnant";
+  else if (result === results.negative) state = "checked_open";
+  else if (result === results.positive) state = (dryOff != null && dryOff >= lastCheck) ? "dry" : "pregnant";
   else state = "review_required";
 
   return {
     state,
     daysSinceCalving: calving == null ? null : asOf - calving,
     services,
-    repeatBreeder: services >= 3 &&
+    repeatBreeder: services >= defaults.repeat_services &&
       !["pregnant", "dry", "exited", "review_required", "no_record"].includes(state),
     lastService, lastCheck,
     hoofFlag: state !== "review_required" &&
-      hooves.length >= 2 && hooves[hooves.length - 1] && hooves[hooves.length - 2],
+      hooves.length >= defaults.hoof_checks && hooves.slice(-defaults.hoof_checks).every(Boolean),
     reviewReasons: [...review].sort(),
   };
 }
@@ -222,6 +229,7 @@ function runBrain(cowRows, eventRows, vocab) {
   const notes = { unmapped: {}, unreadableDates: 0, orphanEvents: 0,
                   missingBirthDates: 0, duplicateKeys: 0 };
 
+  const { defaults } = vocab[rules];
   let asOf = null;
   for (const row of eventRows) {
     const d = parseDate(row.date);
@@ -259,21 +267,22 @@ function runBrain(cowRows, eventRows, vocab) {
     if (s.state === "exited") continue;
     if (s.state === "checked_open") {
       out.checkedOpen.push(label);
-      if (s.daysSinceCalving != null && s.daysSinceCalving > 150) out.checkedOpenMoney.push(label);
+      if (s.daysSinceCalving != null && s.daysSinceCalving > defaults.open_after_calving_days) out.checkedOpenMoney.push(label);
     } else if (s.state === "waiting_on_check") {
       const wait = { ...label, lastService: s.lastService,
                      services: s.services, daysSinceCalving: s.daysSinceCalving,
                      lastCheck: s.lastCheck };
       out.waiting.push(wait);
       const days = asOf - s.lastService;
-      if (days > 45) out.overdue.push(wait);
-      else if (days === 45) out.dueToday.push(wait);
+      if (days > defaults.check_days_after_service) out.overdue.push(wait);
+      else if (days === defaults.check_days_after_service) out.dueToday.push(wait);
     }
     if (s.repeatBreeder) out.repeatBreeders.push(label);
     if (s.hoofFlag) out.hoofRechecks.push(label);
   }
   out.waiting.sort((a, b) => a.lastService - b.lastService);
-  out.moneyPerMonth = out.checkedOpenMoney.length * 4 * 30;
+  out.defaults = defaults;
+  out.moneyPerMonth = out.checkedOpenMoney.length * defaults.open_dollars_per_day * defaults.estimate_days;
   out.readout = {
     cowsRead: cowRows.length,
     eventsRead: eventRows.length,

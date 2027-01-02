@@ -191,3 +191,11 @@ Use `herd_history.py` on local, documented batches. See
 [the portable history guide](../docs/portable-history.md) for exact
 commands, scope declarations, source references and JSON contract.
 This compares observed rows, not inferred edits or deletions.
+
+## Checking the rules
+
+Run `python3 tools/sync_public_rules.py --check` from the root to
+verify the packs and site against the ontology. Run without `--check`
+to refresh the copies. Run `python3 tools/check_vocabulary.py PATH_TO_SRC`
+with the other reader's Python source directory to compare its schema
+and spelling map. It reports every missing, extra or reassigned word.

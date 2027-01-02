@@ -34,6 +34,11 @@ The file contains one object.
   - `accepted_spellings` lists all known spellings for the event,
     including the canonical name.
 
+- `standing_defaults` gives the public list and estimate inputs. The
+  pregnancy check clock starts at service. It schedules an exam.
+- `pregnancy_check_results` gives the two accepted results in the
+  events file's `detail` column.
+
 ## The 30 canonical types
 
 | Canonical type | What it means | Accepted spellings |
@@ -68,6 +73,14 @@ The file contains one object.
 | `retained_placenta` | A retained placenta was diagnosed. | `retained_placenta`, `rp` |
 | `milk_fever` | Milk fever (hypocalcemia) was diagnosed. | `milk_fever`, `milkfv` |
 | `ketosis_case` | A case of ketosis was diagnosed or recorded as an episode. | `clinical_ketosis`, `ketosis_case`, `ketosis_episode` |
+
+## Pregnancy check results
+
+January 2, 2027, vocabulary 0.5. Read the result with case and outer
+spaces ignored. `pregnant` is positive. `not pregnant` is negative.
+An event code like `open` or `pd (+)` identifies the exam. The result
+comes from the detail. A missing, unfamiliar or conflicting result
+leaves the check for review.
 
 ## From an event to a report
 

@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import export_check  # noqa: E402
+from check_vocabulary import differences
+from sync_public_rules import ROOT, render
 
 FIXTURES = HERE / "fixtures"
 
@@ -150,6 +152,25 @@ class TestSimulatedRows(unittest.TestCase):
 
 
 class TestVocabulary(unittest.TestCase):
+    def test_canonical_names_and_spellings(self):
+        data = export_check.read_ontology()
+        names = [entry["canonical"] for entry in data["event_types"]]
+        mapping = export_check.load_vocabulary()
+        self.assertEqual(len(set(names)), len(names))
+        self.assertEqual(set(names), set(mapping.values()))
+        self.assertEqual(list(differences(names, mapping)), [])
+        mapping["preg check"] = "service"
+        self.assertEqual(list(differences(names, mapping)),
+                         ["'preg check': expected 'pregnancy_check', got 'service'"])
+
+    def test_public_copies(self):
+        pack = (ROOT / "downloads/second-cow-for-any-agent.md").read_text()
+        for path in (ROOT / "skills/second-cow/references").iterdir():
+            self.assertIn(f"## Bundled reference: references/{path.name}", pack)
+        self.assertIn(export_check.VOCAB_PATH.read_text(), pack)
+        for path, content in render().items():
+            self.assertEqual((ROOT / path).read_bytes(), content, str(path))
+
     def test_vocabulary_carries_30_types_and_75_spellings(self):
         vocab = export_check.load_vocabulary()
         self.assertEqual(len(vocab), 75)

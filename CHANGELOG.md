@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased, January 2, 2027
+
+Vocabulary 0.4 to 0.5 adds the two check results and the standing
+defaults. Tools and demo read the rules from the ontology. The site
+and offline packs refresh from the same file. Added a spelling and
+canonical type comparison for the other reader. No release bump.
+
 ## Unreleased: the farmer pack (2027-01-01)
 
 - The packs now carry the dry-off list: a cow with a confirmed pregnancy,
