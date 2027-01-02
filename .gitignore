@@ -1,4 +1,4 @@
-__pycache__/
-*.pyc
 .coverage
 .coverage.*
+__pycache__/
+*.pyc

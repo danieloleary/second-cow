@@ -151,7 +151,7 @@ class TestSimulatedRows(unittest.TestCase):
 
 
 class TestVocabulary(unittest.TestCase):
-    def test_vocabulary_matches_declared_counts(self):
+    def test_vocabulary_carries_30_types_and_75_spellings(self):
         vocab = export_check.load_vocabulary()
         data = json.loads(export_check.VOCAB_PATH.read_text())
         self.assertEqual(len(vocab), data["spelling_count"])

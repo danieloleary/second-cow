@@ -62,6 +62,9 @@ python3 export_check.py fixtures/herd_bad/cows.csv fixtures/herd_bad/events.csv 
 
 Check the [required columns](tools/README.md) before trying your own three files. The checker never changes or sends them.
 
+[Full public checks](tools/README.md#full-public-checks) include the
+challenge, coverage floors and the simulated stress run.
+
 ## Make a crew sheet on your computer
 
 Run these commands from the repository root to try the example herd.
@@ -76,9 +79,6 @@ The crew sheet skips events it can’t read or match to a cow. Check the schedul
 - [Import/export runbook](docs/import-export-runbook.md) for the three DairyComp reports, commands and review holds.
 - [Portable herd history](docs/portable-history.md) for two local exports and a record of changes.
 - [Changelog](CHANGELOG.md) and [version history](VERSION_HISTORY.md).
-
-[Full public checks](tools/README.md#full-public-checks) include the
-challenge, coverage floors and the simulated stress run.
 
 ## Can you stump the checker?
 
