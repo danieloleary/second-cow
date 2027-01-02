@@ -44,6 +44,7 @@ function getElementById(id) {
     elements.set(id, {
       textContent: "", innerHTML: "", hidden: true, style: {}, value: "",
       scrollIntoView() {},
+      querySelectorAll() { return []; },
       handlers: {},
       addEventListener(type, handler) {
         if (!this.handlers[type]) this.handlers[type] = [];

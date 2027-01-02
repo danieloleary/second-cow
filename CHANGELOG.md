@@ -21,6 +21,12 @@
 Changes are listed by their landed or proposed version. Synthetic
 tests demonstrate software behavior, not real-farm outcomes.
 
+## Unreleased, January 2, 2027
+
+The site uses Material Web 2.5.0, Google color utilities 0.3.0 and
+one shared layout stylesheet. Local builds use the barn green seed.
+The site, demo and example boards use the same theme. No release bump.
+
 ## Unreleased: vocabulary 0.4 (2026-12-31)
 
 - Event vocabulary 0.4: "Preg Check", the way a person naturally types it, is now an accepted spelling for pregnancy_check (75 accepted spellings, same 30 canonical types). Before this, the checker honestly reported the spelling as unmapped; now it maps. Mirrors updated together: the ontology file, the skill reference copy, and the all-in-one download. The unmapped-spelling test case and examples, which used "Preg Check" as the spelling the vocabulary did not know, now use "Preg Test"; the case's contract is unchanged.
